@@ -15,8 +15,9 @@
    ========================================================================== */
 
 import { analyze } from './lim-filter.js';
-import { createLimClient, readEventKey, getClientId, LS_LAST_SENT } from './lim-client.js';
-import { getConfig } from '../../lim.config.js';
+import { createLimClient, readEventKey, readEventKeyFromUrl, getClientId, LS_LAST_SENT } from './lim-client.js';
+/* config unica: lim.config.js è uno script classico → window.getConfig */
+const getConfig = () => window.getConfig();
 
 const cfg = getConfig();
 const L = cfg.limits;
@@ -53,9 +54,10 @@ function el(tag, cls, text) {
 
 function renderStatus() {
   const s = $('#limStatus');
+  const txt = $('#limStatusTxt');
+  if (!s || !txt) return;                 // pannello non ancora costruito: niente da fare
   const c = state.client;
   s.classList.remove('online', 'offline', 'paused');
-  const txt = $('#limStatusTxt');
   if (!c || !c.keyPresent) {
     txt.textContent = 'Questa pagina non ha la chiave dell\u2019evento: apri il link LIM o richiedi la chiave all\u2019organizzatore.';
     s.classList.add('offline');
@@ -189,7 +191,9 @@ function build() {
   btn.addEventListener('click', send);
   panel.append(btn);
 
-  panel.append(el('div', 'lim-result'));
+  const res = el('div', 'lim-result');
+  res.id = 'limResult';
+  panel.append(res);
 
   panel.append(el('div', 'lim-foot-note',
     'Un messaggio ogni 30 secondi · resta pulito, resta gentile ◆'));
@@ -223,11 +227,15 @@ async function openPanel() {
   $('#limOverlay').classList.add('open');
   setResult('', '');
 
-  /* avvio il client: le connessioni si aprono SOLO ora */
+  /* avvio il client: le connessioni si aprono SOLO ora.
+     La chiave: URL (#k=…) → localStorage (initLimHub l'ha già salvata e
+     ripulita) → assente: il pannello spiega come ottenerla. */
   if (!state.client || !state.client.keyPresent) {
     if (state.client) { try { state.client.close(); } catch (_) {} state.client = null; }
+    const key = readEventKeyFromUrl() || readEventKey();
     state.client = await createLimClient({
       cfg,
+      keyB64: key || undefined,
       onHb: renderStatus,
       onStatus: renderStatus,
     });

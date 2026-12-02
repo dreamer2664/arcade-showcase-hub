@@ -8,9 +8,14 @@
     "dev": "node scripts/static-server.mjs 8765",
     "sync": "node scripts/sync_hub.mjs",
     "thumbs": "node scripts/capture_thumbnails.mjs --all",
-    "test": "node scripts/test_hub.mjs"
+    "test": "node scripts/test_hub.mjs",
+    "test:lim": "node scripts/test_lim.mjs",
+    "test:lim:unit": "node scripts/test_lim_unit.mjs"
   },
   "devDependencies": {
-    "playwright": "^1.65.2"
+    "aedes": "^1.2.0",
+    "playwright": "^1.65.2",
+    "websocket-stream": "^5.5.2",
+    "ws": "^8.23.1"
   }
 }

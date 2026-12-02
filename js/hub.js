@@ -457,6 +457,7 @@ function bootLim() {
   if (!limBootPromise) {
     limBootPromise = import('./lim/lim-hub.js')
       .then((m) => {
+        m.initLimHub();                       // inject del bottone + pulizia #k=…
         // deep-link #lim (es. test automatici): apri il pannello
         if (location.hash === '#lim') m.openPanel();
         return m;

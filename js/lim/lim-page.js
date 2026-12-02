@@ -17,7 +17,8 @@
    ========================================================================== */
 
 import { createReceiver, LS_STORE } from './lim-receiver.js';
-import { getConfig } from '../../lim.config.js';
+/* config unica: lim.config.js è uno script classico → window.getConfig */
+const getConfig = () => window.getConfig();
 
 const cfg = getConfig();
 const $ = (sel) => document.querySelector(sel);
@@ -38,16 +39,19 @@ let lastFlushAt = 0;
 const BATCH_MS = cfg.limits.queueMs || 700;
 
 /* -------------------------------------------------------------- ricezione -- */
+const urlKey = readKeyFromUrl();
 const receiver = createReceiver({
   cfg,
-  keyB64: readKeyFromUrl(),
+  keyB64: urlKey,
   onMessage: (msg) => queueMessage(msg),
   onStatus: renderConn,
+  onHb: renderConn,          // ogni beat aggiorna punto-connessione e banner pausa
 });
-if (!receiver.state.keyPresent) $('#limNoKey').classList.add('show');
+if (!urlKey) $('#limNoKey').classList.add('show');   // senza chiave: schermata explicativa
 receiver.start().then(() => {
-  // ripristino messaggi salvati (reload della LIM): li rimettiamo in colonna
-  for (const m of [...receiver.state.messages].reverse()) renderMessage(m, { instant: true, fresh: false });
+  // ripristino messaggi salvati (reload della LIM): [vecchio…nuovo] + prepend
+  // → il più recente resta in cima, come in arrivo live
+  for (const m of receiver.state.messages) renderMessage(m, { instant: true, fresh: false });
   renderConn();
   renderCount();
 });
@@ -80,7 +84,9 @@ function flushBatch() {
   flushTimer = null;
   lastFlushAt = Date.now();
   const batch = nodeQueue.splice(0, 4);      // al massimo 4 per raffica
-  for (const msg of batch.reverse()) renderMessage(msg, { fresh: true });
+  /* ordine di ARRIVO + prepend = il più recente resta in cima (i vecchi
+     scorrono giù). Niente reverse: ribalterebbe l'ordine within-batch. */
+  for (const msg of batch) renderMessage(msg, { fresh: true });
   trimNodes();
   renderCount();
   if (nodeQueue.length) flushTimer = setTimeout(flushBatch, BATCH_MS);
@@ -283,6 +289,7 @@ async function runDiagnostics() {
             cfg,
             onRaw: () => {},
             onStatus: () => {},
+            subscribe: ['in'],   // la diagnostica verifica solo reachability: 1 ascolto, niente affollamento
           });
           /* attendiamo online (max 2.5 s) */
           const tConn = performance.now();

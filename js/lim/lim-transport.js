@@ -35,10 +35,18 @@ export function topicNames(cfg, topicId) {
 }
 
 /* ------------------------------------------------------------------ adapter */
+/* ctx.subscribe: array di chiavi da ASCOLTARE (default: tutte).
+   Limitare l'ascolto è importante per ntfy: ogni topic apre un EventSource
+   e il browser ha un tetto di ~6 connessioni per origine — LIM ascolta solo
+   'in', l'hub solo 'ack'+'hb'. */
+const ALL_KEYS = ['in', 'ack', 'hb', 'probe'];
+
 function createMqttTransport(spec, ctx) {
   const { topicId, cfg, onRaw, onStatus } = ctx;
   const names = topicNames(cfg, topicId)[spec.kind];
   const KEYS = Object.fromEntries(Object.entries(names).map(([k, v]) => [v, k]));
+  const want = ctx.subscribe || ALL_KEYS;
+  const subTopics = want.map((k) => names[k]).filter(Boolean);
   let status = 'connecting';
   let client = null;
   let closed = false;
@@ -56,7 +64,7 @@ function createMqttTransport(spec, ctx) {
     });
     client.on('connect', () => {
       if (closed) return;
-      client.subscribe([names.in, names.ack, names.hb, names.probe], { qos: 0 }, () => setStatus('online'));
+      client.subscribe(subTopics, { qos: 0 }, () => setStatus('online'));
     });
     client.on('message', (topic, payload) => {
       const key = KEYS[String(topic)];
@@ -96,19 +104,24 @@ function createNtfyTransport(spec, ctx) {
   const base = String(spec.url || '').replace(/\/+$/, '');
   let status = 'connecting';
   let closed = false;
-  let es = null;
+  /* un EventSource PER topic d'interesse (ctx.subscribe): il browser ha un
+     tetto di ~6 connessioni per origine e su ntfy.sh ogni SSE conta — LIM
+     ascolta solo 'in', l'hub solo 'ack'+'hb'. */
+  const wantN = ctx.subscribe || ['in', 'ack', 'hb'];
+  const topics = wantN.map((k) => [k, names[k]]).filter(([, t]) => t);
+  const sseList = [];
   let pollTimer = null;
   let sseBrokenSince = 0;
   let lastPollTs = Math.floor(Date.now() / 1000);
   const seenIds = new Set();
   const setStatus = (s) => { if (status !== s) { status = s; onStatus && onStatus(spec.id, s); } };
 
-  const emitIfNew = (msgObj) => {
+  const emitIfNew = (key, msgObj) => {
     if (!msgObj || msgObj.event !== 'message') return;
     const id = String(msgObj.id || '');
     if (id && seenIds.has(id)) return;      // dedup SSE/polling
     if (id) { seenIds.add(id); if (seenIds.size > 400) seenIds.delete(seenIds.values().next().value); }
-    if (typeof msgObj.message === 'string') onRaw && onRaw('in', msgObj.message, spec.id);
+    if (typeof msgObj.message === 'string') onRaw && onRaw(key, msgObj.message, spec.id);
     if (typeof msgObj.time === 'number' && msgObj.time > lastPollTs) lastPollTs = msgObj.time;
   };
 
@@ -117,15 +130,17 @@ function createNtfyTransport(spec, ctx) {
     setStatus('online'); // il polling funziona: "online" anche senza SSE
     const poll = async () => {
       if (closed) return;
-      try {
-        const r = await fetch(`${base}/${names.in}/json?since=${lastPollTs}`, { cache: 'no-store' });
-        if (!r.ok) return;
-        const text = await r.text();
-        for (const line of text.split('\n')) {
-          if (!line.trim()) continue;
-          try { emitIfNew(JSON.parse(line)); } catch (_) {}
-        }
-      } catch (_) { /* rete momentaneamente giù: riprova al prossimo giro */ }
+      for (const [key, topic] of topics) {
+        try {
+          const r = await fetch(`${base}/${topic}/json?since=${lastPollTs}`, { cache: 'no-store' });
+          if (!r.ok) continue;
+          const text = await r.text();
+          for (const line of text.split('\n')) {
+            if (!line.trim()) continue;
+            try { emitIfNew(key, JSON.parse(line)); } catch (_) {}
+          }
+        } catch (_) { /* rete momentaneamente giù: riprova al prossimo giro */ }
+      }
     };
     poll();
     pollTimer = setInterval(poll, (cfg.ntfy && cfg.ntfy.pollFallbackMs) || 3000);
@@ -134,15 +149,19 @@ function createNtfyTransport(spec, ctx) {
 
   function openSse() {
     if (closed) return;
-    try { es = new EventSource(`${base}/${names.in}/sse`); } catch (_) { setStatus('offline'); scheduleFallback(); return; }
-    es.onopen = () => { sseBrokenSince = 0; setStatus('online'); stopPolling(); };
-    es.onmessage = (ev) => { try { emitIfNew(JSON.parse(ev.data)); } catch (_) {} };
-    es.addEventListener('keepalive', () => { sseBrokenSince = 0; });
-    es.onerror = () => {
-      if (closed) return;
-      setStatus('offline');
-      scheduleFallback();
-    };
+    for (const [key, topic] of topics) {
+      let es = null;
+      try { es = new EventSource(`${base}/${topic}/sse`); } catch (_) { setStatus('offline'); scheduleFallback(); continue; }
+      sseList.push(es);
+      es.onopen = () => { sseBrokenSince = 0; setStatus('online'); stopPolling(); };
+      es.onmessage = (ev) => { try { emitIfNew(key, JSON.parse(ev.data)); } catch (_) {} };
+      es.addEventListener('keepalive', () => { sseBrokenSince = 0; });
+      es.onerror = () => {
+        if (closed) return;
+        setStatus('offline');
+        scheduleFallback();
+      };
+    }
   }
   function scheduleFallback() {
     const giveUp = (cfg.ntfy && cfg.ntfy.sseGiveUpMs) || 8000;
@@ -173,7 +192,7 @@ function createNtfyTransport(spec, ctx) {
     },
     close() {
       closed = true;
-      try { es && es.close(); } catch (_) {}
+      for (const es of sseList) { try { es.close(); } catch (_) {} }
       stopPolling();
       setStatus('offline');
     },

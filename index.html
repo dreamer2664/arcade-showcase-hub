@@ -18,6 +18,10 @@
   </script>
   <!-- icone autoriali realmente disponibili (rigenerate da scripts/sync_hub.mjs --avatars) -->
   <script src="js/avatars.generated.js"></script>
+  <!-- LIM: config unica (script classico → window.LIM_CONFIG). Il modulo
+       SCRIVI SULLA LIM invece si carica ON DEMAND da js/hub.js: l'hub resta
+       leggero e offline-capable, il file di config costa pochi byte. -->
+  <script src="lim.config.js"></script>
 </head>
 <body>
 

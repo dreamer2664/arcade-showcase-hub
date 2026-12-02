@@ -24,7 +24,8 @@
 
 import { deriveEvent, seal, open } from './lim-crypto.js';
 import { createTransports } from './lim-transport.js';
-import { getConfig } from '../../lim.config.js';
+/* config unica: lim.config.js è uno script classico → window.getConfig */
+const getConfig = () => window.getConfig();
 
 export const LS_EVENT_KEY = 'lim.eventKey';
 export const LS_CLIENT_ID = 'lim.clientId';
@@ -40,6 +41,14 @@ export function readEventKey() {
     }
   } catch (_) {}
   try { return localStorage.getItem(LS_EVENT_KEY); } catch (_) { return null; }
+}
+
+/** Sola lettura dall'URL (niente localStorage): usata dai client di test. */
+export function readEventKeyFromUrl() {
+  try {
+    const m = String(location.hash || '').match(/[#&]k=([A-Za-z0-9_-]{22})/);
+    return m ? m[1] : null;
+  } catch (_) { return null; }
 }
 
 /** clientId stabile per questo browser/profilo (la LIM ci applica il rate-limit). */
@@ -63,7 +72,8 @@ export function getClientId() {
  */
 export async function createLimClient(o = {}) {
   const cfg = o.cfg || getConfig();
-  const keyB64 = o.keyB64 || readEventKey();
+  /* chiave: parametro esplicito > URL > localStorage (il receiver LIM fa lo stesso) */
+  const keyB64 = o.keyB64 || readEventKeyFromUrl() || (() => { try { return localStorage.getItem(LS_EVENT_KEY); } catch (_) { return null; } })();
   const state = {
     keyPresent: !!keyB64,
     topicId: null,
@@ -112,7 +122,11 @@ export async function createLimClient(o = {}) {
     } catch (_) { /* envelope non decifrabile/non nostro: scarta in silenzio */ }
   };
 
-  const transports = createTransports(cfg, state.topicId, { onRaw, onStatus: o.onStatus });
+  const transports = createTransports(cfg, state.topicId, {
+    onRaw,
+    onStatus: o.onStatus,
+    subscribe: ['ack', 'hb'],   // l'hub ASCOLTA solo ACK e heartbeat (no 'in': non gli serve)
+  });
 
   /* ---- pulizia waiters alla chiusura ---- */
   const close = () => {

@@ -23,7 +23,7 @@
      al successivo. Lista estendibile qui sotto (stesso schema).
    ========================================================================== */
 
-export const LIM_CONFIG = {
+const LIM_CONFIG = {
   version: 1,
 
   /* ---- video della LIM ---- */
@@ -85,7 +85,7 @@ export const LIM_CONFIG = {
 /* Config effettiva = LIM_CONFIG + eventuali override di test (window.LIM_CONFIG_OVERRIDE
    impostato via addInitScript nei test: relay locali, code accelerata, ecc.).
    Fusion superficiale per chiave di primo livello; per limits/trasports merge parziale. */
-export function getConfig() {
+function getConfig() {
   const base = LIM_CONFIG;
   const ov = (typeof window !== 'undefined' && window.LIM_CONFIG_OVERRIDE) || null;
   if (!ov) return base;
@@ -99,3 +99,10 @@ export function getConfig() {
     filter: { ...base.filter, ...(ov.filter || {}) },
   };
 }
+
+/* Script CLASSICO (niente export): espone tutto su window.
+   · lim.html lo carica con <script src="lim.config.js"> → window.getConfig()
+   · i moduli ESM (js/lim/*.js) NON lo importano: leggono window.LIM_CONFIG
+     / window.getConfig() — unico file di config, nessuna duplicazione. */
+window.LIM_CONFIG = LIM_CONFIG;
+window.getConfig = getConfig;

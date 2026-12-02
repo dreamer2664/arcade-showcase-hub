@@ -33,7 +33,8 @@
 import { deriveEvent, seal, open } from './lim-crypto.js';
 import { createTransports } from './lim-transport.js';
 import { analyze } from './lim-filter.js';
-import { getConfig } from '../../lim.config.js';
+/* config unica: lim.config.js è uno script classico → window.getConfig */
+const getConfig = () => window.getConfig();
 
 export const LS_STORE = 'lim.store.v1';
 
@@ -186,6 +187,7 @@ export function createReceiver(o = {}) {
     transports = createTransports(cfg, state.topicId, {
       onRaw: (key, text, tid) => { if (key === 'in') handleRaw(text, tid); },
       onStatus: o.onStatus,
+      subscribe: ['in'],        // la LIM ASCOLTA solo i messaggi in arrivo
     });
     hbTimer = setInterval(beat, L.heartbeatMs);
     beat();                                     // primo heartbeat immediato
