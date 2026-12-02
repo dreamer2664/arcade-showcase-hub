@@ -1,0 +1,69 @@
+{
+  "status": "PASS",
+  "complex_compositions": [
+    {
+      "engine": "chromium",
+      "two_complete_characters": true,
+      "companion": "drago/ambra/ali",
+      "manual_actor_scale": 135,
+      "ordered_transformed_stickers": 6,
+      "official_logo_no_rotation": true,
+      "custom_plaque_with_logo": true,
+      "pixels_exact": true,
+      "bytes": 5988463
+    },
+    {
+      "engine": "firefox",
+      "two_complete_characters": true,
+      "companion": "drago/ambra/ali",
+      "manual_actor_scale": 135,
+      "ordered_transformed_stickers": 6,
+      "official_logo_no_rotation": true,
+      "custom_plaque_with_logo": true,
+      "pixels_exact": true,
+      "bytes": 5287072
+    },
+    {
+      "engine": "webkit",
+      "two_complete_characters": true,
+      "companion": "drago/ambra/ali",
+      "manual_actor_scale": 135,
+      "ordered_transformed_stickers": 6,
+      "official_logo_no_rotation": true,
+      "custom_plaque_with_logo": true,
+      "pixels_exact": true,
+      "bytes": 4488420
+    }
+  ],
+  "offline": [
+    {
+      "engine": "chromium",
+      "context_offline": true,
+      "HTTP_requests": [],
+      "PNG_actual_download": true,
+      "copy_recipe_action_and_mailto_present": true
+    },
+    {
+      "engine": "firefox",
+      "context_offline": true,
+      "HTTP_requests": [],
+      "PNG_actual_download": true,
+      "copy_recipe_action_and_mailto_present": true
+    },
+    {
+      "engine": "webkit",
+      "context_offline": true,
+      "HTTP_requests": [],
+      "PNG_actual_download": true,
+      "copy_recipe_action_and_mailto_present": true
+    }
+  ],
+  "memory_export": {
+    "engine": "chromium",
+    "sampling_interval_ms": 20,
+    "samples": 79,
+    "peak_JS_heap_bytes": 48263741,
+    "under_150MB_JS_heap_only": true,
+    "total_native_memory": "NOT MEASURED; images, canvas backing stores, GPU, OS and browser process excluded. Total <150 MB NOT certified."
+  }
+}

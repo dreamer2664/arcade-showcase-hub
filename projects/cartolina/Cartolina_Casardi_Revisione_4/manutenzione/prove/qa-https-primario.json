@@ -1,0 +1,534 @@
+{
+  "status": "PASS",
+  "origin": "https://dreamer2664.github.io/cartolina-casardi-ricezione/",
+  "anonymous": true,
+  "files": [
+    {
+      "path": "v2/app.js",
+      "bytes": 100083,
+      "sha256": "0fa17564ebdb3d091a81bf07d7e4012008e185c446e2a89e6fd3685df0dd68b8",
+      "HTTP": 200,
+      "content_type": "application/javascript; charset=utf-8",
+      "server_date": "Mon, 30 Nov 2026 17:48:03 GMT"
+    },
+    {
+      "path": "v2/index.html",
+      "bytes": 7339,
+      "sha256": "c22059066818e1260bbc647ccba6543cc8b557c69bd0d074c8179b78ef2d60ae",
+      "HTTP": 200,
+      "content_type": "text/html; charset=utf-8",
+      "server_date": "Mon, 30 Nov 2026 17:48:03 GMT"
+    },
+    {
+      "path": "v2/fonts.css",
+      "bytes": 434,
+      "sha256": "066fbae0e9611e857b4fbd4c5dc512387ec532c9fec832effd23048cedcc4355",
+      "HTTP": 200,
+      "content_type": "text/css; charset=utf-8",
+      "server_date": "Mon, 30 Nov 2026 17:48:03 GMT"
+    },
+    {
+      "path": "v2/receiver.css",
+      "bytes": 4127,
+      "sha256": "488d924311a876a8befb2140465d13cb087cf8713bbbea4f1300a4e7b7881691",
+      "HTTP": 200,
+      "content_type": "text/css; charset=utf-8",
+      "server_date": "Mon, 30 Nov 2026 17:48:03 GMT"
+    },
+    {
+      "path": "v2/assets/asset-manifest.json",
+      "bytes": 16258,
+      "sha256": "7f5cc3b204a3c16ce2f272abbe39eafed7d440c50e06a485f4e396bb9cc67f30",
+      "HTTP": 200,
+      "content_type": "application/json; charset=utf-8",
+      "server_date": "Mon, 30 Nov 2026 17:48:04 GMT"
+    },
+    {
+      "path": "v2/assets/groups/avatar.json",
+      "bytes": 206514,
+      "sha256": "6f7c441afc28e1d22089002b141aa305b7f59daaf4c4c3913e20dc1922c5066d",
+      "HTTP": 200,
+      "content_type": "application/json; charset=utf-8",
+      "server_date": "Mon, 30 Nov 2026 17:48:04 GMT"
+    },
+    {
+      "path": "v2/assets/groups/core.json",
+      "bytes": 43928,
+      "sha256": "882b87a121e7c3e215535c406c1fb54116a286cd15da25c347112d06943830e5",
+      "HTTP": 200,
+      "content_type": "application/json; charset=utf-8",
+      "server_date": "Mon, 30 Nov 2026 17:48:04 GMT"
+    },
+    {
+      "path": "v2/assets/groups/legal.json",
+      "bytes": 158224,
+      "sha256": "6cf203425d3be5a6609bb81a0d8b24e18ce4858e5ce409e243a00a6adf0bdc8c",
+      "HTTP": 200,
+      "content_type": "application/json; charset=utf-8",
+      "server_date": "Mon, 30 Nov 2026 17:48:04 GMT"
+    },
+    {
+      "path": "v2/assets/images/castellobarletta-photo.avif",
+      "bytes": 117388,
+      "sha256": "a43739a754cda542931fb19d1ea833225bcbd7ca11740772db600f547da03273",
+      "HTTP": 200,
+      "content_type": "image/avif",
+      "server_date": "Mon, 30 Nov 2026 17:48:04 GMT"
+    },
+    {
+      "path": "v2/assets/images/castellobarletta-nes.webp",
+      "bytes": 59764,
+      "sha256": "3d7c2518c716766ae28b2b373fa1589ad560bc5cd069201e7c8c95c0af347f6f",
+      "HTTP": 200,
+      "content_type": "image/webp",
+      "server_date": "Mon, 30 Nov 2026 17:48:04 GMT"
+    },
+    {
+      "path": "v2/assets/images/taormina-nes.webp",
+      "bytes": 73290,
+      "sha256": "856b7577fbc39c521126b8fe8d701bb5d613f9e2fddda7ee6ab776c38a9bf92d",
+      "HTTP": 200,
+      "content_type": "image/webp",
+      "server_date": "Mon, 30 Nov 2026 17:48:04 GMT"
+    },
+    {
+      "path": "v2/assets/images/foro-photo.avif",
+      "bytes": 274041,
+      "sha256": "ea4d944fef5a8db558cc757f0b7d742c2d8f61a78870ace610b75dc91871a50c",
+      "HTTP": 200,
+      "content_type": "image/avif",
+      "server_date": "Mon, 30 Nov 2026 17:48:04 GMT"
+    },
+    {
+      "path": "v2/assets/images/pompei-photo.avif",
+      "bytes": 103749,
+      "sha256": "9f047bbe00779c87811db255f218222b5c792551bef44f2dbde47e18ef2a1b6d",
+      "HTTP": 200,
+      "content_type": "image/avif",
+      "server_date": "Mon, 30 Nov 2026 17:48:04 GMT"
+    },
+    {
+      "path": "v2/assets/images/casardi-photo.avif",
+      "bytes": 8489,
+      "sha256": "618686727b9863f7dc9e607cd5d23765c73333abe42db862c317b002e24551fa",
+      "HTTP": 200,
+      "content_type": "image/avif",
+      "server_date": "Mon, 30 Nov 2026 17:48:04 GMT"
+    },
+    {
+      "path": "v2/assets/images/biblioteca-nes.webp",
+      "bytes": 66234,
+      "sha256": "56fcf875f86a8e49490d74fe728a570edffaa541bcec471f6fa588c09571905b",
+      "HTTP": 200,
+      "content_type": "image/webp",
+      "server_date": "Mon, 30 Nov 2026 17:48:04 GMT"
+    },
+    {
+      "path": "v2/assets/images/casteldelmonte-nes.webp",
+      "bytes": 64036,
+      "sha256": "6a6bfcbdf8437918b0491e0c9efccd1f8ea1fccb699459f0f59d1a2873a59bd8",
+      "HTTP": 200,
+      "content_type": "image/webp",
+      "server_date": "Mon, 30 Nov 2026 17:48:04 GMT"
+    },
+    {
+      "path": "v2/assets/images/biblioteca-photo.avif",
+      "bytes": 104942,
+      "sha256": "70a6824b6018ff2bc2d4ef8f0c57d1013b0303eb55277f2ae53cc98b9a78dcd0",
+      "HTTP": 200,
+      "content_type": "image/avif",
+      "server_date": "Mon, 30 Nov 2026 17:48:04 GMT"
+    },
+    {
+      "path": "v2/assets/images/pantheon-photo.avif",
+      "bytes": 169507,
+      "sha256": "d88278a712a7193f59d12e6612ef0488d4117ea5104e144a79539ff2ce84f21e",
+      "HTTP": 200,
+      "content_type": "image/avif",
+      "server_date": "Mon, 30 Nov 2026 17:48:04 GMT"
+    },
+    {
+      "path": "v2/assets/images/casardi-nes.webp",
+      "bytes": 97942,
+      "sha256": "1b6118e4fa361693858efbb19bc30485e5552bebfe987e1151fc60f0f890c967",
+      "HTTP": 200,
+      "content_type": "image/webp",
+      "server_date": "Mon, 30 Nov 2026 17:48:04 GMT"
+    },
+    {
+      "path": "v2/assets/images/casteldelmonte-photo.avif",
+      "bytes": 136350,
+      "sha256": "5b8ffbf5624f32428fb039e5e7cf85a397078cd220e95f321e370808ba138877",
+      "HTTP": 200,
+      "content_type": "image/avif",
+      "server_date": "Mon, 30 Nov 2026 17:48:04 GMT"
+    },
+    {
+      "path": "v2/assets/images/paestum-nes.webp",
+      "bytes": 72374,
+      "sha256": "163755495ff23c4e83b20b26da646808848271b293da93148afabd2abdee6f99",
+      "HTTP": 200,
+      "content_type": "image/webp",
+      "server_date": "Mon, 30 Nov 2026 17:48:04 GMT"
+    },
+    {
+      "path": "v2/assets/images/foro-nes.webp",
+      "bytes": 85984,
+      "sha256": "a41613ef9c8476ec2b387641780523543732cdff5be934f3905026cf12dab08c",
+      "HTTP": 200,
+      "content_type": "image/webp",
+      "server_date": "Mon, 30 Nov 2026 17:48:04 GMT"
+    },
+    {
+      "path": "v2/assets/images/acropoli-photo.avif",
+      "bytes": 176233,
+      "sha256": "f359b01f0aa5a92033fa035b4c72896c82c0d1f34a55cefce367f9fcafa7b8a6",
+      "HTTP": 200,
+      "content_type": "image/avif",
+      "server_date": "Mon, 30 Nov 2026 17:48:04 GMT"
+    },
+    {
+      "path": "v2/assets/images/taormina-photo.avif",
+      "bytes": 167182,
+      "sha256": "276c01314cef4283d3b82adf608576478f36b338dda94639b512ba3a0dc8379c",
+      "HTTP": 200,
+      "content_type": "image/avif",
+      "server_date": "Mon, 30 Nov 2026 17:48:04 GMT"
+    },
+    {
+      "path": "v2/assets/images/pompei-nes.webp",
+      "bytes": 59782,
+      "sha256": "ebc1d5cee2abafd50a0e0797d9b106fbf967ee30810ce47b23b804952351169c",
+      "HTTP": 200,
+      "content_type": "image/webp",
+      "server_date": "Mon, 30 Nov 2026 17:48:04 GMT"
+    },
+    {
+      "path": "v2/assets/images/acropoli-nes.webp",
+      "bytes": 60166,
+      "sha256": "4787e57c13b96a2994841ee5c0c4458417172c52df06261f289e0498e677d265",
+      "HTTP": 200,
+      "content_type": "image/webp",
+      "server_date": "Mon, 30 Nov 2026 17:48:05 GMT"
+    },
+    {
+      "path": "v2/assets/images/colosseo-photo.avif",
+      "bytes": 129368,
+      "sha256": "a9ebe196a369da27e797ee134c52b2225b6483ba05c72a26299410fc5369ca5d",
+      "HTTP": 200,
+      "content_type": "image/avif",
+      "server_date": "Mon, 30 Nov 2026 17:48:05 GMT"
+    },
+    {
+      "path": "v2/assets/images/colosseo-nes.webp",
+      "bytes": 60806,
+      "sha256": "c2b073231f2cfffe5eb3db091b8bcd73c697e09e0ff380f226a941443c831f28",
+      "HTTP": 200,
+      "content_type": "image/webp",
+      "server_date": "Mon, 30 Nov 2026 17:48:05 GMT"
+    },
+    {
+      "path": "v2/assets/images/pantheon-nes.webp",
+      "bytes": 62768,
+      "sha256": "5454e28f395d17c5eba49ddd4250086541f42a87f510923a7f31e21060abf2e5",
+      "HTTP": 200,
+      "content_type": "image/webp",
+      "server_date": "Mon, 30 Nov 2026 17:48:05 GMT"
+    },
+    {
+      "path": "v2/assets/images/epidauro-photo.avif",
+      "bytes": 281030,
+      "sha256": "c16830c81d27ba33092be43574cb8840a0ae089b663ca353562672e264c6dc5f",
+      "HTTP": 200,
+      "content_type": "image/avif",
+      "server_date": "Mon, 30 Nov 2026 17:48:05 GMT"
+    },
+    {
+      "path": "v2/assets/images/paestum-photo.avif",
+      "bytes": 154041,
+      "sha256": "ab163367a0a60c9e27906d6768d86ed86a192450b0ea34bc9f115eafd124ddc4",
+      "HTTP": 200,
+      "content_type": "image/avif",
+      "server_date": "Mon, 30 Nov 2026 17:48:05 GMT"
+    },
+    {
+      "path": "v2/assets/images/epidauro-nes.webp",
+      "bytes": 68938,
+      "sha256": "9e65c6b598ef6e2fc35ed1accb47987a0080469207b9c89ca6dffc6338038855",
+      "HTTP": 200,
+      "content_type": "image/webp",
+      "server_date": "Mon, 30 Nov 2026 17:48:05 GMT"
+    },
+    {
+      "path": "v2/assets/fonts/casardi-pixel.woff2",
+      "bytes": 25660,
+      "sha256": "4924287ef406d00e71ae56262270f8846adfc26d801705603ba1e5d3759aace9",
+      "HTTP": 200,
+      "content_type": "font/woff2",
+      "server_date": "Mon, 30 Nov 2026 17:48:05 GMT"
+    },
+    {
+      "path": "v2/assets/fonts/garamond.woff2",
+      "bytes": 110704,
+      "sha256": "12beb9a44c05359f627fef4053431969dd95bbb4ec2b2d8d2a76979e36188f9a",
+      "HTTP": 200,
+      "content_type": "font/woff2",
+      "server_date": "Mon, 30 Nov 2026 17:48:05 GMT"
+    },
+    {
+      "path": "v2/assets/fonts/cinzel.woff2",
+      "bytes": 42752,
+      "sha256": "2ead3a11caf7afee8f7a9dac7b7456bc65d35eeddec27ac9a5b07a90cc37909c",
+      "HTTP": 200,
+      "content_type": "font/woff2",
+      "server_date": "Mon, 30 Nov 2026 17:48:05 GMT"
+    },
+    {
+      "path": "v2/assets/stickers/logo_casardi-nes.webp",
+      "bytes": 3166,
+      "sha256": "1962ed8d5e46346c2dfe8c3011f547e543018302ca1d8181bf7fce1f6017484f",
+      "HTTP": 200,
+      "content_type": "image/webp",
+      "server_date": "Mon, 30 Nov 2026 17:48:05 GMT"
+    },
+    {
+      "path": "v2/assets/stickers/lira-nes.webp",
+      "bytes": 2476,
+      "sha256": "1873fcd7c6850b7d04c02b0a1935b13a7f53b5a2f2ac3e24c44aaf1e43cd2903",
+      "HTTP": 200,
+      "content_type": "image/webp",
+      "server_date": "Mon, 30 Nov 2026 17:48:05 GMT"
+    },
+    {
+      "path": "v2/assets/stickers/alloro-photo.webp",
+      "bytes": 1484,
+      "sha256": "adfb6ca58c8d7cefe23e11a9d5473875ec59706f66e2eb917f6b86115c6ebee1",
+      "HTTP": 200,
+      "content_type": "image/webp",
+      "server_date": "Mon, 30 Nov 2026 17:48:05 GMT"
+    },
+    {
+      "path": "v2/assets/stickers/pegaso-photo.webp",
+      "bytes": 1958,
+      "sha256": "0762efd18c8fb44fa22c2e5cc6c2a6f3aea0d6cd74ff6827a0a34fea537e6775",
+      "HTTP": 200,
+      "content_type": "image/webp",
+      "server_date": "Mon, 30 Nov 2026 17:48:05 GMT"
+    },
+    {
+      "path": "v2/assets/stickers/pegaso-nes.webp",
+      "bytes": 1958,
+      "sha256": "0762efd18c8fb44fa22c2e5cc6c2a6f3aea0d6cd74ff6827a0a34fea537e6775",
+      "HTTP": 200,
+      "content_type": "image/webp",
+      "server_date": "Mon, 30 Nov 2026 17:48:05 GMT"
+    },
+    {
+      "path": "v2/assets/stickers/logo_casardi-photo.webp",
+      "bytes": 190896,
+      "sha256": "f9eda31b468428406dc105299683477164afda67bb01180e1e0f27490c8eeece",
+      "HTTP": 200,
+      "content_type": "image/webp",
+      "server_date": "Mon, 30 Nov 2026 17:48:05 GMT"
+    },
+    {
+      "path": "v2/assets/stickers/lira-photo.webp",
+      "bytes": 2476,
+      "sha256": "1873fcd7c6850b7d04c02b0a1935b13a7f53b5a2f2ac3e24c44aaf1e43cd2903",
+      "HTTP": 200,
+      "content_type": "image/webp",
+      "server_date": "Mon, 30 Nov 2026 17:48:05 GMT"
+    },
+    {
+      "path": "v2/assets/stickers/astrolabio-photo.webp",
+      "bytes": 2660,
+      "sha256": "16c262955e7faecfe67e1022398fae2e3bebf6481f8809f4e47d54522147987a",
+      "HTTP": 200,
+      "content_type": "image/webp",
+      "server_date": "Mon, 30 Nov 2026 17:48:05 GMT"
+    },
+    {
+      "path": "v2/assets/stickers/astrolabio-nes.webp",
+      "bytes": 2660,
+      "sha256": "16c262955e7faecfe67e1022398fae2e3bebf6481f8809f4e47d54522147987a",
+      "HTTP": 200,
+      "content_type": "image/webp",
+      "server_date": "Mon, 30 Nov 2026 17:48:05 GMT"
+    },
+    {
+      "path": "v2/assets/stickers/libro-nes.webp",
+      "bytes": 1542,
+      "sha256": "58142f23e26a862dd5b9ffb52db1fe3a9e26cfea22e941db3a045a2837f86768",
+      "HTTP": 200,
+      "content_type": "image/webp",
+      "server_date": "Mon, 30 Nov 2026 17:48:05 GMT"
+    },
+    {
+      "path": "v2/assets/stickers/capitello-photo.webp",
+      "bytes": 1750,
+      "sha256": "1332ea9aa6fa87517ea8b1ef38e504fb556eea24a15508717b95bf9cc9b2aea5",
+      "HTTP": 200,
+      "content_type": "image/webp",
+      "server_date": "Mon, 30 Nov 2026 17:48:05 GMT"
+    },
+    {
+      "path": "v2/assets/stickers/capitello-nes.webp",
+      "bytes": 1750,
+      "sha256": "1332ea9aa6fa87517ea8b1ef38e504fb556eea24a15508717b95bf9cc9b2aea5",
+      "HTTP": 200,
+      "content_type": "image/webp",
+      "server_date": "Mon, 30 Nov 2026 17:48:05 GMT"
+    },
+    {
+      "path": "v2/assets/stickers/libro-photo.webp",
+      "bytes": 1542,
+      "sha256": "58142f23e26a862dd5b9ffb52db1fe3a9e26cfea22e941db3a045a2837f86768",
+      "HTTP": 200,
+      "content_type": "image/webp",
+      "server_date": "Mon, 30 Nov 2026 17:48:05 GMT"
+    },
+    {
+      "path": "v2/assets/stickers/teatro-nes.webp",
+      "bytes": 1690,
+      "sha256": "2e14ad2af215ebd2c9270a78573e39187132f81f7627dcde413421fb42529653",
+      "HTTP": 200,
+      "content_type": "image/webp",
+      "server_date": "Mon, 30 Nov 2026 17:48:05 GMT"
+    },
+    {
+      "path": "v2/assets/stickers/teatro-photo.webp",
+      "bytes": 1690,
+      "sha256": "2e14ad2af215ebd2c9270a78573e39187132f81f7627dcde413421fb42529653",
+      "HTTP": 200,
+      "content_type": "image/webp",
+      "server_date": "Mon, 30 Nov 2026 17:48:05 GMT"
+    },
+    {
+      "path": "v2/assets/stickers/alloro-nes.webp",
+      "bytes": 1484,
+      "sha256": "adfb6ca58c8d7cefe23e11a9d5473875ec59706f66e2eb917f6b86115c6ebee1",
+      "HTTP": 200,
+      "content_type": "image/webp",
+      "server_date": "Mon, 30 Nov 2026 17:48:05 GMT"
+    },
+    {
+      "path": "routing-v2.json",
+      "bytes": 90,
+      "sha256": "c881fa1ac72024954671c55a577179a5fa3a9841b674dd3e77c27e7a24e88983",
+      "HTTP": 200,
+      "content_type": "application/json; charset=utf-8",
+      "server_date": "Mon, 30 Nov 2026 17:48:05 GMT"
+    }
+  ],
+  "browsers": [
+    {
+      "engine": "chromium",
+      "version": "159.0.8154.6",
+      "mode": "photo",
+      "two_characters": true,
+      "companion_and_stickers_and_plaque": true,
+      "actual_PNG_download": true,
+      "PNG_bytes": 8350846,
+      "PNG_size": [
+        3000,
+        2000
+      ],
+      "errors": [],
+      "foreign_origins": [],
+      "token": "AtwGr3lrDbbWaw8IVlAAAAAAABAMgIBs8AEIIABAhCFGAaiAzKu_xVaPAWpYs3AAXA0EIA"
+    },
+    {
+      "engine": "chromium",
+      "version": "159.0.8154.6",
+      "mode": "nes",
+      "two_characters": true,
+      "companion_and_stickers_and_plaque": true,
+      "actual_PNG_download": true,
+      "PNG_bytes": 469914,
+      "PNG_size": [
+        3000,
+        2000
+      ],
+      "errors": [],
+      "foreign_origins": [],
+      "token": "AtwGr3lrDbbWaw8IVogAAAAAABAMgIBs8AEIIABAhCFGAaiAzKu_xVaPAWpYs3AAL2vemA"
+    },
+    {
+      "engine": "firefox",
+      "version": "159.0",
+      "mode": "photo",
+      "two_characters": true,
+      "companion_and_stickers_and_plaque": true,
+      "actual_PNG_download": true,
+      "PNG_bytes": 6463309,
+      "PNG_size": [
+        3000,
+        2000
+      ],
+      "errors": [],
+      "foreign_origins": [],
+      "token": "AtwGr3lrDbbeaw8IXlAAAAAAABAMgIBs8AEIIABAhCFGAaiAzKu_xVaPAWpYs3AAVt408Q"
+    },
+    {
+      "engine": "firefox",
+      "version": "159.0",
+      "mode": "nes",
+      "two_characters": true,
+      "companion_and_stickers_and_plaque": true,
+      "actual_PNG_download": true,
+      "PNG_bytes": 662099,
+      "PNG_size": [
+        3000,
+        2000
+      ],
+      "errors": [],
+      "foreign_origins": [],
+      "token": "AtwGr3lrDbbeaw8IXogAAAAAABAMgIBs8AEIIABAhCFGAaiAzKu_xVaPAWpYs3AAJbjuSQ"
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "mode": "photo",
+      "two_characters": true,
+      "companion_and_stickers_and_plaque": true,
+      "actual_PNG_download": true,
+      "PNG_bytes": 6143289,
+      "PNG_size": [
+        3000,
+        2000
+      ],
+      "errors": [],
+      "foreign_origins": [],
+      "token": "AtwGr3lrDbboaw8IaFAAAAAAABAMgIBs8AEIIABAhCFGAaiAzKu_xVaPAWpYs3AA9I0A-w"
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "mode": "nes",
+      "two_characters": true,
+      "companion_and_stickers_and_plaque": true,
+      "actual_PNG_download": true,
+      "PNG_bytes": 321472,
+      "PNG_size": [
+        3000,
+        2000
+      ],
+      "errors": [],
+      "foreign_origins": [],
+      "token": "AtwGr3lrDbboaw8IaIgAAAAAABAMgIBs8AEIIABAhCFGAaiAzKu_xVaPAWpYs3AAh-vaQw"
+    }
+  ],
+  "expired_real_HTTPS": [
+    "chromium",
+    "firefox",
+    "webkit"
+  ],
+  "v1_public_unchanged": {
+    "GitHub_HTTP": 200,
+    "GitHub_HTML_exact": true,
+    "Netlify_HTTP": 200,
+    "Netlify_previous_receiver_present": true,
+    "no_v1_writes": true
+  },
+  "verified_at_utc": "2026-11-30T17:48:33.141048+00:00"
+}

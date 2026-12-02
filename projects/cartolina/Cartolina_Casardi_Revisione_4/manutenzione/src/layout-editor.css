@@ -1,0 +1,54 @@
+/* Shared optional composition panel: self-contained and keyboard/touch accessible. */
+.editable-card .composition-overlay{position:absolute;inset:0;pointer-events:none;z-index:2}
+.editable-card .composition-overlay button{position:absolute;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab;margin:0;padding:0;min-height:0;min-width:0;border:0;border-radius:0;background:none;box-shadow:none;outline:none;transform-origin:center;opacity:1}
+.editable-card .composition-overlay button:active{cursor:grabbing}
+.editable-card .composition-overlay button:disabled{pointer-events:none}
+.editable-card .composition-overlay button.card-hit{z-index:1}
+.editable-card .composition-overlay button.card-hit:hover,.editable-card .composition-overlay button.card-hit:focus-visible{outline:1px dashed #a2f6e1;outline-offset:4px;background:#a2f6e108}
+.editable-card .composition-overlay .card-sticker.selected,.editable-card .composition-overlay .card-sticker:hover,.editable-card .composition-overlay .card-sticker:focus-visible{outline:1px dashed #82e4c4;outline-offset:3px}
+.editable-card .composition-overlay .card-sticker img{width:100%;height:100%;object-fit:fill;max-width:none;pointer-events:none}
+.editable-card .composition-ghost{position:absolute;max-width:none;pointer-events:none;object-fit:fill;z-index:0;image-rendering:pixelated}
+.editable-card .composition-ghost[hidden]{display:none!important}
+.editable-card .move-tag{position:absolute;white-space:nowrap;left:50%;top:100%;transform:translate(-50%,7px);padding:4px 6px;color:#11182b;background:#a2f6e1;border:1px solid #101426;font:12px/1.4 ui-monospace,monospace;opacity:0;pointer-events:none}
+.editable-card .card-hit:focus-visible .move-tag,.editable-card .card-hit:hover .move-tag{opacity:1}
+.editable-card .preview-loading,.editable-card .loading{z-index:5;pointer-events:auto}
+.composition-panel{--ed-bg:#151c32;--ed-panel:#202940;--ed-line:#52617f;--ed-ink:#f5efd9;--ed-muted:#b8c5d8;--ed-gold:#f1c675;--ed-mint:#82e4c4;margin:26px 0 18px;padding:23px;background:var(--ed-bg);border:2px solid var(--ed-line);box-shadow:4px 4px 0 #080b16;color:var(--ed-ink);font:12px/1.75 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
+.composition-panel *{box-sizing:border-box}
+.composition-panel h3{font:600 20px/1.4 ui-monospace,monospace;letter-spacing:-.04em;margin:0;color:var(--ed-ink)}
+.composition-panel p{margin:0 0 15px}
+.composition-panel .editor-kicker{font-size:12px;letter-spacing:.09em;color:var(--ed-gold);margin:0 0 6px}
+.composition-panel .editor-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:14px;flex-wrap:wrap}
+.composition-panel .editor-history{display:flex;gap:7px;flex-wrap:wrap}
+.composition-panel .editor-help,.composition-panel .editor-note{color:var(--ed-muted);font:12px/1.8 ui-monospace,monospace}
+.composition-panel .editor-fields{display:block;margin:0;padding:0;border:0;min-width:0}
+.composition-panel .editor-section{padding:15px 0;border-top:1px solid var(--ed-line)}
+.composition-panel .editor-section>summary{list-style:revert;cursor:pointer;color:var(--ed-ink);font-weight:700;font-size:12px;min-height:36px;line-height:1.8;display:list-item;padding:6px 0}
+.composition-panel .editor-section[open]>summary{margin-bottom:10px}
+.composition-panel .editor-count{color:var(--ed-mint);white-space:nowrap;font-weight:400;font-size:12px;margin-left:9px}
+.composition-panel .sticker-picker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:16px 0}
+.composition-panel .sticker-choice{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;background:var(--ed-panel);border:1px solid var(--ed-line);border-radius:0;box-shadow:2px 2px 0 #0b1020;color:var(--ed-ink);padding:11px 5px 10px;font:12px/1.6 ui-monospace,monospace;min-width:0;min-height:107px;text-align:center;cursor:pointer}
+.composition-panel .sticker-choice img{width:54px;height:54px;object-fit:contain;image-rendering:pixelated;max-width:100%}
+.composition-panel .sticker-choice[data-add-sticker="logo_casardi"] img{image-rendering:auto}
+.composition-panel .sticker-choice.selected{border-color:var(--ed-mint);background:#223d41;box-shadow:inset 0 0 0 1px var(--ed-mint)}
+.composition-panel .sticker-choice:hover:not(:disabled){border-color:var(--ed-gold)}
+.composition-panel .sticker-tools{background:#0d1427;padding:14px;margin:13px 0 3px;border-left:2px solid var(--ed-mint)}
+.composition-panel .selected-sticker-title{font-weight:700;font-size:12px;color:var(--ed-gold);margin-bottom:12px}
+.composition-panel .editor-range{display:block;font:12px/1.6 ui-monospace,monospace;color:var(--ed-ink);margin:12px 0 17px}
+.composition-panel .editor-range>span{display:flex;justify-content:space-between;gap:12px;margin-bottom:5px}
+.composition-panel .editor-range output{color:var(--ed-mint);font:inherit}
+.composition-panel input[type="range"]{width:100%;display:block;accent-color:var(--ed-mint);height:34px;min-height:34px;padding:0;background:none;cursor:pointer}
+.composition-panel .editor-small{display:inline-flex;justify-content:center;align-items:center;min-height:44px;padding:8px 11px;background:var(--ed-panel);color:var(--ed-ink);border:1px solid var(--ed-line);border-radius:0;font:12px/1.5 ui-monospace,monospace;cursor:pointer;box-shadow:none;margin:0}
+.composition-panel .editor-small:hover:not(:disabled){border-color:var(--ed-mint)}
+.composition-panel .editor-inline{display:flex;gap:10px;flex-wrap:wrap}
+.composition-panel .plaque-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 15px}
+.composition-panel .plaque-options label{display:block;font:12px/1.7 ui-monospace,monospace;color:var(--ed-muted);min-width:0}
+.composition-panel select{display:block;width:100%;min-width:0;min-height:47px;background:#0d1427;color:var(--ed-ink);border:1px solid var(--ed-line);border-radius:0;padding:8px 27px 8px 9px;font:12px/1.6 ui-monospace,monospace;margin-top:7px}
+.composition-panel .editor-provenance{font:12px/1.85 ui-monospace,monospace;color:var(--ed-muted);padding-top:13px;border-top:1px solid var(--ed-line);margin:0}
+.composition-panel .editor-status{font:12px/1.7 ui-monospace,monospace;color:var(--ed-mint);margin:15px 0 0}
+.composition-panel :focus-visible{outline:3px solid var(--ed-mint);outline-offset:3px}
+.composition-panel button:disabled,.composition-panel input:disabled{opacity:.4;cursor:not-allowed}
+.composition-panel.editor-busy{opacity:.7}
+@media(max-width:600px){.composition-panel{margin:22px 0 16px;padding:17px 14px;box-shadow:3px 3px 0 #080b16}.composition-panel h3{font-size:17px}.composition-panel .editor-heading{gap:12px;margin-bottom:17px}.composition-panel .sticker-picker{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.composition-panel .sticker-choice{font-size:12px;line-height:1.5;min-height:99px;padding:10px 3px;gap:8px}.composition-panel .sticker-choice img{width:45px;height:45px}.composition-panel .plaque-options{grid-template-columns:1fr;gap:13px}.composition-panel .editor-section>summary{font-size:12px}.composition-panel .editor-help,.composition-panel .editor-note{font-size:12px}.composition-panel .editor-history{gap:8px}.composition-panel .editor-history .editor-small{font-size:12px}.composition-panel .editor-kicker{font-size:12px}.composition-panel .editor-status{font-size:12px}.composition-panel .sticker-tools{padding:12px}.editable-card .move-tag{font-size:12px}}
+@media print{.composition-panel,.composition-overlay{display:none!important}}
+
+.editable-card .composition-overlay button.card-sticker::before{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:100%;height:100%;min-width:44px;min-height:44px;background:transparent}

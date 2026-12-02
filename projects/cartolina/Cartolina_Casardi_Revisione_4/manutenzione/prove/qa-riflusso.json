@@ -1,0 +1,807 @@
+{
+  "status": "PASS",
+  "method": "CSS viewport halved + device_scale_factor 2. Layout/raster equivalent to 200% desktop zoom; no native browser-chrome zoom or hardware certified.",
+  "states": [
+    {
+      "state": "chromium-720x450-2x-welcome",
+      "viewport": [
+        720,
+        450
+      ],
+      "document_width": 720,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "chromium-720x450-2x-info",
+      "viewport": [
+        720,
+        450
+      ],
+      "document_width": 720,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "chromium-720x450-2x-step-1",
+      "viewport": [
+        720,
+        450
+      ],
+      "document_width": 720,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "chromium-720x450-2x-step-2",
+      "viewport": [
+        720,
+        450
+      ],
+      "document_width": 720,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "chromium-720x450-2x-step-3",
+      "viewport": [
+        720,
+        450
+      ],
+      "document_width": 720,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "chromium-720x450-2x-step-4",
+      "viewport": [
+        720,
+        450
+      ],
+      "document_width": 720,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "chromium-720x450-2x-step-5",
+      "viewport": [
+        720,
+        450
+      ],
+      "document_width": 720,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "chromium-720x450-2x-step-6",
+      "viewport": [
+        720,
+        450
+      ],
+      "document_width": 720,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "chromium-720x450-2x-result",
+      "viewport": [
+        720,
+        450
+      ],
+      "document_width": 720,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "chromium-720x450-2x-qr-zoom",
+      "viewport": [
+        720,
+        450
+      ],
+      "document_width": 720,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "chromium-720x450-2x-reset",
+      "viewport": [
+        720,
+        450
+      ],
+      "document_width": 720,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "chromium-320x480-2x-welcome",
+      "viewport": [
+        320,
+        480
+      ],
+      "document_width": 320,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "chromium-320x480-2x-info",
+      "viewport": [
+        320,
+        480
+      ],
+      "document_width": 320,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "chromium-320x480-2x-step-1",
+      "viewport": [
+        320,
+        480
+      ],
+      "document_width": 320,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "chromium-320x480-2x-step-2",
+      "viewport": [
+        320,
+        480
+      ],
+      "document_width": 320,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "chromium-320x480-2x-step-3",
+      "viewport": [
+        320,
+        480
+      ],
+      "document_width": 320,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "chromium-320x480-2x-step-4",
+      "viewport": [
+        320,
+        480
+      ],
+      "document_width": 320,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "chromium-320x480-2x-step-5",
+      "viewport": [
+        320,
+        480
+      ],
+      "document_width": 320,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "chromium-320x480-2x-step-6",
+      "viewport": [
+        320,
+        480
+      ],
+      "document_width": 320,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "chromium-320x480-2x-result",
+      "viewport": [
+        320,
+        480
+      ],
+      "document_width": 320,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "chromium-320x480-2x-qr-zoom",
+      "viewport": [
+        320,
+        480
+      ],
+      "document_width": 320,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "chromium-320x480-2x-reset",
+      "viewport": [
+        320,
+        480
+      ],
+      "document_width": 320,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "firefox-720x450-2x-welcome",
+      "viewport": [
+        720,
+        450
+      ],
+      "document_width": 720,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "firefox-720x450-2x-info",
+      "viewport": [
+        720,
+        450
+      ],
+      "document_width": 720,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "firefox-720x450-2x-step-1",
+      "viewport": [
+        720,
+        450
+      ],
+      "document_width": 720,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "firefox-720x450-2x-step-2",
+      "viewport": [
+        720,
+        450
+      ],
+      "document_width": 720,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "firefox-720x450-2x-step-3",
+      "viewport": [
+        720,
+        450
+      ],
+      "document_width": 720,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "firefox-720x450-2x-step-4",
+      "viewport": [
+        720,
+        450
+      ],
+      "document_width": 720,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "firefox-720x450-2x-step-5",
+      "viewport": [
+        720,
+        450
+      ],
+      "document_width": 720,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "firefox-720x450-2x-step-6",
+      "viewport": [
+        720,
+        450
+      ],
+      "document_width": 720,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "firefox-720x450-2x-result",
+      "viewport": [
+        720,
+        450
+      ],
+      "document_width": 720,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "firefox-720x450-2x-qr-zoom",
+      "viewport": [
+        720,
+        450
+      ],
+      "document_width": 720,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "firefox-720x450-2x-reset",
+      "viewport": [
+        720,
+        450
+      ],
+      "document_width": 720,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "firefox-320x480-2x-welcome",
+      "viewport": [
+        320,
+        480
+      ],
+      "document_width": 320,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "firefox-320x480-2x-info",
+      "viewport": [
+        320,
+        480
+      ],
+      "document_width": 320,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "firefox-320x480-2x-step-1",
+      "viewport": [
+        320,
+        480
+      ],
+      "document_width": 320,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "firefox-320x480-2x-step-2",
+      "viewport": [
+        320,
+        480
+      ],
+      "document_width": 320,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "firefox-320x480-2x-step-3",
+      "viewport": [
+        320,
+        480
+      ],
+      "document_width": 320,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "firefox-320x480-2x-step-4",
+      "viewport": [
+        320,
+        480
+      ],
+      "document_width": 320,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "firefox-320x480-2x-step-5",
+      "viewport": [
+        320,
+        480
+      ],
+      "document_width": 320,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "firefox-320x480-2x-step-6",
+      "viewport": [
+        320,
+        480
+      ],
+      "document_width": 320,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "firefox-320x480-2x-result",
+      "viewport": [
+        320,
+        480
+      ],
+      "document_width": 320,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "firefox-320x480-2x-qr-zoom",
+      "viewport": [
+        320,
+        480
+      ],
+      "document_width": 320,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "firefox-320x480-2x-reset",
+      "viewport": [
+        320,
+        480
+      ],
+      "document_width": 320,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "webkit-720x450-2x-welcome",
+      "viewport": [
+        720,
+        450
+      ],
+      "document_width": 720,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "webkit-720x450-2x-info",
+      "viewport": [
+        720,
+        450
+      ],
+      "document_width": 720,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "webkit-720x450-2x-step-1",
+      "viewport": [
+        720,
+        450
+      ],
+      "document_width": 720,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "webkit-720x450-2x-step-2",
+      "viewport": [
+        720,
+        450
+      ],
+      "document_width": 720,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "webkit-720x450-2x-step-3",
+      "viewport": [
+        720,
+        450
+      ],
+      "document_width": 720,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "webkit-720x450-2x-step-4",
+      "viewport": [
+        720,
+        450
+      ],
+      "document_width": 720,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "webkit-720x450-2x-step-5",
+      "viewport": [
+        720,
+        450
+      ],
+      "document_width": 720,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "webkit-720x450-2x-step-6",
+      "viewport": [
+        720,
+        450
+      ],
+      "document_width": 720,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "webkit-720x450-2x-result",
+      "viewport": [
+        720,
+        450
+      ],
+      "document_width": 720,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "webkit-720x450-2x-qr-zoom",
+      "viewport": [
+        720,
+        450
+      ],
+      "document_width": 720,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "webkit-720x450-2x-reset",
+      "viewport": [
+        720,
+        450
+      ],
+      "document_width": 720,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "webkit-320x480-2x-welcome",
+      "viewport": [
+        320,
+        480
+      ],
+      "document_width": 320,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "webkit-320x480-2x-info",
+      "viewport": [
+        320,
+        480
+      ],
+      "document_width": 320,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "webkit-320x480-2x-step-1",
+      "viewport": [
+        320,
+        480
+      ],
+      "document_width": 320,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "webkit-320x480-2x-step-2",
+      "viewport": [
+        320,
+        480
+      ],
+      "document_width": 320,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "webkit-320x480-2x-step-3",
+      "viewport": [
+        320,
+        480
+      ],
+      "document_width": 320,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "webkit-320x480-2x-step-4",
+      "viewport": [
+        320,
+        480
+      ],
+      "document_width": 320,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "webkit-320x480-2x-step-5",
+      "viewport": [
+        320,
+        480
+      ],
+      "document_width": 320,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "webkit-320x480-2x-step-6",
+      "viewport": [
+        320,
+        480
+      ],
+      "document_width": 320,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "webkit-320x480-2x-result",
+      "viewport": [
+        320,
+        480
+      ],
+      "document_width": 320,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "webkit-320x480-2x-qr-zoom",
+      "viewport": [
+        320,
+        480
+      ],
+      "document_width": 320,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    },
+    {
+      "state": "webkit-320x480-2x-reset",
+      "viewport": [
+        320,
+        480
+      ],
+      "document_width": 320,
+      "overflow": false,
+      "main_count": 1,
+      "small_text": []
+    }
+  ],
+  "engines": [
+    {
+      "engine": "chromium",
+      "version": "159.0.8154.6",
+      "CSS_viewport": [
+        720,
+        450
+      ],
+      "raster_scale": 2,
+      "PNG_download": true,
+      "QR_independently_decoded": true,
+      "bottom_navigation_clearance": true
+    },
+    {
+      "engine": "chromium",
+      "version": "159.0.8154.6",
+      "CSS_viewport": [
+        320,
+        480
+      ],
+      "raster_scale": 2,
+      "PNG_download": true,
+      "QR_independently_decoded": true,
+      "bottom_navigation_clearance": true
+    },
+    {
+      "engine": "firefox",
+      "version": "159.0",
+      "CSS_viewport": [
+        720,
+        450
+      ],
+      "raster_scale": 2,
+      "PNG_download": true,
+      "QR_independently_decoded": true,
+      "bottom_navigation_clearance": true
+    },
+    {
+      "engine": "firefox",
+      "version": "159.0",
+      "CSS_viewport": [
+        320,
+        480
+      ],
+      "raster_scale": 2,
+      "PNG_download": true,
+      "QR_independently_decoded": true,
+      "bottom_navigation_clearance": true
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "CSS_viewport": [
+        720,
+        450
+      ],
+      "raster_scale": 2,
+      "PNG_download": true,
+      "QR_independently_decoded": true,
+      "bottom_navigation_clearance": true
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "CSS_viewport": [
+        320,
+        480
+      ],
+      "raster_scale": 2,
+      "PNG_download": true,
+      "QR_independently_decoded": true,
+      "bottom_navigation_clearance": true
+    }
+  ],
+  "HTML_sha256": "b433f406cbcbebf3f11ca5474a4ff249318c4034e55e002fd290492b8ae73299"
+}

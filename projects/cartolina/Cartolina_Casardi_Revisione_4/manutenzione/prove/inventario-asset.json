@@ -1,0 +1,1156 @@
+{
+  "HTML_bytes": 24887621,
+  "scenes": [
+    {
+      "id": "casardi",
+      "label": "Liceo Alfredo Casardi"
+    },
+    {
+      "id": "pantheon",
+      "label": "Pantheon"
+    },
+    {
+      "id": "foro",
+      "label": "Foro Romano · Arco di Tito"
+    },
+    {
+      "id": "epidauro",
+      "label": "Teatro di Epidauro"
+    },
+    {
+      "id": "biblioteca",
+      "label": "Biblioteca Malatestiana"
+    },
+    {
+      "id": "paestum",
+      "label": "Tempio di Hera II, Paestum"
+    },
+    {
+      "id": "colosseo",
+      "label": "Colosseo"
+    },
+    {
+      "id": "acropoli",
+      "label": "Acropoli di Atene · Partenone"
+    },
+    {
+      "id": "pompei",
+      "label": "Pompei · Foro"
+    },
+    {
+      "id": "taormina",
+      "label": "Teatro antico di Taormina"
+    },
+    {
+      "id": "casteldelmonte",
+      "label": "Castel del Monte"
+    },
+    {
+      "id": "castellobarletta",
+      "label": "Castello di Barletta"
+    }
+  ],
+  "core_JSON_bytes": 427563,
+  "assets": [
+    {
+      "path": ".images.casardi.photo",
+      "mime": "image/jpeg",
+      "bytes": 54412,
+      "sha256": "96070bed50aca9a6584509a323698181d9c639b588190118f7a6d30297060254",
+      "size": [
+        707,
+        491
+      ],
+      "mode": "RGB",
+      "format": "JPEG"
+    },
+    {
+      "path": ".images.casardi.nes",
+      "mime": "image/png",
+      "bytes": 106554,
+      "sha256": "535ea07d76de611c59988b7d51126f28dbbe0a54728576cf8a727d483c3fb12e",
+      "size": [
+        600,
+        400
+      ],
+      "mode": "P",
+      "format": "PNG"
+    },
+    {
+      "path": ".images.pantheon.photo",
+      "mime": "image/jpeg",
+      "bytes": 1635880,
+      "sha256": "c6e8abab22c58ec351c0791bed5d98761684fe0e5771667eb1a5be2a22952841",
+      "size": [
+        3000,
+        2250
+      ],
+      "mode": "RGB",
+      "format": "JPEG"
+    },
+    {
+      "path": ".images.pantheon.nes",
+      "mime": "image/png",
+      "bytes": 73410,
+      "sha256": "7a748c8b2c0129c32e0ff3c293af2bf378d6e437d15163264af0ce3dc8c69caf",
+      "size": [
+        600,
+        400
+      ],
+      "mode": "P",
+      "format": "PNG"
+    },
+    {
+      "path": ".images.foro.photo",
+      "mime": "image/jpeg",
+      "bytes": 1898758,
+      "sha256": "67eae0023ea59ff08109cf29cb132f670df0d60ab71625b49ab335a9f0dfab56",
+      "size": [
+        3000,
+        2325
+      ],
+      "mode": "RGB",
+      "format": "JPEG"
+    },
+    {
+      "path": ".images.foro.nes",
+      "mime": "image/png",
+      "bytes": 94376,
+      "sha256": "f53512c8033b05393717e61c6ae33d39065ce3b634a23a00f2a515070a982c8b",
+      "size": [
+        600,
+        400
+      ],
+      "mode": "P",
+      "format": "PNG"
+    },
+    {
+      "path": ".images.epidauro.photo",
+      "mime": "image/jpeg",
+      "bytes": 1846582,
+      "sha256": "b4da79f25f711c39e2aee13094da0e0d48d06b580e6174a564f7715c0c728c40",
+      "size": [
+        3000,
+        1997
+      ],
+      "mode": "RGB",
+      "format": "JPEG"
+    },
+    {
+      "path": ".images.epidauro.nes",
+      "mime": "image/png",
+      "bytes": 75374,
+      "sha256": "7af9104d1df3915346711ea183798dd0a2bec17251c7225ae4fd07d57ad3b4f6",
+      "size": [
+        600,
+        400
+      ],
+      "mode": "P",
+      "format": "PNG"
+    },
+    {
+      "path": ".images.biblioteca.photo",
+      "mime": "image/jpeg",
+      "bytes": 1045239,
+      "sha256": "10d0a7b85c7cae2d304eea065479d44ec1002b8f0a73f8d06d5026da1c6be2d6",
+      "size": [
+        3000,
+        2003
+      ],
+      "mode": "RGB",
+      "format": "JPEG"
+    },
+    {
+      "path": ".images.biblioteca.nes",
+      "mime": "image/png",
+      "bytes": 77031,
+      "sha256": "2c91115861566b79293ba670c0e3b2158d712724b334b9cb88bb737efcb4738b",
+      "size": [
+        600,
+        400
+      ],
+      "mode": "P",
+      "format": "PNG"
+    },
+    {
+      "path": ".images.paestum.photo",
+      "mime": "image/jpeg",
+      "bytes": 1339005,
+      "sha256": "b8cbe757b77f54f7160ea7049d24faefbba72d71d6d0a75d6f7bf5ca9d8566aa",
+      "size": [
+        3000,
+        1839
+      ],
+      "mode": "RGB",
+      "format": "JPEG"
+    },
+    {
+      "path": ".images.paestum.nes",
+      "mime": "image/png",
+      "bytes": 83187,
+      "sha256": "536f952e761ac0f0b80f4ffcb58738c87be7aa136f58e295e06823eee413bdc7",
+      "size": [
+        600,
+        400
+      ],
+      "mode": "P",
+      "format": "PNG"
+    },
+    {
+      "path": ".images.colosseo.photo",
+      "mime": "image/jpeg",
+      "bytes": 1111065,
+      "sha256": "91c2f3af8582807054d58c9a9eb6f4e6c5c650c66af3d45af4e1b87d580be120",
+      "size": [
+        3000,
+        1761
+      ],
+      "mode": "RGB",
+      "format": "JPEG"
+    },
+    {
+      "path": ".images.colosseo.nes",
+      "mime": "image/png",
+      "bytes": 71236,
+      "sha256": "56b572cbf39c2c7c4a95862a39faa68b935cb9839aa7c7e7ed9dde733b749564",
+      "size": [
+        600,
+        400
+      ],
+      "mode": "P",
+      "format": "PNG"
+    },
+    {
+      "path": ".images.acropoli.photo",
+      "mime": "image/jpeg",
+      "bytes": 1317111,
+      "sha256": "0b05aab404ef6f37f4a503acdcdaaf6aee7c72fd5eba5c6b63566aceff543e06",
+      "size": [
+        3000,
+        2000
+      ],
+      "mode": "RGB",
+      "format": "JPEG"
+    },
+    {
+      "path": ".images.acropoli.nes",
+      "mime": "image/png",
+      "bytes": 71591,
+      "sha256": "6e2a132099f8ddb4d98f604d75caa556ad3e986eb41fba8ca818484ee6016bf1",
+      "size": [
+        600,
+        400
+      ],
+      "mode": "P",
+      "format": "PNG"
+    },
+    {
+      "path": ".images.pompei.photo",
+      "mime": "image/jpeg",
+      "bytes": 1182940,
+      "sha256": "e515d5a0b642dd3e399beed4719f8ca8e5ffeccd8f01e9a8b91bd8345cbcae6d",
+      "size": [
+        3000,
+        2250
+      ],
+      "mode": "RGB",
+      "format": "JPEG"
+    },
+    {
+      "path": ".images.pompei.nes",
+      "mime": "image/png",
+      "bytes": 67879,
+      "sha256": "2f92e17e4bc8d1c51527da0941020bc29b0a18907beba5ce8f8c739df70f7469",
+      "size": [
+        600,
+        400
+      ],
+      "mode": "P",
+      "format": "PNG"
+    },
+    {
+      "path": ".images.taormina.photo",
+      "mime": "image/jpeg",
+      "bytes": 1124837,
+      "sha256": "5059b71ba50b28927b8ae99488b6ee26b38ecc7be0b93f9afe17356798ebd0db",
+      "size": [
+        3000,
+        1289
+      ],
+      "mode": "RGB",
+      "format": "JPEG"
+    },
+    {
+      "path": ".images.taormina.nes",
+      "mime": "image/png",
+      "bytes": 82204,
+      "sha256": "f26fd6392d3f57735718b474079b9c26113ffc7c56a4c57f0a62529cd5b2dcc7",
+      "size": [
+        600,
+        400
+      ],
+      "mode": "P",
+      "format": "PNG"
+    },
+    {
+      "path": ".images.casteldelmonte.photo",
+      "mime": "image/jpeg",
+      "bytes": 1259998,
+      "sha256": "8fd07a4cb24b7cf36b5e9b08666799dc6e9a1edeb96f9b61c685c4ddc9c9d222",
+      "size": [
+        3000,
+        2371
+      ],
+      "mode": "RGB",
+      "format": "JPEG"
+    },
+    {
+      "path": ".images.casteldelmonte.nes",
+      "mime": "image/png",
+      "bytes": 72752,
+      "sha256": "78f3cbe00210f6fb01d5358859e2fe18410a330c04d991cc66c46f7a7499f8b2",
+      "size": [
+        600,
+        400
+      ],
+      "mode": "P",
+      "format": "PNG"
+    },
+    {
+      "path": ".images.castellobarletta.photo",
+      "mime": "image/jpeg",
+      "bytes": 948742,
+      "sha256": "7431510636f44b7b2e05bdfc41b59cf6c34566f9ef4067da6a799899c47e1d2b",
+      "size": [
+        3000,
+        1908
+      ],
+      "mode": "RGB",
+      "format": "JPEG"
+    },
+    {
+      "path": ".images.castellobarletta.nes",
+      "mime": "image/png",
+      "bytes": 66692,
+      "sha256": "23e142c3e3d1d95d9f9545c3d7234e8c7039ffddac53c53286f2b3d368278e1c",
+      "size": [
+        600,
+        400
+      ],
+      "mode": "P",
+      "format": "PNG"
+    },
+    {
+      "path": ".thumbs.casardi.photo",
+      "mime": "image/jpeg",
+      "bytes": 22421,
+      "sha256": "e2c753290cf69ebfff282d61053b619ba2abcdd297fa818e340f073b0c454ad4",
+      "size": [
+        420,
+        280
+      ],
+      "mode": "RGB",
+      "format": "JPEG"
+    },
+    {
+      "path": ".thumbs.casardi.nes",
+      "mime": "image/png",
+      "bytes": 106554,
+      "sha256": "535ea07d76de611c59988b7d51126f28dbbe0a54728576cf8a727d483c3fb12e",
+      "size": [
+        600,
+        400
+      ],
+      "mode": "P",
+      "format": "PNG"
+    },
+    {
+      "path": ".thumbs.pantheon.photo",
+      "mime": "image/jpeg",
+      "bytes": 35148,
+      "sha256": "d87921cf3f541f9eb256b3172aaa953842af8b393a4a5875726275f5ad462fc2",
+      "size": [
+        420,
+        280
+      ],
+      "mode": "RGB",
+      "format": "JPEG"
+    },
+    {
+      "path": ".thumbs.pantheon.nes",
+      "mime": "image/png",
+      "bytes": 73410,
+      "sha256": "7a748c8b2c0129c32e0ff3c293af2bf378d6e437d15163264af0ce3dc8c69caf",
+      "size": [
+        600,
+        400
+      ],
+      "mode": "P",
+      "format": "PNG"
+    },
+    {
+      "path": ".thumbs.foro.photo",
+      "mime": "image/jpeg",
+      "bytes": 38350,
+      "sha256": "3bb8bbf79d7a4e21a4b5992931982a08cf2f1a3d723352a2b99ed78ddd6436b3",
+      "size": [
+        420,
+        280
+      ],
+      "mode": "RGB",
+      "format": "JPEG"
+    },
+    {
+      "path": ".thumbs.foro.nes",
+      "mime": "image/png",
+      "bytes": 94376,
+      "sha256": "f53512c8033b05393717e61c6ae33d39065ce3b634a23a00f2a515070a982c8b",
+      "size": [
+        600,
+        400
+      ],
+      "mode": "P",
+      "format": "PNG"
+    },
+    {
+      "path": ".thumbs.epidauro.photo",
+      "mime": "image/jpeg",
+      "bytes": 28583,
+      "sha256": "57ce35d348ef1cfb698765389d13a5c083ba7e0feff0d265a9200cfa006e6f36",
+      "size": [
+        420,
+        280
+      ],
+      "mode": "RGB",
+      "format": "JPEG"
+    },
+    {
+      "path": ".thumbs.epidauro.nes",
+      "mime": "image/png",
+      "bytes": 75374,
+      "sha256": "7af9104d1df3915346711ea183798dd0a2bec17251c7225ae4fd07d57ad3b4f6",
+      "size": [
+        600,
+        400
+      ],
+      "mode": "P",
+      "format": "PNG"
+    },
+    {
+      "path": ".thumbs.biblioteca.photo",
+      "mime": "image/jpeg",
+      "bytes": 25794,
+      "sha256": "6c3d1d7675349acd310ad8f5af7965795653645f2469c89d76dbb01ce54e6aca",
+      "size": [
+        420,
+        280
+      ],
+      "mode": "RGB",
+      "format": "JPEG"
+    },
+    {
+      "path": ".thumbs.biblioteca.nes",
+      "mime": "image/png",
+      "bytes": 77031,
+      "sha256": "2c91115861566b79293ba670c0e3b2158d712724b334b9cb88bb737efcb4738b",
+      "size": [
+        600,
+        400
+      ],
+      "mode": "P",
+      "format": "PNG"
+    },
+    {
+      "path": ".thumbs.paestum.photo",
+      "mime": "image/jpeg",
+      "bytes": 29976,
+      "sha256": "53e4c3af600d6abbbff1031898523840a6c6a3288318cff791c361e6fd8b4ca8",
+      "size": [
+        420,
+        280
+      ],
+      "mode": "RGB",
+      "format": "JPEG"
+    },
+    {
+      "path": ".thumbs.paestum.nes",
+      "mime": "image/png",
+      "bytes": 83187,
+      "sha256": "536f952e761ac0f0b80f4ffcb58738c87be7aa136f58e295e06823eee413bdc7",
+      "size": [
+        600,
+        400
+      ],
+      "mode": "P",
+      "format": "PNG"
+    },
+    {
+      "path": ".thumbs.colosseo.photo",
+      "mime": "image/jpeg",
+      "bytes": 26694,
+      "sha256": "836154fb3e57a150caf58b63e1e2aa4157f54804080eed86ccee8f0d71360128",
+      "size": [
+        420,
+        280
+      ],
+      "mode": "RGB",
+      "format": "JPEG"
+    },
+    {
+      "path": ".thumbs.colosseo.nes",
+      "mime": "image/png",
+      "bytes": 71236,
+      "sha256": "56b572cbf39c2c7c4a95862a39faa68b935cb9839aa7c7e7ed9dde733b749564",
+      "size": [
+        600,
+        400
+      ],
+      "mode": "P",
+      "format": "PNG"
+    },
+    {
+      "path": ".thumbs.acropoli.photo",
+      "mime": "image/jpeg",
+      "bytes": 27511,
+      "sha256": "d95310c26f93c6069cf38b988e81e97a6749b32d8710f7e32530ffa85e0e340f",
+      "size": [
+        420,
+        280
+      ],
+      "mode": "RGB",
+      "format": "JPEG"
+    },
+    {
+      "path": ".thumbs.acropoli.nes",
+      "mime": "image/png",
+      "bytes": 71591,
+      "sha256": "6e2a132099f8ddb4d98f604d75caa556ad3e986eb41fba8ca818484ee6016bf1",
+      "size": [
+        600,
+        400
+      ],
+      "mode": "P",
+      "format": "PNG"
+    },
+    {
+      "path": ".thumbs.pompei.photo",
+      "mime": "image/jpeg",
+      "bytes": 21674,
+      "sha256": "55ce76963a9301e3517b9c14177f09922a8e52396f4bf7700845aba7dd7089b7",
+      "size": [
+        420,
+        280
+      ],
+      "mode": "RGB",
+      "format": "JPEG"
+    },
+    {
+      "path": ".thumbs.pompei.nes",
+      "mime": "image/png",
+      "bytes": 67879,
+      "sha256": "2f92e17e4bc8d1c51527da0941020bc29b0a18907beba5ce8f8c739df70f7469",
+      "size": [
+        600,
+        400
+      ],
+      "mode": "P",
+      "format": "PNG"
+    },
+    {
+      "path": ".thumbs.taormina.photo",
+      "mime": "image/jpeg",
+      "bytes": 33278,
+      "sha256": "3ea753c02f555b2eb4d510cf308644a109431a7b9fb6ea3b42c1f92c86e93745",
+      "size": [
+        420,
+        280
+      ],
+      "mode": "RGB",
+      "format": "JPEG"
+    },
+    {
+      "path": ".thumbs.taormina.nes",
+      "mime": "image/png",
+      "bytes": 82204,
+      "sha256": "f26fd6392d3f57735718b474079b9c26113ffc7c56a4c57f0a62529cd5b2dcc7",
+      "size": [
+        600,
+        400
+      ],
+      "mode": "P",
+      "format": "PNG"
+    },
+    {
+      "path": ".thumbs.casteldelmonte.photo",
+      "mime": "image/jpeg",
+      "bytes": 19338,
+      "sha256": "91583758fc24e466aa1bd82bc5ef54a94e4749afdfb67987f0d24ef1137c74e5",
+      "size": [
+        420,
+        280
+      ],
+      "mode": "RGB",
+      "format": "JPEG"
+    },
+    {
+      "path": ".thumbs.casteldelmonte.nes",
+      "mime": "image/png",
+      "bytes": 72752,
+      "sha256": "78f3cbe00210f6fb01d5358859e2fe18410a330c04d991cc66c46f7a7499f8b2",
+      "size": [
+        600,
+        400
+      ],
+      "mode": "P",
+      "format": "PNG"
+    },
+    {
+      "path": ".thumbs.castellobarletta.photo",
+      "mime": "image/jpeg",
+      "bytes": 20788,
+      "sha256": "f226ea7d6debf9b963cdb49f4b6de6ae4b2f616787fa71d470b75772d8fb0a5b",
+      "size": [
+        420,
+        280
+      ],
+      "mode": "RGB",
+      "format": "JPEG"
+    },
+    {
+      "path": ".thumbs.castellobarletta.nes",
+      "mime": "image/png",
+      "bytes": 66692,
+      "sha256": "23e142c3e3d1d95d9f9545c3d7234e8c7039ffddac53c53286f2b3d368278e1c",
+      "size": [
+        600,
+        400
+      ],
+      "mode": "P",
+      "format": "PNG"
+    },
+    {
+      "path": ".examples.photo",
+      "mime": "image/jpeg",
+      "bytes": 177939,
+      "sha256": "5e2656b9dc3501f950deef619bd834908ddf8a4184abd479ee05c3d039f90100",
+      "size": [
+        1200,
+        800
+      ],
+      "mode": "RGB",
+      "format": "JPEG"
+    },
+    {
+      "path": ".examples.nes",
+      "mime": "image/png",
+      "bytes": 309828,
+      "sha256": "6566690012e82421693085428db7e6d3efe9c81d41e4408ac12bbf27c8e3d45e",
+      "size": [
+        1200,
+        800
+      ],
+      "mode": "RGB",
+      "format": "PNG"
+    },
+    {
+      "path": ".stickerImages.alloro.photo",
+      "mime": "image/png",
+      "bytes": 5232,
+      "sha256": "93f1c5a17091b76645a3b6447dbe706346b0389471ff792d4b83e6a4f423fa6c",
+      "size": [
+        96,
+        96
+      ],
+      "mode": "RGBA",
+      "format": "PNG"
+    },
+    {
+      "path": ".stickerImages.alloro.nes",
+      "mime": "image/png",
+      "bytes": 5232,
+      "sha256": "93f1c5a17091b76645a3b6447dbe706346b0389471ff792d4b83e6a4f423fa6c",
+      "size": [
+        96,
+        96
+      ],
+      "mode": "RGBA",
+      "format": "PNG"
+    },
+    {
+      "path": ".stickerImages.pegaso.photo",
+      "mime": "image/png",
+      "bytes": 6038,
+      "sha256": "7311a6522154cee88ff207423410119c902b588b02c43fc84ab86acaf3bd2c43",
+      "size": [
+        96,
+        96
+      ],
+      "mode": "RGBA",
+      "format": "PNG"
+    },
+    {
+      "path": ".stickerImages.pegaso.nes",
+      "mime": "image/png",
+      "bytes": 6038,
+      "sha256": "7311a6522154cee88ff207423410119c902b588b02c43fc84ab86acaf3bd2c43",
+      "size": [
+        96,
+        96
+      ],
+      "mode": "RGBA",
+      "format": "PNG"
+    },
+    {
+      "path": ".stickerImages.lira.photo",
+      "mime": "image/png",
+      "bytes": 7201,
+      "sha256": "58dcdcb21a8470b03898e13205553298b91e1046f9dde0c02b875fe739a61af3",
+      "size": [
+        96,
+        96
+      ],
+      "mode": "RGBA",
+      "format": "PNG"
+    },
+    {
+      "path": ".stickerImages.lira.nes",
+      "mime": "image/png",
+      "bytes": 7201,
+      "sha256": "58dcdcb21a8470b03898e13205553298b91e1046f9dde0c02b875fe739a61af3",
+      "size": [
+        96,
+        96
+      ],
+      "mode": "RGBA",
+      "format": "PNG"
+    },
+    {
+      "path": ".stickerImages.libro.photo",
+      "mime": "image/png",
+      "bytes": 4425,
+      "sha256": "74a53a7e251ebde083db11f0b171f6ad339f74d32a13b337e072487676b797bb",
+      "size": [
+        96,
+        96
+      ],
+      "mode": "RGBA",
+      "format": "PNG"
+    },
+    {
+      "path": ".stickerImages.libro.nes",
+      "mime": "image/png",
+      "bytes": 4425,
+      "sha256": "74a53a7e251ebde083db11f0b171f6ad339f74d32a13b337e072487676b797bb",
+      "size": [
+        96,
+        96
+      ],
+      "mode": "RGBA",
+      "format": "PNG"
+    },
+    {
+      "path": ".stickerImages.teatro.photo",
+      "mime": "image/png",
+      "bytes": 5093,
+      "sha256": "caef4c0c5068cb5bbc6a88d3fd90e134ae8c308176aa97275c0a2fada5ba9ee0",
+      "size": [
+        96,
+        96
+      ],
+      "mode": "RGBA",
+      "format": "PNG"
+    },
+    {
+      "path": ".stickerImages.teatro.nes",
+      "mime": "image/png",
+      "bytes": 5093,
+      "sha256": "caef4c0c5068cb5bbc6a88d3fd90e134ae8c308176aa97275c0a2fada5ba9ee0",
+      "size": [
+        96,
+        96
+      ],
+      "mode": "RGBA",
+      "format": "PNG"
+    },
+    {
+      "path": ".stickerImages.capitello.photo",
+      "mime": "image/png",
+      "bytes": 5232,
+      "sha256": "48467cbca2ce10567a4e2be9ebf991be09f095c2820e8a8a743e04e38b8cd334",
+      "size": [
+        96,
+        96
+      ],
+      "mode": "RGBA",
+      "format": "PNG"
+    },
+    {
+      "path": ".stickerImages.capitello.nes",
+      "mime": "image/png",
+      "bytes": 5232,
+      "sha256": "48467cbca2ce10567a4e2be9ebf991be09f095c2820e8a8a743e04e38b8cd334",
+      "size": [
+        96,
+        96
+      ],
+      "mode": "RGBA",
+      "format": "PNG"
+    },
+    {
+      "path": ".stickerImages.astrolabio.photo",
+      "mime": "image/png",
+      "bytes": 8329,
+      "sha256": "04e74f3c53cb7ce3ad494b172f312c5523d7ce69ca41abf86c037f1fcff86f57",
+      "size": [
+        96,
+        96
+      ],
+      "mode": "RGBA",
+      "format": "PNG"
+    },
+    {
+      "path": ".stickerImages.astrolabio.nes",
+      "mime": "image/png",
+      "bytes": 8329,
+      "sha256": "04e74f3c53cb7ce3ad494b172f312c5523d7ce69ca41abf86c037f1fcff86f57",
+      "size": [
+        96,
+        96
+      ],
+      "mode": "RGBA",
+      "format": "PNG"
+    },
+    {
+      "path": ".stickerImages.logo_casardi.photo",
+      "mime": "image/png",
+      "bytes": 238156,
+      "sha256": "5c7dea1f9cbc96d92d0bdf23b789fe1b6c6bca38cb13962c0108e05a34597754",
+      "size": [
+        387,
+        506
+      ],
+      "mode": "RGB",
+      "format": "PNG"
+    },
+    {
+      "path": ".stickerImages.logo_casardi.nes",
+      "mime": "image/png",
+      "bytes": 4017,
+      "sha256": "485ca08cbf56b7360d66f1064993f46560a403f5855e9b0b682ccbc4a1f40640",
+      "size": [
+        73,
+        96
+      ],
+      "mode": "P",
+      "format": "PNG"
+    }
+  ],
+  "experiments": [
+    {
+      "photo_max_side": 2200,
+      "WebP_quality": 82,
+      "photo_total_bytes": 5194780,
+      "items": [
+        {
+          "id": "casardi",
+          "source_bytes": 54412,
+          "new_bytes": 27898,
+          "size": [
+            707,
+            491
+          ]
+        },
+        {
+          "id": "pantheon",
+          "source_bytes": 1635880,
+          "new_bytes": 569250,
+          "size": [
+            2200,
+            1650
+          ]
+        },
+        {
+          "id": "foro",
+          "source_bytes": 1898758,
+          "new_bytes": 734270,
+          "size": [
+            2200,
+            1705
+          ]
+        },
+        {
+          "id": "epidauro",
+          "source_bytes": 1846582,
+          "new_bytes": 779918,
+          "size": [
+            2200,
+            1464
+          ]
+        },
+        {
+          "id": "biblioteca",
+          "source_bytes": 1045239,
+          "new_bytes": 268464,
+          "size": [
+            2200,
+            1469
+          ]
+        },
+        {
+          "id": "paestum",
+          "source_bytes": 1339005,
+          "new_bytes": 499972,
+          "size": [
+            2200,
+            1349
+          ]
+        },
+        {
+          "id": "colosseo",
+          "source_bytes": 1111065,
+          "new_bytes": 379468,
+          "size": [
+            2200,
+            1291
+          ]
+        },
+        {
+          "id": "acropoli",
+          "source_bytes": 1317111,
+          "new_bytes": 476026,
+          "size": [
+            2200,
+            1467
+          ]
+        },
+        {
+          "id": "pompei",
+          "source_bytes": 1182940,
+          "new_bytes": 302310,
+          "size": [
+            2200,
+            1650
+          ]
+        },
+        {
+          "id": "taormina",
+          "source_bytes": 1124837,
+          "new_bytes": 451648,
+          "size": [
+            2200,
+            945
+          ]
+        },
+        {
+          "id": "casteldelmonte",
+          "source_bytes": 1259998,
+          "new_bytes": 391898,
+          "size": [
+            2200,
+            1739
+          ]
+        },
+        {
+          "id": "castellobarletta",
+          "source_bytes": 948742,
+          "new_bytes": 313658,
+          "size": [
+            2200,
+            1399
+          ]
+        }
+      ]
+    },
+    {
+      "photo_max_side": 1800,
+      "WebP_quality": 84,
+      "photo_total_bytes": 3912292,
+      "items": [
+        {
+          "id": "casardi",
+          "source_bytes": 54412,
+          "new_bytes": 30376,
+          "size": [
+            707,
+            491
+          ]
+        },
+        {
+          "id": "pantheon",
+          "source_bytes": 1635880,
+          "new_bytes": 444736,
+          "size": [
+            1800,
+            1350
+          ]
+        },
+        {
+          "id": "foro",
+          "source_bytes": 1898758,
+          "new_bytes": 550774,
+          "size": [
+            1800,
+            1395
+          ]
+        },
+        {
+          "id": "epidauro",
+          "source_bytes": 1846582,
+          "new_bytes": 568662,
+          "size": [
+            1800,
+            1198
+          ]
+        },
+        {
+          "id": "biblioteca",
+          "source_bytes": 1045239,
+          "new_bytes": 211332,
+          "size": [
+            1800,
+            1202
+          ]
+        },
+        {
+          "id": "paestum",
+          "source_bytes": 1339005,
+          "new_bytes": 365274,
+          "size": [
+            1800,
+            1103
+          ]
+        },
+        {
+          "id": "colosseo",
+          "source_bytes": 1111065,
+          "new_bytes": 275342,
+          "size": [
+            1800,
+            1057
+          ]
+        },
+        {
+          "id": "acropoli",
+          "source_bytes": 1317111,
+          "new_bytes": 351248,
+          "size": [
+            1800,
+            1200
+          ]
+        },
+        {
+          "id": "pompei",
+          "source_bytes": 1182940,
+          "new_bytes": 231130,
+          "size": [
+            1800,
+            1350
+          ]
+        },
+        {
+          "id": "taormina",
+          "source_bytes": 1124837,
+          "new_bytes": 339012,
+          "size": [
+            1800,
+            773
+          ]
+        },
+        {
+          "id": "casteldelmonte",
+          "source_bytes": 1259998,
+          "new_bytes": 286052,
+          "size": [
+            1800,
+            1423
+          ]
+        },
+        {
+          "id": "castellobarletta",
+          "source_bytes": 948742,
+          "new_bytes": 258354,
+          "size": [
+            1800,
+            1145
+          ]
+        }
+      ]
+    }
+  ],
+  "original_unchanged": true,
+  "NES_lossless_experiment": [
+    {
+      "id": "casardi",
+      "PNG_bytes": 106554,
+      "WebP_lossless_bytes": 97942,
+      "pixels_exact": true
+    },
+    {
+      "id": "pantheon",
+      "PNG_bytes": 73410,
+      "WebP_lossless_bytes": 62768,
+      "pixels_exact": true
+    },
+    {
+      "id": "foro",
+      "PNG_bytes": 94376,
+      "WebP_lossless_bytes": 85984,
+      "pixels_exact": true
+    },
+    {
+      "id": "epidauro",
+      "PNG_bytes": 75374,
+      "WebP_lossless_bytes": 68938,
+      "pixels_exact": true
+    },
+    {
+      "id": "biblioteca",
+      "PNG_bytes": 77031,
+      "WebP_lossless_bytes": 66234,
+      "pixels_exact": true
+    },
+    {
+      "id": "paestum",
+      "PNG_bytes": 83187,
+      "WebP_lossless_bytes": 72374,
+      "pixels_exact": true
+    },
+    {
+      "id": "colosseo",
+      "PNG_bytes": 71236,
+      "WebP_lossless_bytes": 60806,
+      "pixels_exact": true
+    },
+    {
+      "id": "acropoli",
+      "PNG_bytes": 71591,
+      "WebP_lossless_bytes": 60166,
+      "pixels_exact": true
+    },
+    {
+      "id": "pompei",
+      "PNG_bytes": 67879,
+      "WebP_lossless_bytes": 59782,
+      "pixels_exact": true
+    },
+    {
+      "id": "taormina",
+      "PNG_bytes": 82204,
+      "WebP_lossless_bytes": 73290,
+      "pixels_exact": true
+    },
+    {
+      "id": "casteldelmonte",
+      "PNG_bytes": 72752,
+      "WebP_lossless_bytes": 64036,
+      "pixels_exact": true
+    },
+    {
+      "id": "castellobarletta",
+      "PNG_bytes": 66692,
+      "WebP_lossless_bytes": 59764,
+      "pixels_exact": true
+    }
+  ],
+  "NES_lossless_total_bytes": 832084
+}

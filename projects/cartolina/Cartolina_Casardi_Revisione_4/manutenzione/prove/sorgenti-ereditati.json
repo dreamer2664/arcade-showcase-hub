@@ -1,0 +1,54 @@
+[
+  {
+    "name": "app.js",
+    "sha256": "09c6102862cdfd73b8dc171d74527ebbd24c7b61703392d3cc492dde6a9ac62c"
+  },
+  {
+    "name": "composition.js",
+    "sha256": "d06c41e21797ba7295b66ab26507ee43cc8b3f866c4adfee0ae4688cd16d2b1f"
+  },
+  {
+    "name": "render.js",
+    "sha256": "5104e281b886ab8989342f9f8f1921aa4e242de089f32bd924681d7abc629f16"
+  },
+  {
+    "name": "sprites.js",
+    "sha256": "6ebfa143997192a8dc569ce7237b257bfd690197bd8d264a114bb8418c725989"
+  },
+  {
+    "name": "layout-editor.js",
+    "sha256": "78aa15df7e466ccfb006a6b58fb99bd9ea844ce64bb3b549d3b280e5ce2ec7c4"
+  },
+  {
+    "name": "interface.html",
+    "sha256": "aab35fbbcb96b299f05b461b97fbf45c31fb3c3a61bc45bc497846733b0770ce"
+  },
+  {
+    "name": "interface.css",
+    "sha256": "3007e82c1fdebb9c05c57ad3b24c01b7bc9bec585bae52298bad2bb32799447e"
+  },
+  {
+    "name": "layout-editor.css",
+    "sha256": "a348ebe27c0bf4f3bd2a76f104e8b03938a0443500888c4c32e6924c4ea8b945"
+  },
+  {
+    "name": "static-qr-schema.json",
+    "sha256": "ccd94f8db08295e987b966025658ac0cae0008a101e4ce7ae85d293005f106a3"
+  },
+  {
+    "name": "static-wire.js",
+    "sha256": "8b000fa31189d67220b4f25c12bbdc8a5dfdd384229d4b7724650bae8b129f71"
+  },
+  {
+    "name": "receiver.css",
+    "sha256": "05f5076b287753c9ed26dc7215fa505acefe388503942d11ff358f529756688f"
+  },
+  {
+    "name": "receiver.js",
+    "sha256": "e9993e3bce285a15ccab7e90b70fe52d3884f7e0bce91b43dc2fb4c343bcb2fa"
+  },
+  {
+    "name": "static-qr.css",
+    "sha256": "40afc24b92a830bfe5fcadd86818e4e05d55795bb14f61f5cabd949678221655"
+  }
+]

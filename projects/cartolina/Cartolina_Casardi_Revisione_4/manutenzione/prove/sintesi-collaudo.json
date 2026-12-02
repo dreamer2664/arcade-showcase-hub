@@ -1,0 +1,119 @@
+{
+  "edition": "4.0.0",
+  "wire_revision": "dc06af79",
+  "HTML_bytes": 4852063,
+  "HTML_sha256": "b433f406cbcbebf3f11ca5474a4ff249318c4034e55e002fd290492b8ae73299",
+  "original_bytes": 24887621,
+  "reduction_percent": 80.5,
+  "HTML_under_5000000": true,
+  "online_initial_HTML_bytes": 299136,
+  "all_24_scene_style_combinations": true,
+  "online_examples_and_all_thumbnail_paths": "PASS on three engines after real-public-test correction of online-only relative paths.",
+  "local_roundtrip_pairs": 32,
+  "local_roundtrip_actual_save_downloads": 64,
+  "independent_regular_and_max_QR_decodes": 35,
+  "independent_zoom_decodes": 6,
+  "independent_reflow_zoom_decodes": 6,
+  "reflow_equivalent_200pct_states": 66,
+  "privacy_measured_contrast": {
+    "font_px": 13,
+    "foreground": "rgb(246, 239, 217)",
+    "background": "rgb(25, 35, 56)",
+    "contrast_ratio": 13.643865439257613
+  },
+  "photo_review": "12 full previews plus native crops reviewed; visible fine texture loss documented; not pixel-identical.",
+  "axe_states": 44,
+  "axe_violations": 0,
+  "viewports": [
+    [
+      390,
+      844
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      1440,
+      900
+    ],
+    [
+      1920,
+      1080
+    ]
+  ],
+  "geometry_cases": 15552,
+  "geometry_failures": 0,
+  "export_decode_context_error_cases": 9,
+  "real_HTTPS_verified_files": 52,
+  "real_HTTPS_downloads": 6,
+  "expired_receiver_rejected_real_HTTPS": [
+    "chromium",
+    "firefox",
+    "webkit"
+  ],
+  "native_share_and_picker": "Implemented, API contracts/cancellation/quota tested with explicit doubles. No native OS channel or picker hardware certified.",
+  "print": {
+    "pages": 1,
+    "points": [
+      594.95996,
+      420.0
+    ],
+    "A5_landscape": true,
+    "physical_printer_tested": false
+  },
+  "performance": [
+    {
+      "variant": "Cartolina_Casardi_Revisione_4.html",
+      "profile": "20 Mbps; RTT 150 ms; CPU 4x",
+      "ready_ms": 3046,
+      "max_JSON_parse_ms": 3,
+      "max_observed_long_task_ms": 246
+    },
+    {
+      "variant": "studio-v4/",
+      "profile": "20 Mbps; RTT 150 ms; CPU 4x",
+      "ready_ms": 1856,
+      "max_JSON_parse_ms": 3.7000000001862645,
+      "max_observed_long_task_ms": 129
+    },
+    {
+      "variant": "Cartolina_Casardi_Revisione_4.html",
+      "profile": "1.6384 Mbps; RTT 150 ms; CPU 4x",
+      "ready_ms": 24797,
+      "max_JSON_parse_ms": 4.800000000745058,
+      "max_observed_long_task_ms": 243
+    },
+    {
+      "variant": "studio-v4/",
+      "profile": "1.6384 Mbps; RTT 150 ms; CPU 4x",
+      "ready_ms": 5414,
+      "max_JSON_parse_ms": 6.7999999998137355,
+      "max_observed_long_task_ms": 176
+    }
+  ],
+  "memory": {
+    "engine": "chromium",
+    "sampling_interval_ms": 20,
+    "samples": 79,
+    "peak_JS_heap_bytes": 48263741,
+    "under_150MB_JS_heap_only": true,
+    "total_native_memory": "NOT MEASURED; images, canvas backing stores, GPU, OS and browser process excluded. Total <150 MB NOT certified."
+  },
+  "backup_v2": "NOT DEPLOYED; owner-only Netlify upload pending; never use v1 for v2 payloads.",
+  "old_v1": {
+    "GitHub_HTTP": 200,
+    "GitHub_HTML_exact": true,
+    "Netlify_HTTP": 200,
+    "Netlify_previous_receiver_present": true,
+    "no_v1_writes": true
+  },
+  "scope": "Repeated candidate/final runs are not summed. UI-only final navigation/skip-link refinements rechecked on 6 complete final HTML flows, 3-engine feature suite and 44 axe states; the 24-combination renderer/assets and wire revision are the final frozen engine.",
+  "not_certified": [
+    "Total peak RAM below 150 MB",
+    "All startup long tasks below 100 ms",
+    "Under-2-second startup on slow 4G",
+    "Physical iPhone/Android camera/native share/Windows/printer",
+    "Universal resolution of historical Android/Arena drag issue"
+  ]
+}

@@ -1,0 +1,1092 @@
+{
+  "edition": "4.0.0",
+  "packaging": "standalone + complete modular sources + ready published studio-v4",
+  "project_credit": "Ideazione e creazione: CARLO RELLA",
+  "previous_complete_archive_sha256": "90b380231129a30518f789ce6d18471714497bb23b08a61bbb72ca7348e9ffe1",
+  "web_origin": "https://dreamer2664.github.io/cartolina-casardi-ricezione/studio-v4/",
+  "web_files_anonymously_downloaded_and_byte_exact": 76,
+  "app_code_changed": false,
+  "new_Netlify_v2_activated": false,
+  "files": [
+    {
+      "path": "APRI_CARTOLINA.cmd",
+      "bytes": 63,
+      "sha256": "25d05b8bab0888c7a11e16abb165ef661f22e6ac893d39f071f5ef87368fbb72"
+    },
+    {
+      "path": "APRI_VERSIONE_ONLINE.url",
+      "bytes": 94,
+      "sha256": "e46792ed8630be072a417c7c47a87271f18ace59b9211ef1aea7f27a8338f8e4"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 3869,
+      "sha256": "7de2ec34fd14d9d4f3105722e49aa9b2157462ecfa9f5bcac722e3e7de4f62d5"
+    },
+    {
+      "path": "Cartolina_Casardi_Revisione_4.html",
+      "bytes": 4852063,
+      "sha256": "b433f406cbcbebf3f11ca5474a4ff249318c4034e55e002fd290492b8ae73299"
+    },
+    {
+      "path": "FONTI_ORIGINALI_E_LICENZE.md",
+      "bytes": 43796,
+      "sha256": "b85e6b888038af1aab5d47752ac2ddb252a0aea88a733d49c3c8495cc08e7d47"
+    },
+    {
+      "path": "LEGGIMI.md",
+      "bytes": 7784,
+      "sha256": "17faa6d14ad1e5f0656c5b48b103fc10153ec3cb514c4d25033cfac32c5e2364"
+    },
+    {
+      "path": "LEGGIMI_PRIMA.md",
+      "bytes": 2557,
+      "sha256": "3fe0aa875b87791ab0c9a7b395520eb6b35a046d999c1a5140f5410e7509a4dc"
+    },
+    {
+      "path": "LICENSE_CODICE_E_MATERIALI.txt",
+      "bytes": 2175,
+      "sha256": "7bcfd2a951c8bb23adbe30cd3bdb98e882d2c40da902945123dd110ee111b77e"
+    },
+    {
+      "path": "ORIGINE_VERIFICATA.md",
+      "bytes": 681,
+      "sha256": "13ca5cd9c9b350bb4a1e1d942bd279d612effd82fc5899ddbe6470d927c9fe31"
+    },
+    {
+      "path": "RAPPORTO_REVISIONE.md",
+      "bytes": 12050,
+      "sha256": "77ca543c54f703676b6c8a1c51f3563c7bba6833b79b56b715f9ca58384ae443"
+    },
+    {
+      "path": "VERIFICA_ONLINE.md",
+      "bytes": 5492,
+      "sha256": "3683fa5fb588fd2e48307ce1307afd186649c0169998499d8a223bb5a8767d09"
+    },
+    {
+      "path": "manutenzione/assets/asset-manifest.json",
+      "bytes": 21234,
+      "sha256": "780dfce2bce51ef62e78bf8bbc95ad3a51169e7ebfaeaa9f6671471ea0f02f7a"
+    },
+    {
+      "path": "manutenzione/assets/examples/nes.webp",
+      "bytes": 56554,
+      "sha256": "3023749ca4dc05a413c5757d84c301d23649bdf81983fc4d1a25fb17b7f725e6"
+    },
+    {
+      "path": "manutenzione/assets/examples/photo.webp",
+      "bytes": 18348,
+      "sha256": "e1997dd7eab85a9ae46397113156a7909e6088d2851dc9726766785096dad110"
+    },
+    {
+      "path": "manutenzione/assets/fonts/casardi-pixel.woff2",
+      "bytes": 25660,
+      "sha256": "4924287ef406d00e71ae56262270f8846adfc26d801705603ba1e5d3759aace9"
+    },
+    {
+      "path": "manutenzione/assets/fonts/cinzel.woff2",
+      "bytes": 42752,
+      "sha256": "2ead3a11caf7afee8f7a9dac7b7456bc65d35eeddec27ac9a5b07a90cc37909c"
+    },
+    {
+      "path": "manutenzione/assets/fonts/garamond.woff2",
+      "bytes": 110704,
+      "sha256": "12beb9a44c05359f627fef4053431969dd95bbb4ec2b2d8d2a76979e36188f9a"
+    },
+    {
+      "path": "manutenzione/assets/groups/avatar.json",
+      "bytes": 206514,
+      "sha256": "6f7c441afc28e1d22089002b141aa305b7f59daaf4c4c3913e20dc1922c5066d"
+    },
+    {
+      "path": "manutenzione/assets/groups/core.json",
+      "bytes": 43928,
+      "sha256": "882b87a121e7c3e215535c406c1fb54116a286cd15da25c347112d06943830e5"
+    },
+    {
+      "path": "manutenzione/assets/groups/examples.json",
+      "bytes": 71,
+      "sha256": "72402ab08029e69ecd4c985014aaa5d019ec4b6cec315830aeb1fd4b2b7f1bca"
+    },
+    {
+      "path": "manutenzione/assets/groups/legal.json",
+      "bytes": 158224,
+      "sha256": "6cf203425d3be5a6609bb81a0d8b24e18ce4858e5ce409e243a00a6adf0bdc8c"
+    },
+    {
+      "path": "manutenzione/assets/groups/thumbs.json",
+      "bytes": 1033,
+      "sha256": "a45bffac84371702b846033119ef6d7c0ee053f1509e65ee9daf1fef4684fd55"
+    },
+    {
+      "path": "manutenzione/assets/images/acropoli-nes.webp",
+      "bytes": 60166,
+      "sha256": "4787e57c13b96a2994841ee5c0c4458417172c52df06261f289e0498e677d265"
+    },
+    {
+      "path": "manutenzione/assets/images/acropoli-photo.avif",
+      "bytes": 176233,
+      "sha256": "f359b01f0aa5a92033fa035b4c72896c82c0d1f34a55cefce367f9fcafa7b8a6"
+    },
+    {
+      "path": "manutenzione/assets/images/biblioteca-nes.webp",
+      "bytes": 66234,
+      "sha256": "56fcf875f86a8e49490d74fe728a570edffaa541bcec471f6fa588c09571905b"
+    },
+    {
+      "path": "manutenzione/assets/images/biblioteca-photo.avif",
+      "bytes": 104942,
+      "sha256": "70a6824b6018ff2bc2d4ef8f0c57d1013b0303eb55277f2ae53cc98b9a78dcd0"
+    },
+    {
+      "path": "manutenzione/assets/images/casardi-nes.webp",
+      "bytes": 97942,
+      "sha256": "1b6118e4fa361693858efbb19bc30485e5552bebfe987e1151fc60f0f890c967"
+    },
+    {
+      "path": "manutenzione/assets/images/casardi-photo.avif",
+      "bytes": 8489,
+      "sha256": "618686727b9863f7dc9e607cd5d23765c73333abe42db862c317b002e24551fa"
+    },
+    {
+      "path": "manutenzione/assets/images/casteldelmonte-nes.webp",
+      "bytes": 64036,
+      "sha256": "6a6bfcbdf8437918b0491e0c9efccd1f8ea1fccb699459f0f59d1a2873a59bd8"
+    },
+    {
+      "path": "manutenzione/assets/images/casteldelmonte-photo.avif",
+      "bytes": 136350,
+      "sha256": "5b8ffbf5624f32428fb039e5e7cf85a397078cd220e95f321e370808ba138877"
+    },
+    {
+      "path": "manutenzione/assets/images/castellobarletta-nes.webp",
+      "bytes": 59764,
+      "sha256": "3d7c2518c716766ae28b2b373fa1589ad560bc5cd069201e7c8c95c0af347f6f"
+    },
+    {
+      "path": "manutenzione/assets/images/castellobarletta-photo.avif",
+      "bytes": 117388,
+      "sha256": "a43739a754cda542931fb19d1ea833225bcbd7ca11740772db600f547da03273"
+    },
+    {
+      "path": "manutenzione/assets/images/colosseo-nes.webp",
+      "bytes": 60806,
+      "sha256": "c2b073231f2cfffe5eb3db091b8bcd73c697e09e0ff380f226a941443c831f28"
+    },
+    {
+      "path": "manutenzione/assets/images/colosseo-photo.avif",
+      "bytes": 129368,
+      "sha256": "a9ebe196a369da27e797ee134c52b2225b6483ba05c72a26299410fc5369ca5d"
+    },
+    {
+      "path": "manutenzione/assets/images/epidauro-nes.webp",
+      "bytes": 68938,
+      "sha256": "9e65c6b598ef6e2fc35ed1accb47987a0080469207b9c89ca6dffc6338038855"
+    },
+    {
+      "path": "manutenzione/assets/images/epidauro-photo.avif",
+      "bytes": 281030,
+      "sha256": "c16830c81d27ba33092be43574cb8840a0ae089b663ca353562672e264c6dc5f"
+    },
+    {
+      "path": "manutenzione/assets/images/foro-nes.webp",
+      "bytes": 85984,
+      "sha256": "a41613ef9c8476ec2b387641780523543732cdff5be934f3905026cf12dab08c"
+    },
+    {
+      "path": "manutenzione/assets/images/foro-photo.avif",
+      "bytes": 274041,
+      "sha256": "ea4d944fef5a8db558cc757f0b7d742c2d8f61a78870ace610b75dc91871a50c"
+    },
+    {
+      "path": "manutenzione/assets/images/paestum-nes.webp",
+      "bytes": 72374,
+      "sha256": "163755495ff23c4e83b20b26da646808848271b293da93148afabd2abdee6f99"
+    },
+    {
+      "path": "manutenzione/assets/images/paestum-photo.avif",
+      "bytes": 154041,
+      "sha256": "ab163367a0a60c9e27906d6768d86ed86a192450b0ea34bc9f115eafd124ddc4"
+    },
+    {
+      "path": "manutenzione/assets/images/pantheon-nes.webp",
+      "bytes": 62768,
+      "sha256": "5454e28f395d17c5eba49ddd4250086541f42a87f510923a7f31e21060abf2e5"
+    },
+    {
+      "path": "manutenzione/assets/images/pantheon-photo.avif",
+      "bytes": 169507,
+      "sha256": "d88278a712a7193f59d12e6612ef0488d4117ea5104e144a79539ff2ce84f21e"
+    },
+    {
+      "path": "manutenzione/assets/images/pompei-nes.webp",
+      "bytes": 59782,
+      "sha256": "ebc1d5cee2abafd50a0e0797d9b106fbf967ee30810ce47b23b804952351169c"
+    },
+    {
+      "path": "manutenzione/assets/images/pompei-photo.avif",
+      "bytes": 103749,
+      "sha256": "9f047bbe00779c87811db255f218222b5c792551bef44f2dbde47e18ef2a1b6d"
+    },
+    {
+      "path": "manutenzione/assets/images/taormina-nes.webp",
+      "bytes": 73290,
+      "sha256": "856b7577fbc39c521126b8fe8d701bb5d613f9e2fddda7ee6ab776c38a9bf92d"
+    },
+    {
+      "path": "manutenzione/assets/images/taormina-photo.avif",
+      "bytes": 167182,
+      "sha256": "276c01314cef4283d3b82adf608576478f36b338dda94639b512ba3a0dc8379c"
+    },
+    {
+      "path": "manutenzione/assets/stickers/alloro-nes.webp",
+      "bytes": 1484,
+      "sha256": "adfb6ca58c8d7cefe23e11a9d5473875ec59706f66e2eb917f6b86115c6ebee1"
+    },
+    {
+      "path": "manutenzione/assets/stickers/alloro-photo.webp",
+      "bytes": 1484,
+      "sha256": "adfb6ca58c8d7cefe23e11a9d5473875ec59706f66e2eb917f6b86115c6ebee1"
+    },
+    {
+      "path": "manutenzione/assets/stickers/astrolabio-nes.webp",
+      "bytes": 2660,
+      "sha256": "16c262955e7faecfe67e1022398fae2e3bebf6481f8809f4e47d54522147987a"
+    },
+    {
+      "path": "manutenzione/assets/stickers/astrolabio-photo.webp",
+      "bytes": 2660,
+      "sha256": "16c262955e7faecfe67e1022398fae2e3bebf6481f8809f4e47d54522147987a"
+    },
+    {
+      "path": "manutenzione/assets/stickers/capitello-nes.webp",
+      "bytes": 1750,
+      "sha256": "1332ea9aa6fa87517ea8b1ef38e504fb556eea24a15508717b95bf9cc9b2aea5"
+    },
+    {
+      "path": "manutenzione/assets/stickers/capitello-photo.webp",
+      "bytes": 1750,
+      "sha256": "1332ea9aa6fa87517ea8b1ef38e504fb556eea24a15508717b95bf9cc9b2aea5"
+    },
+    {
+      "path": "manutenzione/assets/stickers/libro-nes.webp",
+      "bytes": 1542,
+      "sha256": "58142f23e26a862dd5b9ffb52db1fe3a9e26cfea22e941db3a045a2837f86768"
+    },
+    {
+      "path": "manutenzione/assets/stickers/libro-photo.webp",
+      "bytes": 1542,
+      "sha256": "58142f23e26a862dd5b9ffb52db1fe3a9e26cfea22e941db3a045a2837f86768"
+    },
+    {
+      "path": "manutenzione/assets/stickers/lira-nes.webp",
+      "bytes": 2476,
+      "sha256": "1873fcd7c6850b7d04c02b0a1935b13a7f53b5a2f2ac3e24c44aaf1e43cd2903"
+    },
+    {
+      "path": "manutenzione/assets/stickers/lira-photo.webp",
+      "bytes": 2476,
+      "sha256": "1873fcd7c6850b7d04c02b0a1935b13a7f53b5a2f2ac3e24c44aaf1e43cd2903"
+    },
+    {
+      "path": "manutenzione/assets/stickers/logo_casardi-nes.webp",
+      "bytes": 3166,
+      "sha256": "1962ed8d5e46346c2dfe8c3011f547e543018302ca1d8181bf7fce1f6017484f"
+    },
+    {
+      "path": "manutenzione/assets/stickers/logo_casardi-photo.webp",
+      "bytes": 190896,
+      "sha256": "f9eda31b468428406dc105299683477164afda67bb01180e1e0f27490c8eeece"
+    },
+    {
+      "path": "manutenzione/assets/stickers/pegaso-nes.webp",
+      "bytes": 1958,
+      "sha256": "0762efd18c8fb44fa22c2e5cc6c2a6f3aea0d6cd74ff6827a0a34fea537e6775"
+    },
+    {
+      "path": "manutenzione/assets/stickers/pegaso-photo.webp",
+      "bytes": 1958,
+      "sha256": "0762efd18c8fb44fa22c2e5cc6c2a6f3aea0d6cd74ff6827a0a34fea537e6775"
+    },
+    {
+      "path": "manutenzione/assets/stickers/teatro-nes.webp",
+      "bytes": 1690,
+      "sha256": "2e14ad2af215ebd2c9270a78573e39187132f81f7627dcde413421fb42529653"
+    },
+    {
+      "path": "manutenzione/assets/stickers/teatro-photo.webp",
+      "bytes": 1690,
+      "sha256": "2e14ad2af215ebd2c9270a78573e39187132f81f7627dcde413421fb42529653"
+    },
+    {
+      "path": "manutenzione/assets/thumbs/acropoli-nes.webp",
+      "bytes": 9832,
+      "sha256": "5ad05014ff7df0137134646171246684fff38c1a1b7c3588e93cac2d6e5cbd66"
+    },
+    {
+      "path": "manutenzione/assets/thumbs/acropoli-photo.webp",
+      "bytes": 4878,
+      "sha256": "4e82cdc0a0b4be3f2525aa2bc6038c2f263bb26f4657126dde24e4473562a304"
+    },
+    {
+      "path": "manutenzione/assets/thumbs/biblioteca-nes.webp",
+      "bytes": 11296,
+      "sha256": "9e966eccc2ddb02283a724b4b281063ed018d9999a75888bc90c4a2a931cd899"
+    },
+    {
+      "path": "manutenzione/assets/thumbs/biblioteca-photo.webp",
+      "bytes": 4366,
+      "sha256": "7439bd156be4815ced85e45fccb8a0ca6e4ef477c007535e6896b6ffb39c04ad"
+    },
+    {
+      "path": "manutenzione/assets/thumbs/casardi-nes.webp",
+      "bytes": 14538,
+      "sha256": "2d0e4c9bfbfbf8a86819d5c559764df0ba8df964ca2dd9ce44bf28976613e88a"
+    },
+    {
+      "path": "manutenzione/assets/thumbs/casardi-photo.webp",
+      "bytes": 4056,
+      "sha256": "2ddacea481a548a5c5811b002c7f52df35676bce5a7f418944f7edc3636d838f"
+    },
+    {
+      "path": "manutenzione/assets/thumbs/casteldelmonte-nes.webp",
+      "bytes": 10172,
+      "sha256": "7262756edf3373a6e4766326f88b7dedeefb325a500af965d429a598406b610a"
+    },
+    {
+      "path": "manutenzione/assets/thumbs/casteldelmonte-photo.webp",
+      "bytes": 2658,
+      "sha256": "415c0473b3388e5e2b9a8d35d2382353fbcf00dfabb41eceeca3bce96055e4f4"
+    },
+    {
+      "path": "manutenzione/assets/thumbs/castellobarletta-nes.webp",
+      "bytes": 9616,
+      "sha256": "d8d2e708b4fb09f887f759d7533d9572b5cf1000077c4e00c41a5768672cf232"
+    },
+    {
+      "path": "manutenzione/assets/thumbs/castellobarletta-photo.webp",
+      "bytes": 3222,
+      "sha256": "1c1dca0e7292c19168df9edf9fe57aeb25ce2170b8042bcef826e077622c7352"
+    },
+    {
+      "path": "manutenzione/assets/thumbs/colosseo-nes.webp",
+      "bytes": 10052,
+      "sha256": "2d7dbf5f68b2806d0dfad414132e5b6a520a22ffc22ee543961b96522814d2f1"
+    },
+    {
+      "path": "manutenzione/assets/thumbs/colosseo-photo.webp",
+      "bytes": 4888,
+      "sha256": "d2aab6dcf4e65db269e035387c5e45bfd78b37b53121fd5243832c2d5bfebce3"
+    },
+    {
+      "path": "manutenzione/assets/thumbs/epidauro-nes.webp",
+      "bytes": 10968,
+      "sha256": "517a09d53d7c026582288b807de07e3ec22354f68454feeba393745a690fbdc1"
+    },
+    {
+      "path": "manutenzione/assets/thumbs/epidauro-photo.webp",
+      "bytes": 4332,
+      "sha256": "009143504282d0b9259105443b128f8c655d3efc40d9ecaf9674401901718198"
+    },
+    {
+      "path": "manutenzione/assets/thumbs/foro-nes.webp",
+      "bytes": 13204,
+      "sha256": "9794b81343001d3a50ecc35f1a294c6e2a413bedb5dc7e9ae19b449d3f0624a5"
+    },
+    {
+      "path": "manutenzione/assets/thumbs/foro-photo.webp",
+      "bytes": 6960,
+      "sha256": "b6032ba2443150f1be8d22bc38262df3fa1a1915045ff265ca46c3612e9b451f"
+    },
+    {
+      "path": "manutenzione/assets/thumbs/paestum-nes.webp",
+      "bytes": 11710,
+      "sha256": "96cadd0cbf004e61d735b1963250c8baf44f8c8f6706203d27ec0838c19a13f7"
+    },
+    {
+      "path": "manutenzione/assets/thumbs/paestum-photo.webp",
+      "bytes": 5092,
+      "sha256": "676fa3ac6f4ef9d5f51025235d27c430e50eca2b3a8a51e58883a17ab66194ff"
+    },
+    {
+      "path": "manutenzione/assets/thumbs/pantheon-nes.webp",
+      "bytes": 11842,
+      "sha256": "d9bae7efc171b3a1498bd0c9f2ab1f9f763ec185e1671f887881fc11b6d9287b"
+    },
+    {
+      "path": "manutenzione/assets/thumbs/pantheon-photo.webp",
+      "bytes": 6756,
+      "sha256": "693d54499dcdba4e7e94f46e53868bb5a2a2522c77217caa740af7a3aee9ced2"
+    },
+    {
+      "path": "manutenzione/assets/thumbs/pompei-nes.webp",
+      "bytes": 10134,
+      "sha256": "eb9814613ff86daaba2f8c4ee1714de20ff69f85162cc32fb94bac87cd15dd43"
+    },
+    {
+      "path": "manutenzione/assets/thumbs/pompei-photo.webp",
+      "bytes": 3346,
+      "sha256": "68ae83581dd5a5ed7de36c3406331cee9df2c093485f10582314cd2feb214fed"
+    },
+    {
+      "path": "manutenzione/assets/thumbs/taormina-nes.webp",
+      "bytes": 12238,
+      "sha256": "e45fdb1899578f9832f8c537fbc532c421e1d0691810e3e281318f7ad027e67f"
+    },
+    {
+      "path": "manutenzione/assets/thumbs/taormina-photo.webp",
+      "bytes": 5730,
+      "sha256": "ca93a9b3cb09468caced9a02b1bcb5c17365ade477f07ef5f6217457c87234eb"
+    },
+    {
+      "path": "manutenzione/build.py",
+      "bytes": 11401,
+      "sha256": "790c2c4761effcc3115c355ea6109c6e71c49a2d28e7ed8266eb1f5217c61218"
+    },
+    {
+      "path": "manutenzione/prepara_asset.py",
+      "bytes": 5986,
+      "sha256": "966fecc8ff43bf16996dbcbc25c23250ffbb993e054abc25257373249a70efbd"
+    },
+    {
+      "path": "manutenzione/prove/COME_LEGGERE_LE_PROVE.md",
+      "bytes": 1106,
+      "sha256": "894f6f8530f23893613cbd062d57ad658f820c74a7655288ca6a2579337a6f39"
+    },
+    {
+      "path": "manutenzione/prove/build-report.json",
+      "bytes": 886,
+      "sha256": "45bb24b0362b64b19827b135e81f4f828dfe68617860e9aeb655c3e23786a2a6"
+    },
+    {
+      "path": "manutenzione/prove/compressione-verificata.json",
+      "bytes": 21234,
+      "sha256": "780dfce2bce51ef62e78bf8bbc95ad3a51169e7ebfaeaa9f6671471ea0f02f7a"
+    },
+    {
+      "path": "manutenzione/prove/inventario-asset.json",
+      "bytes": 25758,
+      "sha256": "e0eb594aa14d5d354ff7fb644a838d14003261bcf213e05544b5e438cb4a809f"
+    },
+    {
+      "path": "manutenzione/prove/note-collaudo-intermedio.json",
+      "bytes": 1551,
+      "sha256": "70c4aee70c8578d8f47a6c296311fd7b90231afa1c59189677c00af69b7a34f2"
+    },
+    {
+      "path": "manutenzione/prove/qa-accessibilita.json",
+      "bytes": 3565,
+      "sha256": "cad9efb9901cb4181a8c03e7f30067b8aba318d4a07731ed9ee1719c6fec7043"
+    },
+    {
+      "path": "manutenzione/prove/qa-asset-web.json",
+      "bytes": 928,
+      "sha256": "d2f9dcd107ac3eede838d90ad202e12fcb380a796ccd88a21180dff92c5fb6a2"
+    },
+    {
+      "path": "manutenzione/prove/qa-boot.json",
+      "bytes": 15563,
+      "sha256": "094ef148e3b9c5e5929d397705cf6207ab3c02a56baccd9fe3f34ccdd05733ef"
+    },
+    {
+      "path": "manutenzione/prove/qa-composizione-offline.json",
+      "bytes": 1913,
+      "sha256": "f68463f6d104f9cc7f65f9a9bea8fa56c8a039cfd993462a0e53a1a1e3ab8d5e"
+    },
+    {
+      "path": "manutenzione/prove/qa-foto-visive.json",
+      "bytes": 4887,
+      "sha256": "6615022fb1234d3753c2594c550be1c916ce783a82ba859657aa17f360bcfe88"
+    },
+    {
+      "path": "manutenzione/prove/qa-funzioni.json",
+      "bytes": 7714,
+      "sha256": "c639aae00b069f73721778a0bb667f4f660b529702f54823ce535fb685a96a7c"
+    },
+    {
+      "path": "manutenzione/prove/qa-https-primario.json",
+      "bytes": 17626,
+      "sha256": "1f995550a9e3a082056d14fd48704a35d8ea0c9bf6f3ec756f10f28c5d8a6d6b"
+    },
+    {
+      "path": "manutenzione/prove/qa-limiti-errori.json",
+      "bytes": 13831,
+      "sha256": "12113cc1b873da30c594c118ca79136e2ea4ac9e19480b47a8013f5c6307909e"
+    },
+    {
+      "path": "manutenzione/prove/qa-privacy-tipografia.json",
+      "bytes": 259,
+      "sha256": "21b7dd938edc86d7a6bd4e32d8f25aec749255fe7ceebb913a2372bb0124efd9"
+    },
+    {
+      "path": "manutenzione/prove/qa-pubblicazione-finale.json",
+      "bytes": 22055,
+      "sha256": "3e3e237c3b3294cbe58ca2b1cfc8e0b3c017bdd311e4ef330b4fa22090b58277"
+    },
+    {
+      "path": "manutenzione/prove/qa-pubblicazione-prima-correzione.json",
+      "bytes": 22844,
+      "sha256": "eb3c3bc58fd5a466ee72ebb2269d3850fde822d25f7b19df5a4d259fdd00a2ed"
+    },
+    {
+      "path": "manutenzione/prove/qa-regressione.json",
+      "bytes": 42240,
+      "sha256": "c1ee4d2612c7f73d0488c4d913ab6c04b1007a3f3ace34aea5a72a0f06b613fa"
+    },
+    {
+      "path": "manutenzione/prove/qa-riflusso.json",
+      "bytes": 15791,
+      "sha256": "de00aa9186187c56000e57da28cba43264f2946ce9deed6e8e0f99b5b6a13210"
+    },
+    {
+      "path": "manutenzione/prove/qa_accessibilita.py",
+      "bytes": 2351,
+      "sha256": "1588e16ccdf9dfcc3b1761d106c2ff5712213295f515d98725004a2de51bb000"
+    },
+    {
+      "path": "manutenzione/prove/qa_asset_web.py",
+      "bytes": 1654,
+      "sha256": "7f2493d514cf18e6916fff4b165040f9ae791b48710e76e794ddee94c85a9e6d"
+    },
+    {
+      "path": "manutenzione/prove/qa_boot.py",
+      "bytes": 3373,
+      "sha256": "ed493ed1dd5e9a1d57a0d0001a3e2a5141f59efb9b8e22bf15ecbbf6a3a6e5af"
+    },
+    {
+      "path": "manutenzione/prove/qa_composizione_offline.py",
+      "bytes": 5285,
+      "sha256": "9a2c87ee184f3984647407dbc131ac30c274e3fc044d5ea6e2e8b9cc7d8c279f"
+    },
+    {
+      "path": "manutenzione/prove/qa_funzioni.py",
+      "bytes": 11008,
+      "sha256": "863bc89b0519a350d2cf6f8fb474606623536114568f54039179bab85e4b21d7"
+    },
+    {
+      "path": "manutenzione/prove/qa_https_primario.py",
+      "bytes": 5381,
+      "sha256": "a806c4cb79b887b9dd564d9ef956ef614222b84bda415cf5e6402f8d485b4daf"
+    },
+    {
+      "path": "manutenzione/prove/qa_limiti_errori.py",
+      "bytes": 6192,
+      "sha256": "6bce1706c2f295a59a5d23fd2d5bc3e2089e2b8b44ab97f0fcbeaa7b477267ae"
+    },
+    {
+      "path": "manutenzione/prove/qa_privacy.py",
+      "bytes": 1360,
+      "sha256": "b4de1619f56d1f8c334d55890b2fb94776ef832fa5113fe41626cc493ec36c51"
+    },
+    {
+      "path": "manutenzione/prove/qa_pubblicazione_finale.py",
+      "bytes": 7063,
+      "sha256": "a187acc315162cd74bd40b1c4f8dc2ab5fbd0eb0c9a24bf737f8e62f9daa5c7e"
+    },
+    {
+      "path": "manutenzione/prove/qa_regressione.py",
+      "bytes": 8503,
+      "sha256": "d706e229c049bc0d1fa74169ec92ce4801731735bc167eb96ce435d0e056cd68"
+    },
+    {
+      "path": "manutenzione/prove/qa_riflusso.py",
+      "bytes": 5115,
+      "sha256": "70e7f8218fc5af8dffc077f33cbb56ef6a1fdb633ad79901c457dcbd77de83d9"
+    },
+    {
+      "path": "manutenzione/prove/riproducibilita-ZIP-precedente.json",
+      "bytes": 254,
+      "sha256": "fe2295bee9b1996c262ea3f51fd3f059cf2b341b0d7f680a507577c231b11959"
+    },
+    {
+      "path": "manutenzione/prove/sintesi-collaudo.json",
+      "bytes": 3776,
+      "sha256": "b963005530ace98578c9e3730fa74bedb1c14a24af4fa8bd941950f7ed01bd0c"
+    },
+    {
+      "path": "manutenzione/prove/sorgenti-ereditati.json",
+      "bytes": 1551,
+      "sha256": "b038f7db8fac4a355c497a0401ecb060eb5053bbba959976fec8f2f947d4d882"
+    },
+    {
+      "path": "manutenzione/src/app-extension.js",
+      "bytes": 9693,
+      "sha256": "b7b96404032e635b18fc2001ffd0cd18810fbcbcc13373cd04c816c325fd0831"
+    },
+    {
+      "path": "manutenzione/src/app.js",
+      "bytes": 28122,
+      "sha256": "4383a62170f9bfcc65a05ab25eea9b0db675773991e46256a347ecc06fef6fd3"
+    },
+    {
+      "path": "manutenzione/src/composition.js",
+      "bytes": 8777,
+      "sha256": "93022185e0f3f878b4fafcc013ae49aa55c5aa177ae886c5a45872e7a0b2f3eb"
+    },
+    {
+      "path": "manutenzione/src/interface.css",
+      "bytes": 36554,
+      "sha256": "3ecd8fd25f504d00ad2cb2859281eb34a84e0dec9c0df5fe21662c7af6323d63"
+    },
+    {
+      "path": "manutenzione/src/interface.html",
+      "bytes": 28551,
+      "sha256": "f731c8c15f578ea8d036547c273be72eb6ebd9b351d69aeb13406e22b836fed3"
+    },
+    {
+      "path": "manutenzione/src/layout-editor.css",
+      "bytes": 7799,
+      "sha256": "efd37f03c8a63172feda05b5a21d7434a3ae7f5018d625639aecac06b5c91aa3"
+    },
+    {
+      "path": "manutenzione/src/layout-editor.js",
+      "bytes": 17703,
+      "sha256": "ae23496dac9fef20ce510baae86a01613dcea53757748795fa4d035b2de13070"
+    },
+    {
+      "path": "manutenzione/src/loader.js",
+      "bytes": 3780,
+      "sha256": "5875ad2ccb480f0fc7ec0f524a48fd24b58f9991f2df1ee334d5421bdb5d7a71"
+    },
+    {
+      "path": "manutenzione/src/qr.js",
+      "bytes": 5626,
+      "sha256": "821dceaff984a1dba1d61f127f05ca8cf4ff30f8b7856249dc3c02435cfae876"
+    },
+    {
+      "path": "manutenzione/src/qrcode-generator.js",
+      "bytes": 56694,
+      "sha256": "79ec86f82856005b1c887905cfccfcfbec3821ca61c7fd5a952faa5f778f791c"
+    },
+    {
+      "path": "manutenzione/src/receiver-v2.js",
+      "bytes": 7122,
+      "sha256": "c641695468b8d0744fa6941dd9b179d156c1bb15eb49f6300771019504baabc1"
+    },
+    {
+      "path": "manutenzione/src/receiver.css",
+      "bytes": 2295,
+      "sha256": "05f5076b287753c9ed26dc7215fa505acefe388503942d11ff358f529756688f"
+    },
+    {
+      "path": "manutenzione/src/receiver.html",
+      "bytes": 4881,
+      "sha256": "4a6740143da0702f961847960671076b8d2b133ff8602e747a9624ec202316be"
+    },
+    {
+      "path": "manutenzione/src/render.js",
+      "bytes": 25997,
+      "sha256": "4fb6ecbdef3287c4cc1305cd0d2e5c254185c543be123048d366b402be381602"
+    },
+    {
+      "path": "manutenzione/src/revision.css",
+      "bytes": 12755,
+      "sha256": "6841e029e2fd2a7aa5e26e11f92d9dbeec4db6efd89249573a0849b4545122fc"
+    },
+    {
+      "path": "manutenzione/src/sprites.js",
+      "bytes": 39356,
+      "sha256": "6ebfa143997192a8dc569ce7237b257bfd690197bd8d264a114bb8418c725989"
+    },
+    {
+      "path": "manutenzione/src/static-qr-schema.json",
+      "bytes": 8067,
+      "sha256": "eda58586293ef505f21f31b0bad07dc27abf3cd98254a03fe95b72de212f8564"
+    },
+    {
+      "path": "manutenzione/src/static-wire.js",
+      "bytes": 6072,
+      "sha256": "89a4a09d7effcc381897b4af1447721d04329656d3d615a0b6108b854fa7d5dd"
+    },
+    {
+      "path": "manutenzione/src/transfer.js",
+      "bytes": 2232,
+      "sha256": "2b0febc27b4302a7a258ae24c6bb6087af2b24b548e25b7148ac55714af5802a"
+    },
+    {
+      "path": "manutenzione/version.json",
+      "bytes": 375,
+      "sha256": "7a25071a6c3056f0ab483b593c282df06a3aa37d2ee8d06b1173f0ddfa375629"
+    },
+    {
+      "path": "studio-v4/assets/asset-manifest.json",
+      "bytes": 21234,
+      "sha256": "780dfce2bce51ef62e78bf8bbc95ad3a51169e7ebfaeaa9f6671471ea0f02f7a"
+    },
+    {
+      "path": "studio-v4/assets/examples/nes.webp",
+      "bytes": 56554,
+      "sha256": "3023749ca4dc05a413c5757d84c301d23649bdf81983fc4d1a25fb17b7f725e6"
+    },
+    {
+      "path": "studio-v4/assets/examples/photo.webp",
+      "bytes": 18348,
+      "sha256": "e1997dd7eab85a9ae46397113156a7909e6088d2851dc9726766785096dad110"
+    },
+    {
+      "path": "studio-v4/assets/fonts/casardi-pixel.woff2",
+      "bytes": 25660,
+      "sha256": "4924287ef406d00e71ae56262270f8846adfc26d801705603ba1e5d3759aace9"
+    },
+    {
+      "path": "studio-v4/assets/fonts/cinzel.woff2",
+      "bytes": 42752,
+      "sha256": "2ead3a11caf7afee8f7a9dac7b7456bc65d35eeddec27ac9a5b07a90cc37909c"
+    },
+    {
+      "path": "studio-v4/assets/fonts/garamond.woff2",
+      "bytes": 110704,
+      "sha256": "12beb9a44c05359f627fef4053431969dd95bbb4ec2b2d8d2a76979e36188f9a"
+    },
+    {
+      "path": "studio-v4/assets/groups/avatar.json",
+      "bytes": 206514,
+      "sha256": "6f7c441afc28e1d22089002b141aa305b7f59daaf4c4c3913e20dc1922c5066d"
+    },
+    {
+      "path": "studio-v4/assets/groups/core.json",
+      "bytes": 43928,
+      "sha256": "882b87a121e7c3e215535c406c1fb54116a286cd15da25c347112d06943830e5"
+    },
+    {
+      "path": "studio-v4/assets/groups/examples.json",
+      "bytes": 85,
+      "sha256": "65d9294816a5371eaedb66f49d6e64f4016192d7e06f140171c9861cca91fb1f"
+    },
+    {
+      "path": "studio-v4/assets/groups/legal.json",
+      "bytes": 158224,
+      "sha256": "6cf203425d3be5a6609bb81a0d8b24e18ce4858e5ce409e243a00a6adf0bdc8c"
+    },
+    {
+      "path": "studio-v4/assets/groups/thumbs.json",
+      "bytes": 1201,
+      "sha256": "369f61dbdb755f87e801a8330bd5fccdc66aa83fa6e6388bbf7f987d6470fd40"
+    },
+    {
+      "path": "studio-v4/assets/images/acropoli-nes.webp",
+      "bytes": 60166,
+      "sha256": "4787e57c13b96a2994841ee5c0c4458417172c52df06261f289e0498e677d265"
+    },
+    {
+      "path": "studio-v4/assets/images/acropoli-photo.avif",
+      "bytes": 176233,
+      "sha256": "f359b01f0aa5a92033fa035b4c72896c82c0d1f34a55cefce367f9fcafa7b8a6"
+    },
+    {
+      "path": "studio-v4/assets/images/biblioteca-nes.webp",
+      "bytes": 66234,
+      "sha256": "56fcf875f86a8e49490d74fe728a570edffaa541bcec471f6fa588c09571905b"
+    },
+    {
+      "path": "studio-v4/assets/images/biblioteca-photo.avif",
+      "bytes": 104942,
+      "sha256": "70a6824b6018ff2bc2d4ef8f0c57d1013b0303eb55277f2ae53cc98b9a78dcd0"
+    },
+    {
+      "path": "studio-v4/assets/images/casardi-nes.webp",
+      "bytes": 97942,
+      "sha256": "1b6118e4fa361693858efbb19bc30485e5552bebfe987e1151fc60f0f890c967"
+    },
+    {
+      "path": "studio-v4/assets/images/casardi-photo.avif",
+      "bytes": 8489,
+      "sha256": "618686727b9863f7dc9e607cd5d23765c73333abe42db862c317b002e24551fa"
+    },
+    {
+      "path": "studio-v4/assets/images/casteldelmonte-nes.webp",
+      "bytes": 64036,
+      "sha256": "6a6bfcbdf8437918b0491e0c9efccd1f8ea1fccb699459f0f59d1a2873a59bd8"
+    },
+    {
+      "path": "studio-v4/assets/images/casteldelmonte-photo.avif",
+      "bytes": 136350,
+      "sha256": "5b8ffbf5624f32428fb039e5e7cf85a397078cd220e95f321e370808ba138877"
+    },
+    {
+      "path": "studio-v4/assets/images/castellobarletta-nes.webp",
+      "bytes": 59764,
+      "sha256": "3d7c2518c716766ae28b2b373fa1589ad560bc5cd069201e7c8c95c0af347f6f"
+    },
+    {
+      "path": "studio-v4/assets/images/castellobarletta-photo.avif",
+      "bytes": 117388,
+      "sha256": "a43739a754cda542931fb19d1ea833225bcbd7ca11740772db600f547da03273"
+    },
+    {
+      "path": "studio-v4/assets/images/colosseo-nes.webp",
+      "bytes": 60806,
+      "sha256": "c2b073231f2cfffe5eb3db091b8bcd73c697e09e0ff380f226a941443c831f28"
+    },
+    {
+      "path": "studio-v4/assets/images/colosseo-photo.avif",
+      "bytes": 129368,
+      "sha256": "a9ebe196a369da27e797ee134c52b2225b6483ba05c72a26299410fc5369ca5d"
+    },
+    {
+      "path": "studio-v4/assets/images/epidauro-nes.webp",
+      "bytes": 68938,
+      "sha256": "9e65c6b598ef6e2fc35ed1accb47987a0080469207b9c89ca6dffc6338038855"
+    },
+    {
+      "path": "studio-v4/assets/images/epidauro-photo.avif",
+      "bytes": 281030,
+      "sha256": "c16830c81d27ba33092be43574cb8840a0ae089b663ca353562672e264c6dc5f"
+    },
+    {
+      "path": "studio-v4/assets/images/foro-nes.webp",
+      "bytes": 85984,
+      "sha256": "a41613ef9c8476ec2b387641780523543732cdff5be934f3905026cf12dab08c"
+    },
+    {
+      "path": "studio-v4/assets/images/foro-photo.avif",
+      "bytes": 274041,
+      "sha256": "ea4d944fef5a8db558cc757f0b7d742c2d8f61a78870ace610b75dc91871a50c"
+    },
+    {
+      "path": "studio-v4/assets/images/paestum-nes.webp",
+      "bytes": 72374,
+      "sha256": "163755495ff23c4e83b20b26da646808848271b293da93148afabd2abdee6f99"
+    },
+    {
+      "path": "studio-v4/assets/images/paestum-photo.avif",
+      "bytes": 154041,
+      "sha256": "ab163367a0a60c9e27906d6768d86ed86a192450b0ea34bc9f115eafd124ddc4"
+    },
+    {
+      "path": "studio-v4/assets/images/pantheon-nes.webp",
+      "bytes": 62768,
+      "sha256": "5454e28f395d17c5eba49ddd4250086541f42a87f510923a7f31e21060abf2e5"
+    },
+    {
+      "path": "studio-v4/assets/images/pantheon-photo.avif",
+      "bytes": 169507,
+      "sha256": "d88278a712a7193f59d12e6612ef0488d4117ea5104e144a79539ff2ce84f21e"
+    },
+    {
+      "path": "studio-v4/assets/images/pompei-nes.webp",
+      "bytes": 59782,
+      "sha256": "ebc1d5cee2abafd50a0e0797d9b106fbf967ee30810ce47b23b804952351169c"
+    },
+    {
+      "path": "studio-v4/assets/images/pompei-photo.avif",
+      "bytes": 103749,
+      "sha256": "9f047bbe00779c87811db255f218222b5c792551bef44f2dbde47e18ef2a1b6d"
+    },
+    {
+      "path": "studio-v4/assets/images/taormina-nes.webp",
+      "bytes": 73290,
+      "sha256": "856b7577fbc39c521126b8fe8d701bb5d613f9e2fddda7ee6ab776c38a9bf92d"
+    },
+    {
+      "path": "studio-v4/assets/images/taormina-photo.avif",
+      "bytes": 167182,
+      "sha256": "276c01314cef4283d3b82adf608576478f36b338dda94639b512ba3a0dc8379c"
+    },
+    {
+      "path": "studio-v4/assets/stickers/alloro-nes.webp",
+      "bytes": 1484,
+      "sha256": "adfb6ca58c8d7cefe23e11a9d5473875ec59706f66e2eb917f6b86115c6ebee1"
+    },
+    {
+      "path": "studio-v4/assets/stickers/alloro-photo.webp",
+      "bytes": 1484,
+      "sha256": "adfb6ca58c8d7cefe23e11a9d5473875ec59706f66e2eb917f6b86115c6ebee1"
+    },
+    {
+      "path": "studio-v4/assets/stickers/astrolabio-nes.webp",
+      "bytes": 2660,
+      "sha256": "16c262955e7faecfe67e1022398fae2e3bebf6481f8809f4e47d54522147987a"
+    },
+    {
+      "path": "studio-v4/assets/stickers/astrolabio-photo.webp",
+      "bytes": 2660,
+      "sha256": "16c262955e7faecfe67e1022398fae2e3bebf6481f8809f4e47d54522147987a"
+    },
+    {
+      "path": "studio-v4/assets/stickers/capitello-nes.webp",
+      "bytes": 1750,
+      "sha256": "1332ea9aa6fa87517ea8b1ef38e504fb556eea24a15508717b95bf9cc9b2aea5"
+    },
+    {
+      "path": "studio-v4/assets/stickers/capitello-photo.webp",
+      "bytes": 1750,
+      "sha256": "1332ea9aa6fa87517ea8b1ef38e504fb556eea24a15508717b95bf9cc9b2aea5"
+    },
+    {
+      "path": "studio-v4/assets/stickers/libro-nes.webp",
+      "bytes": 1542,
+      "sha256": "58142f23e26a862dd5b9ffb52db1fe3a9e26cfea22e941db3a045a2837f86768"
+    },
+    {
+      "path": "studio-v4/assets/stickers/libro-photo.webp",
+      "bytes": 1542,
+      "sha256": "58142f23e26a862dd5b9ffb52db1fe3a9e26cfea22e941db3a045a2837f86768"
+    },
+    {
+      "path": "studio-v4/assets/stickers/lira-nes.webp",
+      "bytes": 2476,
+      "sha256": "1873fcd7c6850b7d04c02b0a1935b13a7f53b5a2f2ac3e24c44aaf1e43cd2903"
+    },
+    {
+      "path": "studio-v4/assets/stickers/lira-photo.webp",
+      "bytes": 2476,
+      "sha256": "1873fcd7c6850b7d04c02b0a1935b13a7f53b5a2f2ac3e24c44aaf1e43cd2903"
+    },
+    {
+      "path": "studio-v4/assets/stickers/logo_casardi-nes.webp",
+      "bytes": 3166,
+      "sha256": "1962ed8d5e46346c2dfe8c3011f547e543018302ca1d8181bf7fce1f6017484f"
+    },
+    {
+      "path": "studio-v4/assets/stickers/logo_casardi-photo.webp",
+      "bytes": 190896,
+      "sha256": "f9eda31b468428406dc105299683477164afda67bb01180e1e0f27490c8eeece"
+    },
+    {
+      "path": "studio-v4/assets/stickers/pegaso-nes.webp",
+      "bytes": 1958,
+      "sha256": "0762efd18c8fb44fa22c2e5cc6c2a6f3aea0d6cd74ff6827a0a34fea537e6775"
+    },
+    {
+      "path": "studio-v4/assets/stickers/pegaso-photo.webp",
+      "bytes": 1958,
+      "sha256": "0762efd18c8fb44fa22c2e5cc6c2a6f3aea0d6cd74ff6827a0a34fea537e6775"
+    },
+    {
+      "path": "studio-v4/assets/stickers/teatro-nes.webp",
+      "bytes": 1690,
+      "sha256": "2e14ad2af215ebd2c9270a78573e39187132f81f7627dcde413421fb42529653"
+    },
+    {
+      "path": "studio-v4/assets/stickers/teatro-photo.webp",
+      "bytes": 1690,
+      "sha256": "2e14ad2af215ebd2c9270a78573e39187132f81f7627dcde413421fb42529653"
+    },
+    {
+      "path": "studio-v4/assets/thumbs/acropoli-nes.webp",
+      "bytes": 9832,
+      "sha256": "5ad05014ff7df0137134646171246684fff38c1a1b7c3588e93cac2d6e5cbd66"
+    },
+    {
+      "path": "studio-v4/assets/thumbs/acropoli-photo.webp",
+      "bytes": 4878,
+      "sha256": "4e82cdc0a0b4be3f2525aa2bc6038c2f263bb26f4657126dde24e4473562a304"
+    },
+    {
+      "path": "studio-v4/assets/thumbs/biblioteca-nes.webp",
+      "bytes": 11296,
+      "sha256": "9e966eccc2ddb02283a724b4b281063ed018d9999a75888bc90c4a2a931cd899"
+    },
+    {
+      "path": "studio-v4/assets/thumbs/biblioteca-photo.webp",
+      "bytes": 4366,
+      "sha256": "7439bd156be4815ced85e45fccb8a0ca6e4ef477c007535e6896b6ffb39c04ad"
+    },
+    {
+      "path": "studio-v4/assets/thumbs/casardi-nes.webp",
+      "bytes": 14538,
+      "sha256": "2d0e4c9bfbfbf8a86819d5c559764df0ba8df964ca2dd9ce44bf28976613e88a"
+    },
+    {
+      "path": "studio-v4/assets/thumbs/casardi-photo.webp",
+      "bytes": 4056,
+      "sha256": "2ddacea481a548a5c5811b002c7f52df35676bce5a7f418944f7edc3636d838f"
+    },
+    {
+      "path": "studio-v4/assets/thumbs/casteldelmonte-nes.webp",
+      "bytes": 10172,
+      "sha256": "7262756edf3373a6e4766326f88b7dedeefb325a500af965d429a598406b610a"
+    },
+    {
+      "path": "studio-v4/assets/thumbs/casteldelmonte-photo.webp",
+      "bytes": 2658,
+      "sha256": "415c0473b3388e5e2b9a8d35d2382353fbcf00dfabb41eceeca3bce96055e4f4"
+    },
+    {
+      "path": "studio-v4/assets/thumbs/castellobarletta-nes.webp",
+      "bytes": 9616,
+      "sha256": "d8d2e708b4fb09f887f759d7533d9572b5cf1000077c4e00c41a5768672cf232"
+    },
+    {
+      "path": "studio-v4/assets/thumbs/castellobarletta-photo.webp",
+      "bytes": 3222,
+      "sha256": "1c1dca0e7292c19168df9edf9fe57aeb25ce2170b8042bcef826e077622c7352"
+    },
+    {
+      "path": "studio-v4/assets/thumbs/colosseo-nes.webp",
+      "bytes": 10052,
+      "sha256": "2d7dbf5f68b2806d0dfad414132e5b6a520a22ffc22ee543961b96522814d2f1"
+    },
+    {
+      "path": "studio-v4/assets/thumbs/colosseo-photo.webp",
+      "bytes": 4888,
+      "sha256": "d2aab6dcf4e65db269e035387c5e45bfd78b37b53121fd5243832c2d5bfebce3"
+    },
+    {
+      "path": "studio-v4/assets/thumbs/epidauro-nes.webp",
+      "bytes": 10968,
+      "sha256": "517a09d53d7c026582288b807de07e3ec22354f68454feeba393745a690fbdc1"
+    },
+    {
+      "path": "studio-v4/assets/thumbs/epidauro-photo.webp",
+      "bytes": 4332,
+      "sha256": "009143504282d0b9259105443b128f8c655d3efc40d9ecaf9674401901718198"
+    },
+    {
+      "path": "studio-v4/assets/thumbs/foro-nes.webp",
+      "bytes": 13204,
+      "sha256": "9794b81343001d3a50ecc35f1a294c6e2a413bedb5dc7e9ae19b449d3f0624a5"
+    },
+    {
+      "path": "studio-v4/assets/thumbs/foro-photo.webp",
+      "bytes": 6960,
+      "sha256": "b6032ba2443150f1be8d22bc38262df3fa1a1915045ff265ca46c3612e9b451f"
+    },
+    {
+      "path": "studio-v4/assets/thumbs/paestum-nes.webp",
+      "bytes": 11710,
+      "sha256": "96cadd0cbf004e61d735b1963250c8baf44f8c8f6706203d27ec0838c19a13f7"
+    },
+    {
+      "path": "studio-v4/assets/thumbs/paestum-photo.webp",
+      "bytes": 5092,
+      "sha256": "676fa3ac6f4ef9d5f51025235d27c430e50eca2b3a8a51e58883a17ab66194ff"
+    },
+    {
+      "path": "studio-v4/assets/thumbs/pantheon-nes.webp",
+      "bytes": 11842,
+      "sha256": "d9bae7efc171b3a1498bd0c9f2ab1f9f763ec185e1671f887881fc11b6d9287b"
+    },
+    {
+      "path": "studio-v4/assets/thumbs/pantheon-photo.webp",
+      "bytes": 6756,
+      "sha256": "693d54499dcdba4e7e94f46e53868bb5a2a2522c77217caa740af7a3aee9ced2"
+    },
+    {
+      "path": "studio-v4/assets/thumbs/pompei-nes.webp",
+      "bytes": 10134,
+      "sha256": "eb9814613ff86daaba2f8c4ee1714de20ff69f85162cc32fb94bac87cd15dd43"
+    },
+    {
+      "path": "studio-v4/assets/thumbs/pompei-photo.webp",
+      "bytes": 3346,
+      "sha256": "68ae83581dd5a5ed7de36c3406331cee9df2c093485f10582314cd2feb214fed"
+    },
+    {
+      "path": "studio-v4/assets/thumbs/taormina-nes.webp",
+      "bytes": 12238,
+      "sha256": "e45fdb1899578f9832f8c537fbc532c421e1d0691810e3e281318f7ad027e67f"
+    },
+    {
+      "path": "studio-v4/assets/thumbs/taormina-photo.webp",
+      "bytes": 5730,
+      "sha256": "ca93a9b3cb09468caced9a02b1bcb5c17365ade477f07ef5f6217457c87234eb"
+    },
+    {
+      "path": "studio-v4/index.html",
+      "bytes": 299136,
+      "sha256": "b0213c70059b25b4bf2ee675d6b8bb5e886916a8eb27bc0a3d7fadb9f736f981"
+    }
+  ]
+}

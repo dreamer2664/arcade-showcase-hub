@@ -1,0 +1,306 @@
+{
+  "status": "PASS",
+  "engines": [
+    {
+      "engine": "chromium",
+      "drag_and_reselect_cycles": 8,
+      "gallery_generations": 5,
+      "gallery_bound": 4,
+      "gallery_name_free_pixels_exact": true,
+      "reset_cancel_and_confirm": true,
+      "private_fields_and_QR_and_print_cleared": true,
+      "expiry_variants": [
+        "0",
+        "3600",
+        "86400",
+        "31536000"
+      ],
+      "expired_receiver_rejected": true,
+      "actual_file_API_contracts_simulated": [
+        {
+          "api": "share",
+          "name": "cartolina-casardi-pantheon-pixel.png",
+          "type": "image/png",
+          "bytes": 468033
+        },
+        {
+          "api": "picker",
+          "options": {
+            "suggestedName": "cartolina-casardi-pantheon-pixel.png",
+            "types": [
+              {
+                "description": "Cartolina PNG",
+                "accept": {
+                  "image/png": [
+                    ".png"
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "api": "write",
+          "name": "cartolina-casardi-pantheon-pixel.png",
+          "bytes": 468033
+        },
+        {
+          "api": "close"
+        },
+        {
+          "api": "share",
+          "name": "cartolina-casardi-pantheon-pixel.png",
+          "type": "image/png",
+          "bytes": 468033
+        },
+        {
+          "api": "picker",
+          "options": {
+            "suggestedName": "cartolina-casardi-pantheon-pixel.png",
+            "types": [
+              {
+                "description": "Cartolina PNG",
+                "accept": {
+                  "image/png": [
+                    ".png"
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "api": "picker",
+          "options": {
+            "suggestedName": "cartolina-casardi-pantheon-pixel.png",
+            "types": [
+              {
+                "description": "Cartolina PNG",
+                "accept": {
+                  "image/png": [
+                    ".png"
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "api": "write",
+          "name": "cartolina-casardi-pantheon-pixel.png",
+          "bytes": 468033
+        },
+        {
+          "api": "abort"
+        }
+      ],
+      "native_share_or_picker_hardware_tested": false,
+      "same_character_new_scene": true,
+      "surprise": true,
+      "page_errors": []
+    },
+    {
+      "engine": "firefox",
+      "drag_and_reselect_cycles": 8,
+      "gallery_generations": 5,
+      "gallery_bound": 4,
+      "gallery_name_free_pixels_exact": true,
+      "reset_cancel_and_confirm": true,
+      "private_fields_and_QR_and_print_cleared": true,
+      "expiry_variants": [
+        "0",
+        "3600",
+        "86400",
+        "31536000"
+      ],
+      "expired_receiver_rejected": true,
+      "actual_file_API_contracts_simulated": [
+        {
+          "api": "share",
+          "name": "cartolina-casardi-pantheon-pixel.png",
+          "type": "image/png",
+          "bytes": 655790
+        },
+        {
+          "api": "picker",
+          "options": {
+            "suggestedName": "cartolina-casardi-pantheon-pixel.png",
+            "types": [
+              {
+                "description": "Cartolina PNG",
+                "accept": {
+                  "image/png": [
+                    ".png"
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "api": "write",
+          "name": "cartolina-casardi-pantheon-pixel.png",
+          "bytes": 655790
+        },
+        {
+          "api": "close"
+        },
+        {
+          "api": "share",
+          "name": "cartolina-casardi-pantheon-pixel.png",
+          "type": "image/png",
+          "bytes": 655790
+        },
+        {
+          "api": "picker",
+          "options": {
+            "suggestedName": "cartolina-casardi-pantheon-pixel.png",
+            "types": [
+              {
+                "description": "Cartolina PNG",
+                "accept": {
+                  "image/png": [
+                    ".png"
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "api": "picker",
+          "options": {
+            "suggestedName": "cartolina-casardi-pantheon-pixel.png",
+            "types": [
+              {
+                "description": "Cartolina PNG",
+                "accept": {
+                  "image/png": [
+                    ".png"
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "api": "write",
+          "name": "cartolina-casardi-pantheon-pixel.png",
+          "bytes": 655790
+        },
+        {
+          "api": "abort"
+        }
+      ],
+      "native_share_or_picker_hardware_tested": false,
+      "same_character_new_scene": true,
+      "surprise": true,
+      "page_errors": []
+    },
+    {
+      "engine": "webkit",
+      "drag_and_reselect_cycles": 8,
+      "gallery_generations": 5,
+      "gallery_bound": 4,
+      "gallery_name_free_pixels_exact": true,
+      "reset_cancel_and_confirm": true,
+      "private_fields_and_QR_and_print_cleared": true,
+      "expiry_variants": [
+        "0",
+        "3600",
+        "86400",
+        "31536000"
+      ],
+      "expired_receiver_rejected": true,
+      "actual_file_API_contracts_simulated": [
+        {
+          "api": "share",
+          "name": "cartolina-casardi-pantheon-pixel.png",
+          "type": "image/png",
+          "bytes": 314846
+        },
+        {
+          "api": "picker",
+          "options": {
+            "suggestedName": "cartolina-casardi-pantheon-pixel.png",
+            "types": [
+              {
+                "description": "Cartolina PNG",
+                "accept": {
+                  "image/png": [
+                    ".png"
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "api": "write",
+          "name": "cartolina-casardi-pantheon-pixel.png",
+          "bytes": 314846
+        },
+        {
+          "api": "close"
+        },
+        {
+          "api": "share",
+          "name": "cartolina-casardi-pantheon-pixel.png",
+          "type": "image/png",
+          "bytes": 314846
+        },
+        {
+          "api": "picker",
+          "options": {
+            "suggestedName": "cartolina-casardi-pantheon-pixel.png",
+            "types": [
+              {
+                "description": "Cartolina PNG",
+                "accept": {
+                  "image/png": [
+                    ".png"
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "api": "picker",
+          "options": {
+            "suggestedName": "cartolina-casardi-pantheon-pixel.png",
+            "types": [
+              {
+                "description": "Cartolina PNG",
+                "accept": {
+                  "image/png": [
+                    ".png"
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "api": "write",
+          "name": "cartolina-casardi-pantheon-pixel.png",
+          "bytes": 314846
+        },
+        {
+          "api": "abort"
+        }
+      ],
+      "native_share_or_picker_hardware_tested": false,
+      "same_character_new_scene": true,
+      "surprise": true,
+      "page_errors": []
+    }
+  ],
+  "kiosk": {
+    "initial_studio": true,
+    "89_seconds_retains_work": true,
+    "91_seconds_clears_work_and_returns_welcome": true,
+    "timer_visible": true,
+    "clock": "Playwright simulated time, production timer unchanged"
+  }
+}

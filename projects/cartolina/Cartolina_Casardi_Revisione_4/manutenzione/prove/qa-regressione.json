@@ -1,0 +1,1621 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "engine": "chromium",
+      "mode": "photo",
+      "scene": "casardi",
+      "sender": {
+        "bytes": 2906489,
+        "sha256": "24bdb6e6e6db3f9af623368be4895d3fbd3f7db82bd3bae6bc2b24769442932d",
+        "pixels_sha256": "0430dd54c0cf9d5319aa9b17bbc7afa9096727cc9bfba2b55808877feeeca86f",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "Autore non identificato (archivio storico)",
+        "project_creator": "CARLO RELLA"
+      },
+      "receiver": {
+        "bytes": 2906489,
+        "sha256": "24bdb6e6e6db3f9af623368be4895d3fbd3f7db82bd3bae6bc2b24769442932d",
+        "pixels_sha256": "0430dd54c0cf9d5319aa9b17bbc7afa9096727cc9bfba2b55808877feeeca86f",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "Autore non identificato (archivio storico)",
+        "project_creator": "CARLO RELLA"
+      },
+      "same_engine_pixels_exact": true,
+      "actual_save_click_download": true,
+      "QR_independently_decoded": true,
+      "seconds": 4.59,
+      "errors": []
+    },
+    {
+      "engine": "chromium",
+      "mode": "photo",
+      "scene": "pantheon",
+      "sender": {
+        "bytes": 8955804,
+        "sha256": "805db977139973834c134ab1b2a01a28875813567e2b496448d66edaa80d3824",
+        "pixels_sha256": "6039cf0367fbd908c1791b82542941724ffef100a8654bb2df02b5d8a371f8ee",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "Wknight94",
+        "project_creator": "CARLO RELLA"
+      },
+      "receiver": {
+        "bytes": 8955804,
+        "sha256": "805db977139973834c134ab1b2a01a28875813567e2b496448d66edaa80d3824",
+        "pixels_sha256": "6039cf0367fbd908c1791b82542941724ffef100a8654bb2df02b5d8a371f8ee",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "Wknight94",
+        "project_creator": "CARLO RELLA"
+      },
+      "same_engine_pixels_exact": true,
+      "actual_save_click_download": true,
+      "QR_independently_decoded": true,
+      "seconds": 5.74,
+      "errors": []
+    },
+    {
+      "engine": "chromium",
+      "mode": "photo",
+      "scene": "foro",
+      "sender": {
+        "bytes": 11393201,
+        "sha256": "8938d74738a3b9d69f55cdcd07d5d26450cb518d8487e9321ea45cedea4c4200",
+        "pixels_sha256": "2dd6f5d22680d56f180b839c7b6a029a1f63030a0b240269e19a8eb84de9b02f",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "Tournasol7",
+        "project_creator": "CARLO RELLA"
+      },
+      "receiver": {
+        "bytes": 11393201,
+        "sha256": "8938d74738a3b9d69f55cdcd07d5d26450cb518d8487e9321ea45cedea4c4200",
+        "pixels_sha256": "2dd6f5d22680d56f180b839c7b6a029a1f63030a0b240269e19a8eb84de9b02f",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "Tournasol7",
+        "project_creator": "CARLO RELLA"
+      },
+      "same_engine_pixels_exact": true,
+      "actual_save_click_download": true,
+      "QR_independently_decoded": true,
+      "seconds": 6.74,
+      "errors": []
+    },
+    {
+      "engine": "chromium",
+      "mode": "photo",
+      "scene": "epidauro",
+      "sender": {
+        "bytes": 9559829,
+        "sha256": "77731042a172e46177b5e99bdc70c375d82293faac830230128593107cf1fe04",
+        "pixels_sha256": "249bd497cde58792969e877c44e77f63fafae861f54871c7d413b8145c9f93dc",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "Zde",
+        "project_creator": "CARLO RELLA"
+      },
+      "receiver": {
+        "bytes": 9559829,
+        "sha256": "77731042a172e46177b5e99bdc70c375d82293faac830230128593107cf1fe04",
+        "pixels_sha256": "249bd497cde58792969e877c44e77f63fafae861f54871c7d413b8145c9f93dc",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "Zde",
+        "project_creator": "CARLO RELLA"
+      },
+      "same_engine_pixels_exact": true,
+      "actual_save_click_download": true,
+      "QR_independently_decoded": true,
+      "seconds": 6.39,
+      "errors": []
+    },
+    {
+      "engine": "chromium",
+      "mode": "photo",
+      "scene": "biblioteca",
+      "sender": {
+        "bytes": 7711374,
+        "sha256": "a987d05899ac9dc89d1880ab20d2ccea81cd000e74625c057596959b72d9b674",
+        "pixels_sha256": "f347f48f8e315920f2f64fc4d07b7281114cc8c0185a3e1a0eff484df7846246",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "Terragio67",
+        "project_creator": "CARLO RELLA"
+      },
+      "receiver": {
+        "bytes": 7711374,
+        "sha256": "a987d05899ac9dc89d1880ab20d2ccea81cd000e74625c057596959b72d9b674",
+        "pixels_sha256": "f347f48f8e315920f2f64fc4d07b7281114cc8c0185a3e1a0eff484df7846246",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "Terragio67",
+        "project_creator": "CARLO RELLA"
+      },
+      "same_engine_pixels_exact": true,
+      "actual_save_click_download": true,
+      "QR_independently_decoded": true,
+      "seconds": 6.59,
+      "errors": []
+    },
+    {
+      "engine": "chromium",
+      "mode": "photo",
+      "scene": "paestum",
+      "sender": {
+        "bytes": 9213106,
+        "sha256": "860293509bbca5b14c4943a592669f6fa73b764212116e08a4212b527075c0f1",
+        "pixels_sha256": "a77c46a209bf1e7fbdf90cf5de6dad64372ef0fa2d1a812bd3e26b4baaa3811b",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "Norbert Nagel",
+        "project_creator": "CARLO RELLA"
+      },
+      "receiver": {
+        "bytes": 9213106,
+        "sha256": "860293509bbca5b14c4943a592669f6fa73b764212116e08a4212b527075c0f1",
+        "pixels_sha256": "a77c46a209bf1e7fbdf90cf5de6dad64372ef0fa2d1a812bd3e26b4baaa3811b",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "Norbert Nagel",
+        "project_creator": "CARLO RELLA"
+      },
+      "same_engine_pixels_exact": true,
+      "actual_save_click_download": true,
+      "QR_independently_decoded": true,
+      "seconds": 12.13,
+      "errors": []
+    },
+    {
+      "engine": "chromium",
+      "mode": "photo",
+      "scene": "colosseo",
+      "sender": {
+        "bytes": 9465370,
+        "sha256": "36d370d6d6bdfbcf7bbdc42261e880abdcaf48411c3ae87e49ff86d88eb9b48e",
+        "pixels_sha256": "37bfc93b921cf544c2e83fa711ee360bea2e350d2750d824ad4912c09797b476",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "Diliff",
+        "project_creator": "CARLO RELLA"
+      },
+      "receiver": {
+        "bytes": 9465370,
+        "sha256": "36d370d6d6bdfbcf7bbdc42261e880abdcaf48411c3ae87e49ff86d88eb9b48e",
+        "pixels_sha256": "37bfc93b921cf544c2e83fa711ee360bea2e350d2750d824ad4912c09797b476",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "Diliff",
+        "project_creator": "CARLO RELLA"
+      },
+      "same_engine_pixels_exact": true,
+      "actual_save_click_download": true,
+      "QR_independently_decoded": true,
+      "seconds": 6.58,
+      "errors": []
+    },
+    {
+      "engine": "chromium",
+      "mode": "photo",
+      "scene": "acropoli",
+      "sender": {
+        "bytes": 9433530,
+        "sha256": "efd17c112180bfb83e12d04d925648a70a7edccd906459488d174b649a7ff685",
+        "pixels_sha256": "ce723bffc5c17a62fc342f27cd275c13cf9651f58e1e19b79dfa8b8247ad6629",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "George E. Koronaios",
+        "project_creator": "CARLO RELLA"
+      },
+      "receiver": {
+        "bytes": 9433530,
+        "sha256": "efd17c112180bfb83e12d04d925648a70a7edccd906459488d174b649a7ff685",
+        "pixels_sha256": "ce723bffc5c17a62fc342f27cd275c13cf9651f58e1e19b79dfa8b8247ad6629",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "George E. Koronaios",
+        "project_creator": "CARLO RELLA"
+      },
+      "same_engine_pixels_exact": true,
+      "actual_save_click_download": true,
+      "QR_independently_decoded": true,
+      "seconds": 6.69,
+      "errors": []
+    },
+    {
+      "engine": "chromium",
+      "mode": "photo",
+      "scene": "pompei",
+      "sender": {
+        "bytes": 8238137,
+        "sha256": "2f8f2aa023b65679c54964c787ea7514a7af1f539ea0f2c1b8df5292c8a2bb4c",
+        "pixels_sha256": "975f341fca1de6c62129ad80d8e13f954f93d364f050f9b8e5ae2232b4d8feb9",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "Wknight94",
+        "project_creator": "CARLO RELLA"
+      },
+      "receiver": {
+        "bytes": 8238137,
+        "sha256": "2f8f2aa023b65679c54964c787ea7514a7af1f539ea0f2c1b8df5292c8a2bb4c",
+        "pixels_sha256": "975f341fca1de6c62129ad80d8e13f954f93d364f050f9b8e5ae2232b4d8feb9",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "Wknight94",
+        "project_creator": "CARLO RELLA"
+      },
+      "same_engine_pixels_exact": true,
+      "actual_save_click_download": true,
+      "QR_independently_decoded": true,
+      "seconds": 12.05,
+      "errors": []
+    },
+    {
+      "engine": "chromium",
+      "mode": "photo",
+      "scene": "taormina",
+      "sender": {
+        "bytes": 9928739,
+        "sha256": "06fbcee0df1e5ad6f6518fa939eb91ea8963f4b632bd6ed01ea23ccc6eeb7eb8",
+        "pixels_sha256": "94b8e0caface3816d39e069d68697f32e361a0759acf4dfec554598a1430054a",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "Berthold Werner",
+        "project_creator": "CARLO RELLA"
+      },
+      "receiver": {
+        "bytes": 9928739,
+        "sha256": "06fbcee0df1e5ad6f6518fa939eb91ea8963f4b632bd6ed01ea23ccc6eeb7eb8",
+        "pixels_sha256": "94b8e0caface3816d39e069d68697f32e361a0759acf4dfec554598a1430054a",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "Berthold Werner",
+        "project_creator": "CARLO RELLA"
+      },
+      "same_engine_pixels_exact": true,
+      "actual_save_click_download": true,
+      "QR_independently_decoded": true,
+      "seconds": 12.01,
+      "errors": []
+    },
+    {
+      "engine": "chromium",
+      "mode": "photo",
+      "scene": "casteldelmonte",
+      "sender": {
+        "bytes": 8492091,
+        "sha256": "1a3e25d193a3ff73bce0db592dde7895b1619f11077163d18d463a4c3fefc5ff",
+        "pixels_sha256": "b21940cfb027b63f5836b2a447c193016052384e5b37b3d2bfa164f05e4253c4",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "IKKos",
+        "project_creator": "CARLO RELLA"
+      },
+      "receiver": {
+        "bytes": 8492091,
+        "sha256": "1a3e25d193a3ff73bce0db592dde7895b1619f11077163d18d463a4c3fefc5ff",
+        "pixels_sha256": "b21940cfb027b63f5836b2a447c193016052384e5b37b3d2bfa164f05e4253c4",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "IKKos",
+        "project_creator": "CARLO RELLA"
+      },
+      "same_engine_pixels_exact": true,
+      "actual_save_click_download": true,
+      "QR_independently_decoded": true,
+      "seconds": 12.0,
+      "errors": []
+    },
+    {
+      "engine": "chromium",
+      "mode": "photo",
+      "scene": "castellobarletta",
+      "sender": {
+        "bytes": 7838845,
+        "sha256": "ebad18341b83a1f7cf920dbc3620a6de781cd18ab927374eff62293e0ed72f12",
+        "pixels_sha256": "7091671616519606cf3ff2c2e13287a2e1f74ff042ae4a1a67bcab1f07210c01",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "Achille83",
+        "project_creator": "CARLO RELLA"
+      },
+      "receiver": {
+        "bytes": 7838845,
+        "sha256": "ebad18341b83a1f7cf920dbc3620a6de781cd18ab927374eff62293e0ed72f12",
+        "pixels_sha256": "7091671616519606cf3ff2c2e13287a2e1f74ff042ae4a1a67bcab1f07210c01",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "Achille83",
+        "project_creator": "CARLO RELLA"
+      },
+      "same_engine_pixels_exact": true,
+      "actual_save_click_download": true,
+      "QR_independently_decoded": true,
+      "seconds": 6.41,
+      "errors": []
+    },
+    {
+      "engine": "chromium",
+      "mode": "nes",
+      "scene": "casardi",
+      "sender": {
+        "bytes": 648384,
+        "sha256": "e80a1fa8db3352151cfdfdcd2de8a8eef69d109177eb134ad6f278630f4bba67",
+        "pixels_sha256": "fe69c74b1123e8adc98cb417231b653d31fe4a0cefc1710f6723432ab6c7ecb8",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "Autore non identificato (archivio storico)",
+        "project_creator": "CARLO RELLA"
+      },
+      "receiver": {
+        "bytes": 648384,
+        "sha256": "e80a1fa8db3352151cfdfdcd2de8a8eef69d109177eb134ad6f278630f4bba67",
+        "pixels_sha256": "fe69c74b1123e8adc98cb417231b653d31fe4a0cefc1710f6723432ab6c7ecb8",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "Autore non identificato (archivio storico)",
+        "project_creator": "CARLO RELLA"
+      },
+      "same_engine_pixels_exact": true,
+      "actual_save_click_download": true,
+      "QR_independently_decoded": true,
+      "seconds": 0.94,
+      "errors": []
+    },
+    {
+      "engine": "chromium",
+      "mode": "nes",
+      "scene": "pantheon",
+      "sender": {
+        "bytes": 476826,
+        "sha256": "9c8ddf9f83b09f95b476109a5d83ae10e86086cef8cf54c93d418d5c67b4776e",
+        "pixels_sha256": "59f4bb0b4d5aee856fcbad11856d259caf11537e3b114e1bf515d06fa8878c26",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "Wknight94",
+        "project_creator": "CARLO RELLA"
+      },
+      "receiver": {
+        "bytes": 476826,
+        "sha256": "9c8ddf9f83b09f95b476109a5d83ae10e86086cef8cf54c93d418d5c67b4776e",
+        "pixels_sha256": "59f4bb0b4d5aee856fcbad11856d259caf11537e3b114e1bf515d06fa8878c26",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "Wknight94",
+        "project_creator": "CARLO RELLA"
+      },
+      "same_engine_pixels_exact": true,
+      "actual_save_click_download": true,
+      "QR_independently_decoded": true,
+      "seconds": 1.17,
+      "errors": []
+    },
+    {
+      "engine": "chromium",
+      "mode": "nes",
+      "scene": "foro",
+      "sender": {
+        "bytes": 602370,
+        "sha256": "a94d81dc2114b120843a7e57deefa45f1cc9379b7824179ded532002e9dcc9ab",
+        "pixels_sha256": "d81f84f2ced4fd99acaa8504328355f244616bf041c443aec00173314d5fccc2",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "Tournasol7",
+        "project_creator": "CARLO RELLA"
+      },
+      "receiver": {
+        "bytes": 602370,
+        "sha256": "a94d81dc2114b120843a7e57deefa45f1cc9379b7824179ded532002e9dcc9ab",
+        "pixels_sha256": "d81f84f2ced4fd99acaa8504328355f244616bf041c443aec00173314d5fccc2",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "Tournasol7",
+        "project_creator": "CARLO RELLA"
+      },
+      "same_engine_pixels_exact": true,
+      "actual_save_click_download": true,
+      "QR_independently_decoded": true,
+      "seconds": 0.97,
+      "errors": []
+    },
+    {
+      "engine": "chromium",
+      "mode": "nes",
+      "scene": "epidauro",
+      "sender": {
+        "bytes": 533328,
+        "sha256": "bfda365b9e90add53b8c3c77a025b4d8e044ebe704dac7dd031637d4bb33acae",
+        "pixels_sha256": "5da56bb53cad47b343ef146f27842192de3c0fb474b68c5737cf8c0627f4754a",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "Zde",
+        "project_creator": "CARLO RELLA"
+      },
+      "receiver": {
+        "bytes": 533328,
+        "sha256": "bfda365b9e90add53b8c3c77a025b4d8e044ebe704dac7dd031637d4bb33acae",
+        "pixels_sha256": "5da56bb53cad47b343ef146f27842192de3c0fb474b68c5737cf8c0627f4754a",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "Zde",
+        "project_creator": "CARLO RELLA"
+      },
+      "same_engine_pixels_exact": true,
+      "actual_save_click_download": true,
+      "QR_independently_decoded": true,
+      "seconds": 0.94,
+      "errors": []
+    },
+    {
+      "engine": "chromium",
+      "mode": "nes",
+      "scene": "biblioteca",
+      "sender": {
+        "bytes": 485528,
+        "sha256": "32a1d1fb303df3ff9c2314c0cbdf362c92d251cd46814991c137aecf1939ca5e",
+        "pixels_sha256": "0e15b59fd2aa35b92405cb50c08b43607bfc894596c1dc8c36e04a202806ae7c",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "Terragio67",
+        "project_creator": "CARLO RELLA"
+      },
+      "receiver": {
+        "bytes": 485528,
+        "sha256": "32a1d1fb303df3ff9c2314c0cbdf362c92d251cd46814991c137aecf1939ca5e",
+        "pixels_sha256": "0e15b59fd2aa35b92405cb50c08b43607bfc894596c1dc8c36e04a202806ae7c",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "Terragio67",
+        "project_creator": "CARLO RELLA"
+      },
+      "same_engine_pixels_exact": true,
+      "actual_save_click_download": true,
+      "QR_independently_decoded": true,
+      "seconds": 0.95,
+      "errors": []
+    },
+    {
+      "engine": "chromium",
+      "mode": "nes",
+      "scene": "paestum",
+      "sender": {
+        "bytes": 534895,
+        "sha256": "7c88de462935dca63528b9ab1ffdc4424adeda681b1f74d1d591591c3cdcf426",
+        "pixels_sha256": "5956901c058b47de250dc2075d82c059df7d2f95ba15e93e3ce2541d226c4816",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "Norbert Nagel",
+        "project_creator": "CARLO RELLA"
+      },
+      "receiver": {
+        "bytes": 534895,
+        "sha256": "7c88de462935dca63528b9ab1ffdc4424adeda681b1f74d1d591591c3cdcf426",
+        "pixels_sha256": "5956901c058b47de250dc2075d82c059df7d2f95ba15e93e3ce2541d226c4816",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "Norbert Nagel",
+        "project_creator": "CARLO RELLA"
+      },
+      "same_engine_pixels_exact": true,
+      "actual_save_click_download": true,
+      "QR_independently_decoded": true,
+      "seconds": 1.39,
+      "errors": []
+    },
+    {
+      "engine": "chromium",
+      "mode": "nes",
+      "scene": "colosseo",
+      "sender": {
+        "bytes": 491515,
+        "sha256": "447f07d34c4f3b0328f5120b5b7114f6a6c01cc6488ef1bfddb34313b48777a2",
+        "pixels_sha256": "64b20459fe55e0426916b58bdea3524e7959d49ef044decdd9e259f2a935a977",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "Diliff",
+        "project_creator": "CARLO RELLA"
+      },
+      "receiver": {
+        "bytes": 491515,
+        "sha256": "447f07d34c4f3b0328f5120b5b7114f6a6c01cc6488ef1bfddb34313b48777a2",
+        "pixels_sha256": "64b20459fe55e0426916b58bdea3524e7959d49ef044decdd9e259f2a935a977",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "Diliff",
+        "project_creator": "CARLO RELLA"
+      },
+      "same_engine_pixels_exact": true,
+      "actual_save_click_download": true,
+      "QR_independently_decoded": true,
+      "seconds": 0.93,
+      "errors": []
+    },
+    {
+      "engine": "chromium",
+      "mode": "nes",
+      "scene": "acropoli",
+      "sender": {
+        "bytes": 498438,
+        "sha256": "b7fd83f77977fe26014df08bb9fdcbf2acd3dfbe48e68aa87606f44ed9bb86d6",
+        "pixels_sha256": "0223f8809bf8a061c34efccc315a7276748a4e4aa136722b089622cd96e3abf6",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "George E. Koronaios",
+        "project_creator": "CARLO RELLA"
+      },
+      "receiver": {
+        "bytes": 498438,
+        "sha256": "b7fd83f77977fe26014df08bb9fdcbf2acd3dfbe48e68aa87606f44ed9bb86d6",
+        "pixels_sha256": "0223f8809bf8a061c34efccc315a7276748a4e4aa136722b089622cd96e3abf6",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "George E. Koronaios",
+        "project_creator": "CARLO RELLA"
+      },
+      "same_engine_pixels_exact": true,
+      "actual_save_click_download": true,
+      "QR_independently_decoded": true,
+      "seconds": 0.95,
+      "errors": []
+    },
+    {
+      "engine": "chromium",
+      "mode": "nes",
+      "scene": "pompei",
+      "sender": {
+        "bytes": 490100,
+        "sha256": "72cd0cd629ecd817a6e85e457283cf60090496fc4a8cdc95712fd3ddeb4e2535",
+        "pixels_sha256": "a744fe997ef392a82af62509a8b71131f6bec24a27b311496ceaf3ff44561a62",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "Wknight94",
+        "project_creator": "CARLO RELLA"
+      },
+      "receiver": {
+        "bytes": 490100,
+        "sha256": "72cd0cd629ecd817a6e85e457283cf60090496fc4a8cdc95712fd3ddeb4e2535",
+        "pixels_sha256": "a744fe997ef392a82af62509a8b71131f6bec24a27b311496ceaf3ff44561a62",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "Wknight94",
+        "project_creator": "CARLO RELLA"
+      },
+      "same_engine_pixels_exact": true,
+      "actual_save_click_download": true,
+      "QR_independently_decoded": true,
+      "seconds": 1.0,
+      "errors": []
+    },
+    {
+      "engine": "chromium",
+      "mode": "nes",
+      "scene": "taormina",
+      "sender": {
+        "bytes": 573486,
+        "sha256": "35349d3b6236ebc334476732d615b2399b9dc994e97fa6770638bd0ec26a2750",
+        "pixels_sha256": "f7a0007fab6c7b14911788d8daee1a7f9a0c11c38021b461c8eef414339e819b",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "Berthold Werner",
+        "project_creator": "CARLO RELLA"
+      },
+      "receiver": {
+        "bytes": 573486,
+        "sha256": "35349d3b6236ebc334476732d615b2399b9dc994e97fa6770638bd0ec26a2750",
+        "pixels_sha256": "f7a0007fab6c7b14911788d8daee1a7f9a0c11c38021b461c8eef414339e819b",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "Berthold Werner",
+        "project_creator": "CARLO RELLA"
+      },
+      "same_engine_pixels_exact": true,
+      "actual_save_click_download": true,
+      "QR_independently_decoded": true,
+      "seconds": 0.92,
+      "errors": []
+    },
+    {
+      "engine": "chromium",
+      "mode": "nes",
+      "scene": "casteldelmonte",
+      "sender": {
+        "bytes": 524165,
+        "sha256": "3c1fb4eb4c4f33ecce4ba40766990b61611dd4a98eb37d7fb2d35225070ad54e",
+        "pixels_sha256": "6960fe49ed2a3d38ef5cc71f94f995827b9d29e4fe72bb6ca38772295934b2af",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "IKKos",
+        "project_creator": "CARLO RELLA"
+      },
+      "receiver": {
+        "bytes": 524165,
+        "sha256": "3c1fb4eb4c4f33ecce4ba40766990b61611dd4a98eb37d7fb2d35225070ad54e",
+        "pixels_sha256": "6960fe49ed2a3d38ef5cc71f94f995827b9d29e4fe72bb6ca38772295934b2af",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "IKKos",
+        "project_creator": "CARLO RELLA"
+      },
+      "same_engine_pixels_exact": true,
+      "actual_save_click_download": true,
+      "QR_independently_decoded": true,
+      "seconds": 0.91,
+      "errors": []
+    },
+    {
+      "engine": "chromium",
+      "mode": "nes",
+      "scene": "castellobarletta",
+      "sender": {
+        "bytes": 512215,
+        "sha256": "facb25e732bd063c7b1789d117c787373e057ff7b6fe97b2359e1eb2376e4406",
+        "pixels_sha256": "ab8e28dce9c2276c1769e9958d0b0a4a9c41e80205982153ce294ea67dab1f19",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "Achille83",
+        "project_creator": "CARLO RELLA"
+      },
+      "receiver": {
+        "bytes": 512215,
+        "sha256": "facb25e732bd063c7b1789d117c787373e057ff7b6fe97b2359e1eb2376e4406",
+        "pixels_sha256": "ab8e28dce9c2276c1769e9958d0b0a4a9c41e80205982153ce294ea67dab1f19",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "Achille83",
+        "project_creator": "CARLO RELLA"
+      },
+      "same_engine_pixels_exact": true,
+      "actual_save_click_download": true,
+      "QR_independently_decoded": true,
+      "seconds": 1.0,
+      "errors": []
+    },
+    {
+      "engine": "firefox",
+      "mode": "photo",
+      "scene": "pantheon",
+      "sender": {
+        "bytes": 7666751,
+        "sha256": "3be370de8893938a6d8734b9b7387bf249ac0773f204e8c52dbe4d63ca6dc008",
+        "pixels_sha256": "af3754d1b6ee39343f0156c9926e8a55e57802df6301a5d38bd29655e5dd8ca7",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "Wknight94",
+        "project_creator": "CARLO RELLA"
+      },
+      "receiver": {
+        "bytes": 7666779,
+        "sha256": "2b3ae2ebb398c1997b2b6e6d7aa87c5e009af20232cc65b9dce9ba13f8d5a8da",
+        "pixels_sha256": "af3754d1b6ee39343f0156c9926e8a55e57802df6301a5d38bd29655e5dd8ca7",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "Wknight94",
+        "project_creator": "CARLO RELLA"
+      },
+      "same_engine_pixels_exact": true,
+      "actual_save_click_download": true,
+      "QR_independently_decoded": true,
+      "seconds": 8.76,
+      "errors": []
+    },
+    {
+      "engine": "firefox",
+      "mode": "photo",
+      "scene": "casardi",
+      "sender": {
+        "bytes": 2536985,
+        "sha256": "e3816d460e3f0a4164009e373538cd765ce6f348efd09a3bead4ae29424f5b2f",
+        "pixels_sha256": "91cb8ec2dae7b25c109aac3ca4ea9d44c65b514e72766d46a37a77d7ef5fc4bf",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "Autore non identificato (archivio storico)",
+        "project_creator": "CARLO RELLA"
+      },
+      "receiver": {
+        "bytes": 2537013,
+        "sha256": "e511420984505419062b69e7b86bcd0e91ed0a071083b45f8fc551b9ece640bc",
+        "pixels_sha256": "91cb8ec2dae7b25c109aac3ca4ea9d44c65b514e72766d46a37a77d7ef5fc4bf",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "Autore non identificato (archivio storico)",
+        "project_creator": "CARLO RELLA"
+      },
+      "same_engine_pixels_exact": true,
+      "actual_save_click_download": true,
+      "QR_independently_decoded": true,
+      "seconds": 7.69,
+      "errors": []
+    },
+    {
+      "engine": "firefox",
+      "mode": "nes",
+      "scene": "pantheon",
+      "sender": {
+        "bytes": 661520,
+        "sha256": "36eed01ecdfa97e227e4bd0c578d78fd9df444843e89fa7ca9130e35683d8df4",
+        "pixels_sha256": "97428cdb4271898af787e3cb992cddeb4a3520af1d8f1cd939eb3736e4c51338",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "Wknight94",
+        "project_creator": "CARLO RELLA"
+      },
+      "receiver": {
+        "bytes": 661548,
+        "sha256": "a159f2946d99f71bb9088e7dc6be339443f3c3945e099a773f53ce3cb4f82165",
+        "pixels_sha256": "97428cdb4271898af787e3cb992cddeb4a3520af1d8f1cd939eb3736e4c51338",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "Wknight94",
+        "project_creator": "CARLO RELLA"
+      },
+      "same_engine_pixels_exact": true,
+      "actual_save_click_download": true,
+      "QR_independently_decoded": true,
+      "seconds": 1.59,
+      "errors": []
+    },
+    {
+      "engine": "firefox",
+      "mode": "nes",
+      "scene": "casardi",
+      "sender": {
+        "bytes": 833167,
+        "sha256": "7060a74af0f0a789887cf3d5593a736f8d20963daa1794d5ed99a94c01537551",
+        "pixels_sha256": "abc1a0e11bffae9c9a3a1965ecf5975f6cddaca485a4012ab87e549d824028d9",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "Autore non identificato (archivio storico)",
+        "project_creator": "CARLO RELLA"
+      },
+      "receiver": {
+        "bytes": 833195,
+        "sha256": "4945419e7b3c510e45a30bc5a2784b362379f1aa38b26a887b1fb5321f834bc3",
+        "pixels_sha256": "abc1a0e11bffae9c9a3a1965ecf5975f6cddaca485a4012ab87e549d824028d9",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "Autore non identificato (archivio storico)",
+        "project_creator": "CARLO RELLA"
+      },
+      "same_engine_pixels_exact": true,
+      "actual_save_click_download": true,
+      "QR_independently_decoded": true,
+      "seconds": 1.3,
+      "errors": []
+    },
+    {
+      "engine": "webkit",
+      "mode": "photo",
+      "scene": "pantheon",
+      "sender": {
+        "bytes": 6620858,
+        "sha256": "3f8d1a72aea23d8ea3aca8c3e25444fcd10c9b176e4c86229bd9ac4a481ba06c",
+        "pixels_sha256": "30731d2001a170895b459806a7c9f9c9deb1a018a2a5a52f4bc79dfe65bb751c",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "Wknight94",
+        "project_creator": "CARLO RELLA"
+      },
+      "receiver": {
+        "bytes": 6620858,
+        "sha256": "3f8d1a72aea23d8ea3aca8c3e25444fcd10c9b176e4c86229bd9ac4a481ba06c",
+        "pixels_sha256": "30731d2001a170895b459806a7c9f9c9deb1a018a2a5a52f4bc79dfe65bb751c",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "Wknight94",
+        "project_creator": "CARLO RELLA"
+      },
+      "same_engine_pixels_exact": true,
+      "actual_save_click_download": true,
+      "QR_independently_decoded": true,
+      "seconds": 9.81,
+      "errors": []
+    },
+    {
+      "engine": "webkit",
+      "mode": "photo",
+      "scene": "casardi",
+      "sender": {
+        "bytes": 1942375,
+        "sha256": "bc898a43a2027f6450b361226e3a5ed65c48b00c70b47f4fbb38300aa139533b",
+        "pixels_sha256": "79c79e386d6877a0e7e9d31a76a05093e076b85f33d4a33730c048dbf1e0623f",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "Autore non identificato (archivio storico)",
+        "project_creator": "CARLO RELLA"
+      },
+      "receiver": {
+        "bytes": 1942375,
+        "sha256": "bc898a43a2027f6450b361226e3a5ed65c48b00c70b47f4fbb38300aa139533b",
+        "pixels_sha256": "79c79e386d6877a0e7e9d31a76a05093e076b85f33d4a33730c048dbf1e0623f",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "Autore non identificato (archivio storico)",
+        "project_creator": "CARLO RELLA"
+      },
+      "same_engine_pixels_exact": true,
+      "actual_save_click_download": true,
+      "QR_independently_decoded": true,
+      "seconds": 6.61,
+      "errors": []
+    },
+    {
+      "engine": "webkit",
+      "mode": "nes",
+      "scene": "pantheon",
+      "sender": {
+        "bytes": 328394,
+        "sha256": "ea48c4a0d72e09c519e961223be2f40981ef2a65be24b5af49e59555eda11a36",
+        "pixels_sha256": "c8e8df1c9088b1bda8dfb04a794bc150f599f66fb74a9e1ab4a80f055b6ba0ac",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "Wknight94",
+        "project_creator": "CARLO RELLA"
+      },
+      "receiver": {
+        "bytes": 328394,
+        "sha256": "ea48c4a0d72e09c519e961223be2f40981ef2a65be24b5af49e59555eda11a36",
+        "pixels_sha256": "c8e8df1c9088b1bda8dfb04a794bc150f599f66fb74a9e1ab4a80f055b6ba0ac",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "Wknight94",
+        "project_creator": "CARLO RELLA"
+      },
+      "same_engine_pixels_exact": true,
+      "actual_save_click_download": true,
+      "QR_independently_decoded": true,
+      "seconds": 2.49,
+      "errors": []
+    },
+    {
+      "engine": "webkit",
+      "mode": "nes",
+      "scene": "casardi",
+      "sender": {
+        "bytes": 460152,
+        "sha256": "d22c47290d48c31ba1f833ac8c9a7cd84b6748b309647cbb25e5e805caf57257",
+        "pixels_sha256": "b33c450aa503234f4b6754d246ce6d71d80f6a3847864b13274f2d473395d73e",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "Autore non identificato (archivio storico)",
+        "project_creator": "CARLO RELLA"
+      },
+      "receiver": {
+        "bytes": 460152,
+        "sha256": "d22c47290d48c31ba1f833ac8c9a7cd84b6748b309647cbb25e5e805caf57257",
+        "pixels_sha256": "b33c450aa503234f4b6754d246ce6d71d80f6a3847864b13274f2d473395d73e",
+        "size": [
+          3000,
+          2000
+        ],
+        "dpi": [
+          299.9994,
+          299.9994
+        ],
+        "photo_author": "Autore non identificato (archivio storico)",
+        "project_creator": "CARLO RELLA"
+      },
+      "same_engine_pixels_exact": true,
+      "actual_save_click_download": true,
+      "QR_independently_decoded": true,
+      "seconds": 2.65,
+      "errors": []
+    }
+  ],
+  "categories": [
+    {
+      "mode": "photo",
+      "category": "body",
+      "buttons": 14
+    },
+    {
+      "mode": "photo",
+      "category": "face",
+      "buttons": 22
+    },
+    {
+      "mode": "photo",
+      "category": "hair",
+      "buttons": 32
+    },
+    {
+      "mode": "photo",
+      "category": "expression",
+      "buttons": 6
+    },
+    {
+      "mode": "photo",
+      "category": "top",
+      "buttons": 46
+    },
+    {
+      "mode": "photo",
+      "category": "bottom",
+      "buttons": 34
+    },
+    {
+      "mode": "photo",
+      "category": "shoes",
+      "buttons": 11
+    },
+    {
+      "mode": "photo",
+      "category": "extras",
+      "buttons": 41
+    },
+    {
+      "mode": "photo",
+      "category": "pose",
+      "buttons": 4
+    },
+    {
+      "mode": "nes",
+      "category": "body",
+      "buttons": 14
+    },
+    {
+      "mode": "nes",
+      "category": "face",
+      "buttons": 21
+    },
+    {
+      "mode": "nes",
+      "category": "hair",
+      "buttons": 32
+    },
+    {
+      "mode": "nes",
+      "category": "expression",
+      "buttons": 6
+    },
+    {
+      "mode": "nes",
+      "category": "top",
+      "buttons": 46
+    },
+    {
+      "mode": "nes",
+      "category": "bottom",
+      "buttons": 34
+    },
+    {
+      "mode": "nes",
+      "category": "shoes",
+      "buttons": 11
+    },
+    {
+      "mode": "nes",
+      "category": "extras",
+      "buttons": 59
+    },
+    {
+      "mode": "nes",
+      "category": "pose",
+      "buttons": 4
+    },
+    {
+      "mode": "photo",
+      "category": "body",
+      "buttons": 14
+    },
+    {
+      "mode": "photo",
+      "category": "face",
+      "buttons": 22
+    },
+    {
+      "mode": "photo",
+      "category": "hair",
+      "buttons": 32
+    },
+    {
+      "mode": "photo",
+      "category": "expression",
+      "buttons": 6
+    },
+    {
+      "mode": "photo",
+      "category": "top",
+      "buttons": 46
+    },
+    {
+      "mode": "photo",
+      "category": "bottom",
+      "buttons": 34
+    },
+    {
+      "mode": "photo",
+      "category": "shoes",
+      "buttons": 11
+    },
+    {
+      "mode": "photo",
+      "category": "extras",
+      "buttons": 41
+    },
+    {
+      "mode": "photo",
+      "category": "pose",
+      "buttons": 4
+    },
+    {
+      "mode": "nes",
+      "category": "body",
+      "buttons": 14
+    },
+    {
+      "mode": "nes",
+      "category": "face",
+      "buttons": 21
+    },
+    {
+      "mode": "nes",
+      "category": "hair",
+      "buttons": 32
+    },
+    {
+      "mode": "nes",
+      "category": "expression",
+      "buttons": 6
+    },
+    {
+      "mode": "nes",
+      "category": "top",
+      "buttons": 46
+    },
+    {
+      "mode": "nes",
+      "category": "bottom",
+      "buttons": 34
+    },
+    {
+      "mode": "nes",
+      "category": "shoes",
+      "buttons": 11
+    },
+    {
+      "mode": "nes",
+      "category": "extras",
+      "buttons": 59
+    },
+    {
+      "mode": "nes",
+      "category": "pose",
+      "buttons": 4
+    },
+    {
+      "mode": "photo",
+      "category": "body",
+      "buttons": 14
+    },
+    {
+      "mode": "photo",
+      "category": "face",
+      "buttons": 22
+    },
+    {
+      "mode": "photo",
+      "category": "hair",
+      "buttons": 32
+    },
+    {
+      "mode": "photo",
+      "category": "expression",
+      "buttons": 6
+    },
+    {
+      "mode": "photo",
+      "category": "top",
+      "buttons": 46
+    },
+    {
+      "mode": "photo",
+      "category": "bottom",
+      "buttons": 34
+    },
+    {
+      "mode": "photo",
+      "category": "shoes",
+      "buttons": 11
+    },
+    {
+      "mode": "photo",
+      "category": "extras",
+      "buttons": 41
+    },
+    {
+      "mode": "photo",
+      "category": "pose",
+      "buttons": 4
+    },
+    {
+      "mode": "nes",
+      "category": "body",
+      "buttons": 14
+    },
+    {
+      "mode": "nes",
+      "category": "face",
+      "buttons": 21
+    },
+    {
+      "mode": "nes",
+      "category": "hair",
+      "buttons": 32
+    },
+    {
+      "mode": "nes",
+      "category": "expression",
+      "buttons": 6
+    },
+    {
+      "mode": "nes",
+      "category": "top",
+      "buttons": 46
+    },
+    {
+      "mode": "nes",
+      "category": "bottom",
+      "buttons": 34
+    },
+    {
+      "mode": "nes",
+      "category": "shoes",
+      "buttons": 11
+    },
+    {
+      "mode": "nes",
+      "category": "extras",
+      "buttons": 59
+    },
+    {
+      "mode": "nes",
+      "category": "pose",
+      "buttons": 4
+    }
+  ],
+  "receiver_accessibility": [
+    {
+      "engine": "chromium",
+      "mode": "photo",
+      "violations": []
+    },
+    {
+      "engine": "chromium",
+      "mode": "nes",
+      "violations": []
+    },
+    {
+      "engine": "firefox",
+      "mode": "photo",
+      "violations": []
+    },
+    {
+      "engine": "firefox",
+      "mode": "nes",
+      "violations": []
+    },
+    {
+      "engine": "webkit",
+      "mode": "photo",
+      "violations": []
+    },
+    {
+      "engine": "webkit",
+      "mode": "nes",
+      "violations": []
+    }
+  ],
+  "limits": [
+    {
+      "engine": "chromium",
+      "token_characters": 226,
+      "url_characters": 288,
+      "invalid_tokens_rejected": 5,
+      "QR_decoded": true
+    },
+    {
+      "engine": "firefox",
+      "token_characters": 226,
+      "url_characters": 288,
+      "invalid_tokens_rejected": 5,
+      "QR_decoded": true
+    },
+    {
+      "engine": "webkit",
+      "token_characters": 226,
+      "url_characters": 288,
+      "invalid_tokens_rejected": 5,
+      "QR_decoded": true
+    }
+  ],
+  "print": {
+    "pages": 1,
+    "points": [
+      594.95996,
+      420.0
+    ],
+    "A5_landscape": true,
+    "physical_printer_tested": false
+  }
+}

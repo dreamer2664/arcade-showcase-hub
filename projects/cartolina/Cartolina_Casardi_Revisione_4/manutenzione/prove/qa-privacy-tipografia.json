@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "sample": "Visible name privacy note at 390 CSS px; computed browser styles",
+  "result": {
+    "font_px": 13,
+    "foreground": "rgb(246, 239, 217)",
+    "background": "rgb(25, 35, 56)",
+    "contrast_ratio": 13.643865439257613
+  }
+}

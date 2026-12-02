@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" shape-rendering="crispEdges" role="img" aria-label="Grafica in arrivo: foto in pixel art stile NES">
+  <!-- Foto in Pixel / NES — pixel art curata (placeholder) -->
+  <defs>
+    <linearGradient id="nes-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3cbcfc"/><stop offset="1" stop-color="#a8e8fc"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="#101426"/>
+  <!-- cornice fotografica pixel -->
+  <rect x="88" y="48" width="464" height="304" fill="#f1c675"/>
+  <rect x="104" y="64" width="432" height="272" fill="#0c1020"/>
+  <!-- scena NES dentro la foto -->
+  <g transform="translate(120 80)">
+    <rect width="400" height="240" fill="url(#nes-sky)"/>
+    <!-- sole pixel -->
+    <g fill="#fc9838">
+      <rect x="312" y="24" width="48" height="48"/>
+      <rect x="304" y="32" width="8" height="32"/><rect x="360" y="32" width="8" height="32"/>
+      <rect x="320" y="16" width="32" height="8"/><rect x="320" y="72" width="32" height="8"/>
+    </g>
+    <!-- nuvole pixel -->
+    <g fill="#ffffff">
+      <rect x="48" y="40" width="72" height="16"/><rect x="64" y="24" width="40" height="16"/>
+      <rect x="200" y="64" width="56" height="16"/><rect x="216" y="48" width="24" height="16"/>
+    </g>
+    <!-- colline -->
+    <rect x="0" y="168" width="400" height="72" fill="#00a800"/>
+    <rect x="0" y="160" width="400" height="8" fill="#00d800"/>
+    <g fill="#008888"><rect x="40" y="144" width="64" height="16"/><rect x="56" y="128" width="32" height="16"/></g>
+    <g fill="#008888"><rect x="272" y="136" width="80" height="24"/><rect x="296" y="120" width="32" height="16"/></g>
+    <!-- fiorelli pixel -->
+    <g fill="#f83800"><rect x="88" y="192" width="8" height="8"/><rect x="184" y="208" width="8" height="8"/><rect x="312" y="196" width="8" height="8"/></g>
+    <g fill="#ffffff"><rect x="136" y="216" width="8" height="8"/><rect x="248" y="188" width="8" height="8"/></g>
+    <!-- pixel block "?" decorativi -->
+    <g>
+      <rect x="152" y="96" width="32" height="32" fill="#fc9838"/>
+      <rect x="160" y="104" width="8" height="8" fill="#7c3000"/><rect x="176" y="104" width="8" height="8" fill="#7c3000"/>
+      <rect x="164" y="112" width="16" height="8" fill="#7c3000"/><rect x="172" y="108" width="8" height="4" fill="#7c3000"/>
+    </g>
+  </g>
+  <!-- pixel in procinto di "entrare" nella foto -->
+  <g opacity="0.9">
+    <rect x="40" y="120" width="16" height="16" fill="#82e4c4"/><rect x="24" y="168" width="12" height="12" fill="#f1c675"/>
+    <rect x="52" y="216" width="12" height="12" fill="#fc9838"/><rect x="32" y="264" width="10" height="10" fill="#82e4c4"/>
+    <rect x="596" y="96" width="16" height="16" fill="#f1c675"/><rect x="608" y="152" width="12" height="12" fill="#82e4c4"/>
+    <rect x="588" y="208" width="12" height="12" fill="#fc9838"/><rect x="604" y="264" width="10" height="10" fill="#f1c675"/>
+  </g>
+  <!-- nastro pellicola ai bordi -->
+  <g fill="#f1c675" opacity="0.55">
+    <rect x="0" y="0" width="640" height="12"/>
+    <rect x="0" y="388" width="640" height="12"/>
+  </g>
+  <g fill="#101426">
+    <rect x="16" y="3" width="12" height="6"/><rect x="48" y="3" width="12" height="6"/><rect x="80" y="3" width="12" height="6"/><rect x="112" y="3" width="12" height="6"/><rect x="144" y="3" width="12" height="6"/><rect x="176" y="3" width="12" height="6"/><rect x="208" y="3" width="12" height="6"/><rect x="240" y="3" width="12" height="6"/><rect x="272" y="3" width="12" height="6"/><rect x="304" y="3" width="12" height="6"/><rect x="336" y="3" width="12" height="6"/><rect x="368" y="3" width="12" height="6"/><rect x="400" y="3" width="12" height="6"/><rect x="432" y="3" width="12" height="6"/><rect x="464" y="3" width="12" height="6"/><rect x="496" y="3" width="12" height="6"/><rect x="528" y="3" width="12" height="6"/><rect x="560" y="3" width="12" height="6"/><rect x="592" y="3" width="12" height="6"/>
+    <rect x="16" y="391" width="12" height="6"/><rect x="48" y="391" width="12" height="6"/><rect x="80" y="391" width="12" height="6"/><rect x="112" y="391" width="12" height="6"/><rect x="144" y="391" width="12" height="6"/><rect x="176" y="391" width="12" height="6"/><rect x="208" y="391" width="12" height="6"/><rect x="240" y="391" width="12" height="6"/><rect x="272" y="391" width="12" height="6"/><rect x="304" y="391" width="12" height="6"/><rect x="336" y="391" width="12" height="6"/><rect x="368" y="391" width="12" height="6"/><rect x="400" y="391" width="12" height="6"/><rect x="432" y="391" width="12" height="6"/><rect x="464" y="391" width="12" height="6"/><rect x="496" y="391" width="12" height="6"/><rect x="528" y="391" width="12" height="6"/><rect x="560" y="391" width="12" height="6"/><rect x="592" y="391" width="12" height="6"/>
+  </g>
+</svg>

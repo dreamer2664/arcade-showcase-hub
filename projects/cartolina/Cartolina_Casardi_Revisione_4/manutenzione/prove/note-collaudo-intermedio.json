@@ -1,0 +1,16 @@
+{
+  "corrected_defects": [
+    "Largest couple + companion could exceed the frame: corrected companion spacing and added integer-pixel automatic fitting.",
+    "Axe found contrast during navigation state transition: eliminated the transitional dark-on-dark state.",
+    "Reset retained the old person-number heading: reset heading now restored.",
+    "Real public-studio verification found relative thumbnail/example src values missing assets/. Corrected online-only JSON serialization in build.py; standalone and frozen v2 remain byte-identical. Initial failed network receipt retained."
+  ],
+  "harness_corrections": [
+    "Playwright wait_for_function with a bare expression attempted eval under CSP: replaced with locator assertions, CSP not weakened.",
+    "Synthetic geometry stress ran thousands of sprite renders without yielding and exhausted Firefox memory; test now reuses dimensions. This is not claimed as a measured app export peak or a physical-device fix.",
+    "Bottom-clearance sample initially ran during smooth scrolling in Firefox/WebKit: test now uses instant scrolling; all six browser/viewport cases pass.",
+    "Initial reflow script clicked nonexistent #reset-cancel instead of existing #cancel-reset: selector fixed; all 66 reflow states subsequently passed.",
+    "One-off privacy measurement matched a hidden consent label as well as the note; measurement now explicitly targets #name-note."
+  ],
+  "incomplete_run": "600 s timeout after Chromium geometry PASS; orphan test Firefox/driver terminated before continuing."
+}

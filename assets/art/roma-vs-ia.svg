@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" shape-rendering="crispEdges" role="img" aria-label="Grafica in arrivo: colonna romana in pixel art">
+  <!-- Roma vs IA — pixel art curata (placeholder, nessun contenuto di gioco inventato) -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0c1020"/><stop offset="1" stop-color="#141a33"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0v40" fill="none" stroke="#f1c675" stroke-opacity="0.05" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="400" fill="url(#sky)"/>
+  <rect width="640" height="400" fill="url(#grid)"/>
+  <!-- stelle pixel -->
+  <g fill="#82e4c4" opacity="0.8">
+    <rect x="64" y="48" width="8" height="8"/><rect x="144" y="96" width="8" height="8"/>
+    <rect x="536" y="64" width="8" height="8"/><rect x="472" y="120" width="8" height="8"/>
+    <rect x="96" y="176" width="8" height="8"/><rect x="584" y="160" width="8" height="8"/>
+  </g>
+  <g fill="#f1c675" opacity="0.9">
+    <rect x="312" y="40" width="16" height="16"/>
+    <rect x="216" y="72" width="8" height="8"/><rect x="424" y="80" width="8" height="8"/>
+  </g>
+  <!-- colonna romana pixel -->
+  <g>
+    <!-- capitale -->
+    <rect x="248" y="128" width="144" height="16" fill="#e8d9b5"/>
+    <rect x="264" y="144" width="112" height="16" fill="#d9c496"/>
+    <rect x="256" y="120" width="16" height="8" fill="#e8d9b5"/><rect x="368" y="120" width="16" height="8" fill="#e8d9b5"/>
+    <!-- fusto con scanalature -->
+    <rect x="280" y="160" width="80" height="152" fill="#dcc79b"/>
+    <rect x="288" y="160" width="8" height="152" fill="#c2ab7e"/>
+    <rect x="312" y="160" width="8" height="152" fill="#c2ab7e"/>
+    <rect x="336" y="160" width="8" height="152" fill="#c2ab7e"/>
+    <rect x="352" y="160" width="8" height="152" fill="#efe0bd"/>
+    <!-- base -->
+    <rect x="264" y="312" width="112" height="16" fill="#d9c496"/>
+    <rect x="248" y="328" width="144" height="16" fill="#e8d9b5"/>
+  </g>
+  <!-- colonna spezzata in pixel (decoro) -->
+  <g fill="#bfa878" opacity="0.85">
+    <rect x="456" y="296" width="24" height="24"/><rect x="488" y="312" width="16" height="16"/>
+    <rect x="432" y="320" width="16" height="16"/><rect x="168" y="304" width="20" height="20"/>
+    <rect x="136" y="324" width="12" height="12"/>
+  </g>
+  <!-- suolo -->
+  <rect x="0" y="344" width="640" height="56" fill="#101426"/>
+  <rect x="0" y="344" width="640" height="8" fill="#f1c675" opacity="0.35"/>
+  <g fill="#82e4c4" opacity="0.5">
+    <rect x="48" y="368" width="16" height="8"/><rect x="576" y="368" width="16" height="8"/>
+    <rect x="304" y="376" width="32" height="8"/>
+  </g>
+  <!-- scansioni -->
+  <g opacity="0.06" fill="#000">
+    <rect x="0" y="0" width="640" height="2"/><rect x="0" y="6" width="640" height="2"/><rect x="0" y="12" width="640" height="2"/>
+  </g>
+</svg>

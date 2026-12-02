@@ -1,0 +1,16 @@
+{
+  "name": "hub-openday-casardi",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Hub interattivo Open Day — Liceo Alfredo Casardi, Barletta",
+  "scripts": {
+    "dev": "node scripts/static-server.mjs 8765",
+    "sync": "node scripts/sync_hub.mjs",
+    "thumbs": "node scripts/capture_thumbnails.mjs --all",
+    "test": "node scripts/test_hub.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.2"
+  }
+}

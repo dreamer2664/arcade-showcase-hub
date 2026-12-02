@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101426">
+<!--__HEAD__-->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Cartolina Casardi · Crea il tuo ricordo · Open Day 2026/27</title>
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<a class="skip" href="#welcome-title">Vai ai controlli</a>
+<main id="welcome" aria-labelledby="welcome-title">
+ <header class="welcome-top"><span class="welcome-wordmark"><svg class="pixel-mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 4h20v16H2z"/><path fill="#101426" d="M4 6h16v12H4z"/><path fill="#82e4c4" d="M6 8h6v5H6zM14 8h4v1h-4zM14 11h4v1h-4zM6 15h12v1H6z"/></svg>LICEO ALFREDO CASARDI</span><span class="edition-chip">BARLETTA</span></header>
+ <div class="welcome-layout">
+  <div class="welcome-copy">
+   <p class="eyebrow">OPEN DAY 2026/27</p>
+   <h1 id="welcome-title" tabindex="-1">La tua<br><span>cartolina.</span></h1>
+   <p class="lead">Un luogo vero. Il tuo personaggio.<br>Un ricordo, tutto tuo.</p>
+   <p class="intro">Esplora dodici luoghi in fotografia o in un mondo di pixel. Componi il tuo avatar, scegli un piccolo compagno e crea una cartolina ad alta risoluzione.</p>
+   <button class="primary big" id="start" disabled>Preparazione… <span aria-hidden="true">→</span></button><div id="boot-feedback" role="status"><label for="boot-progress" id="boot-status">Preparo il catalogo…</label><progress id="boot-progress" value="0" max="6"></progress></div>
+   <p class="offline-badge"><span aria-hidden="true">●</span> Crea sul PC · il telefono ricostruisce (serve Internet)</p>
+   <p id="boot-error" role="alert" hidden></p>
+   <p class="welcome-note">Creazione offline. Il QR contiene le scelte e il nome facoltativo: il telefono ricostruisce la cartolina con Internet. Nessun tunnel o account del visitatore.</p>
+   <button class="text-button" id="welcome-info">Come aprire e salvare · Crediti e licenze</button>
+  </div>
+  <div class="welcome-art" aria-label="Esempi reali dei due stili">
+   <div class="pixel-window-bar"><span>DUE STILI · LO STESSO RICORDO</span><span class="window-lights" aria-hidden="true"><i></i><i></i><i></i></span></div>
+   <figure class="sample sample-nes"><img id="sample-nes" alt="Nuova illustrazione pixel del Casardi con personaggio e companion"><figcaption>PIXEL ART NES <span>Il luogo ricostruito, pixel per pixel.</span></figcaption></figure>
+   <figure class="sample sample-photo"><img id="sample-photo" alt="Esempio fotografico con la facciata storica del Casardi, un personaggio e un gatto"><figcaption>FOTOGRAFICA <span>Lo stesso luogo, reale.</span></figcaption></figure>
+   <p class="art-caption"><span>3000 × 2000 px</span> · PNG · 12 luoghi</p><div id="welcome-scenes" class="welcome-scenes" aria-label="Alcuni luoghi da esplorare"></div>
+  </div>
+ </div>
+ <section class="project-credits" id="project-credits" aria-labelledby="project-credits-title">
+  <h2 class="project-credits-title" id="project-credits-title">Crediti del progetto</h2>
+  <p class="project-credits-copy"><span>Ideazione e creazione</span><strong>CARLO RELLA</strong></p>
+ </section>
+ <section class="worlds" aria-label="Le dodici ambientazioni pixel"><div class="worlds-label"><span>IL TUO PROSSIMO SCENARIO</span><span>12 luoghi da scegliere</span></div><div id="world-strip" class="world-strip"></div></section>
+ <footer class="welcome-bottom"><span>Edizione autonoma · Tutto è incorporato nel file</span><span data-app-version></span></footer>
+</main>
+
+<main id="studio" hidden aria-labelledby="studio-title">
+ <h1 class="sr-only" id="studio-title">Studio cartoline Casardi</h1>
+ <header class="topbar">
+  <a class="wordmark" href="#" id="brand-home" aria-label="Torna all’inizio senza cancellare">LICEO ALFREDO CASARDI<small>OPEN DAY 2026/27 · BARLETTA</small></a>
+  <div class="top-actions"><button class="quiet" id="surprise">Sorprendimi</button><button class="quiet" id="info">Info</button><button class="quiet" id="reset">Ricomincia</button></div>
+ </header>
+ <nav class="steps" aria-label="Passaggi della cartolina">
+  <button data-step="0"><span>1</span><b>Stile</b></button>
+  <button data-step="1"><span>2</span><b>Luogo</b></button>
+  <button data-step="2"><span>3</span><b>Nome</b></button>
+  <button data-step="3"><span>4</span><b>Personaggio</b></button>
+  <button data-step="4"><span>5</span><b>Companion</b></button>
+  <button data-step="5"><span>6</span><b>Anteprima</b></button>
+ </nav>
+ <div class="compact-progress" aria-label="Avanzamento dei passaggi"><span id="compact-step">1/6 · Stile</span><progress id="step-progress" value="1" max="6" aria-label="Passaggio corrente"></progress></div>
+ <div class="studio-grid">
+  <aside class="live-column" aria-label="Personaggio in dettaglio">
+   <div class="live-meta"><span id="live-place">Liceo Alfredo Casardi</span><span id="live-mode">FOTOGRAFICA</span></div>
+   <div id="live-stage" class="live-stage"><img id="live-character" alt="Il tuo personaggio"><img id="live-animal" alt="Il tuo companion" hidden></div>
+   <div class="live-bottom"><p>Vista di dettaglio<span>La scala nel luogo si vede in Anteprima.</span></p><label class="blink"><input id="blink" type="checkbox" checked> Battito delle palpebre</label></div>
+   <div class="edition-note"><span class="little-dot"></span><p>Composizione sul tuo dispositivo.<br><strong>PNG 3000 × 2000</strong>, non uno screenshot.</p></div>
+  </aside>
+  <div id="main-content" class="controls" tabindex="-1">
+   <p class="step-kicker" id="step-kicker">PASSAGGIO 1 DI 6</p>
+   <section class="pane" data-pane="0">
+    <h2 tabindex="-1">In quale stile?</h2><p class="sub">La scelta vale per tutti i luoghi. Puoi tornare indietro senza perdere i dettagli del personaggio.</p>
+    <div class="style-grid">
+     <button class="choice style-choice" data-mode="photo"><img id="style-photo" alt=""><span class="choice-copy"><strong>Fotografica</strong><span>Il luogo reale, con luce, ombre e colori armonizzati.</span></span></button>
+     <button class="choice style-choice" data-mode="nes"><img class="pixel" id="style-nes" alt=""><span class="choice-copy"><strong>Pixel art NES</strong><span>Architetture e personaggi in un unico mondo di pixel.</span></span></button>
+    </div><label class="setting"><input type="checkbox" id="auto-advance"> Avanza automaticamente dopo la prima scelta dello stile (facoltativo)</label>
+   </section>
+   <section class="pane" data-pane="1" hidden>
+    <h2 tabindex="-1">Scegli il luogo.</h2><p class="sub">Dodici ambientazioni: la scuola, il mondo classico e i castelli di Puglia.</p><div class="scene-grid" id="scene-grid"></div><p class="scene-note" id="scene-note"></p>
+   </section>
+   <section class="pane" data-pane="2" hidden>
+    <h2 tabindex="-1">Vuoi firmarla? (facoltativo)</h2><p class="sub">Puoi creare una cartolina senza nome. Bastano anche un nome di fantasia o uno pseudonimo.</p>
+    <div class="privacy-important" id="name-note"><strong>Prima di scrivere:</strong><ul><li>Non inserire cognome, telefono, email, classe o profili social.</li><li>Il testo sarà nell’immagine e, in chiaro, nel QR. Chi ha il link potrà ricostruirla.</li><li>La scadenza facoltativa limita l’apertura nell’app, ma <strong>non è revoca o protezione sicura</strong>.</li></ul></div>
+    <label class="name-field" for="nickname">Nome o nickname <span>Facoltativo · massimo 24 caratteri</span></label>
+    <input id="nickname" type="text" maxlength="24" autocomplete="off" autocapitalize="words" inputmode="text" spellcheck="false" placeholder="es. Viaggiatrice Pixel" aria-describedby="name-note name-warning name-count">
+    <p id="name-count" class="hint">0/24 caratteri</p><p id="name-warning" class="privacy-warning" role="status" hidden></p>
+    <label class="setting privacy-important" id="name-consent-wrap" hidden><input id="name-consent" type="checkbox"> Ho letto: il nome finirà nell’immagine e nel QR personale.</label>
+    <div class="inline-actions"><button class="secondary" id="pseudonym">Suggerisci uno pseudonimo</button><button class="secondary" id="skip-name">Continua senza nome</button></div>
+   </section>
+   <section class="pane" data-pane="3" hidden>
+    <h2 class="creator-title" tabindex="-1">Il tuo personaggio.</h2><div class="people-settings"><label class="setting"><input type="checkbox" id="pair-mode"> Siamo in due · due personaggi sulla stessa cartolina</label><div id="person-switch" class="inline-actions" hidden><button id="person-one" class="secondary" aria-pressed="true">Personalizza persona 1</button><button id="person-two" class="secondary" aria-pressed="false">Personalizza persona 2</button></div><p id="pair-note" class="hint" hidden>Ogni persona conserva tutte le nove categorie. In Anteprima si spostano e si ridimensionano insieme, con il companion.</p></div>
+    <nav class="tabs" id="tabs" aria-label="Categorie del personaggio">
+     <button data-tab="body">Corpo</button><button data-tab="face">Volto</button><button data-tab="hair">Capelli</button><button data-tab="expression">Espressione</button><button data-tab="top">Sopra</button><button data-tab="bottom">Sotto</button><button data-tab="shoes">Scarpe</button><button data-tab="extras">Accessori</button><button data-tab="pose">Posa</button>
+    </nav>
+    <div id="creator-panes"></div>
+   </section>
+   <section class="pane" data-pane="4" hidden>
+    <h2 tabindex="-1">In buona compagnia.</h2><p class="sub">Un piccolo animale originale, oppure nessuno: scegli tu.</p><div class="animal-grid" id="animal-grid"></div><div id="companion-options" hidden></div>
+   </section>
+   <section class="pane" data-pane="5" hidden>
+    <h2 tabindex="-1">La tua cartolina.</h2><p class="sub">Sposta il personaggio sulla cartolina. Se vuoi, aggiungi gli ultimi tocchi qui sotto, poi genera il PNG HD.</p>
+    <div class="preview-wrap"><img id="final-preview" alt="Anteprima completa della cartolina"><div class="loading" id="preview-loading" hidden><span class="spinner" aria-hidden="true"></span><span>Composizione dell’anteprima…</span></div></div>
+    <div id="composition-panel"></div>
+    <div class="qr-settings"><label for="qr-duration">Apertura del link nel ricevitore</label><select id="qr-duration"><option value="0">Senza scadenza</option><option value="3600">1 ora</option><option value="86400">1 giorno</option><option value="31536000">1 anno</option></select><p class="privacy-important">La scadenza è facoltativa e controllata dal browser del telefono: <strong>non è una revoca, una cifratura o un controllo di accesso sicuro</strong>. Copie del PNG già salvate restano disponibili; orologio o codice modificati possono aggirarla.</p><label class="setting"><input type="checkbox" id="gallery-opt-in"> Galleria di sessione: conserva al massimo 4 miniature <strong>senza nome</strong>, solo in memoria. Ricomincia le cancella.</label></div>
+    <button class="secondary" id="same-character">Stesso personaggio, nuovo luogo</button>
+    <div class="preview-actions"><button class="secondary" id="edit">Modifica</button><button class="primary" id="export" disabled>Genera PNG 3000 × 2000 <span aria-hidden="true">↓</span></button></div>
+    <div id="export-progress" class="export-progress" role="status" hidden><label for="progress" id="export-status">Generazione locale del PNG…</label><progress id="progress" max="1" value="0"></progress><p>Non chiudere la pagina. Puoi annullare con Ricomincia.</p></div>
+    <section class="result" id="result" hidden aria-labelledby="result-title">
+     <p class="eyebrow">CARTOLINA PRONTA</p><h2 id="result-title" tabindex="-1">Portala con te.</h2><div class="inline-actions"><button class="secondary" id="edit-result">Rivedi la composizione</button><button class="secondary" id="same-character-result">Stesso personaggio, nuovo luogo</button></div>
+     <section class="result-group" aria-labelledby="file-title"><h3 id="file-title">1 · Il tuo file</h3><img id="result-preview" alt="La cartolina PNG pronta" loading="lazy"><p id="file-details" role="status"></p><div class="save-actions"><a class="primary" id="save" download="cartolina-casardi.png">Scarica PNG ↓</a><button class="secondary" id="save-picker" hidden>Salva con nome…</button><a class="secondary" id="open-image" target="_blank" rel="noopener">Apri l’immagine</a><button class="secondary" id="print">Stampa cartolina A5</button></div><p class="hint" id="picker-help">Il download salva su questo dispositivo. Per portare il file altrove puoi usare cavo, chiavetta o un canale di condivisione disponibile sul tuo sistema.</p><details class="image-fallback"><summary>Mostra il PNG da salvare con pressione prolungata</summary><img id="save-image" loading="lazy" alt="PNG finale: tieni premuto per salvarlo sul telefono"></details><a class="text-button" id="save-credits" download="crediti-cartolina.txt">Scarica i crediti di foto e personaggi</a></section>
+     <section id="static-qr-box" class="result-group static-qr-box" hidden aria-labelledby="static-qr-title"><h3 id="static-qr-title">2 · Portala sul telefono</h3><label for="result-duration">Apertura nell’app</label><select id="result-duration"><option value="0">Senza scadenza</option><option value="3600">1 ora</option><option value="86400">1 giorno</option><option value="31536000">1 anno</option></select><p id="static-qr-status" role="status" aria-live="polite"></p><div class="static-qr-grid"><article class="static-qr-card"><h4>Principale · GitHub Pages</h4><div id="static-primary-qr" class="static-qr-image"></div><a id="static-primary-link" class="secondary" target="_blank" rel="noopener noreferrer">Apri il ricevitore</a><button id="static-enlarge" class="secondary">Ingrandisci QR</button></article><article id="static-backup-card" class="static-qr-card" hidden><h4>Riserva indipendente · Netlify</h4><div id="static-backup-qr" class="static-qr-image"></div><a id="static-backup-link" class="secondary" target="_blank" rel="noopener noreferrer">Apri la riserva</a><button id="static-backup-enlarge" class="secondary">Ingrandisci riserva</button></article></div><p id="static-publication-note" class="hint"></p><p id="static-qr-size" class="hint"></p><p id="static-qr-error" class="static-error" role="alert"></p><ul class="privacy-important"><li>Il QR contiene le scelte e l’eventuale nome, <strong>non il PNG del PC</strong>. Sul telefono serve Internet per aprire il sito e scaricare le risorse.</li><li id="static-expiry-note">Senza scadenza: chi possiede il link può ricostruirla finché il sito è pubblicato.</li><li><strong>Ricomincia non revoca i link già consegnati</strong>. La scadenza del browser è aggirabile; non protegge copie già salvate.</li></ul></section>
+     <section class="result-group" aria-labelledby="alternatives-title"><h3 id="alternatives-title">3 · Altri modi per portarla via</h3><button class="secondary" id="share" hidden>Condividi il file PNG…</button><p class="hint" id="share-help">La condivisione di file appare solo se supportata. Il canale scelto può richiedere Internet: l’app non carica il PNG sui propri server. AirDrop, Bluetooth e cavo dipendono dai dispositivi.</p><label for="recipe-code">Codice ricetta · non è un’immagine</label><textarea id="recipe-code" readonly rows="4" spellcheck="false"></textarea><div class="inline-actions"><button class="secondary" id="copy-recipe">Copia il codice</button><button class="secondary" id="copy-link">Copia il link</button><a class="secondary" id="email-link">Invia il link per email</a></div><p class="privacy-important">Copiare il codice non trasferisce un PNG offline. Il destinatario deve aprire il ricevitore con Internet e incollare il codice. L’email apre il tuo programma di posta: nessun messaggio è inviato dall’app.</p></section>
+     <p class="privacy-note" id="result-privacy">Il PNG è creato qui senza upload. Il telefono ricostruisce una copia 3000 × 2000 dalle stesse risorse di questa revisione; font e rendering possono differire tra browser.</p><button class="secondary new-button" id="new">Ho finito · Nuova cartolina</button>
+    </section>
+    <section id="session-gallery" class="result-group" hidden aria-labelledby="gallery-title"><h3 id="gallery-title">Galleria di questa sessione · senza nomi</h3><p class="hint">Solo miniature in memoria, al massimo quattro. Si cancellano al reset o chiudendo questa pagina.</p><div id="gallery-grid"></div></section>
+   </section>
+  </div>
+ </div>
+ <footer class="navigation"><button class="secondary" id="prev">← <span>Indietro</span></button><p id="navigation-note" role="status" aria-live="polite">Scegli uno stile per iniziare.</p><button class="primary" id="next" aria-disabled="true">Avanti <span aria-hidden="true">→</span></button></footer>
+</main>
+
+<div class="dialog-backdrop" id="info-dialog" hidden>
+ <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="info-title" tabindex="-1">
+  <header><h2 id="info-title">Informazioni, crediti e fonti.</h2><button class="quiet" id="close-info">Chiudi <span aria-hidden="true">×</span></button></header>
+  <div class="info-sections">
+   <section class="project-credits project-credits-info" id="project-credits-info" aria-labelledby="project-credits-info-title">
+    <h3 class="project-credits-title" id="project-credits-info-title">Crediti del progetto</h3>
+    <p class="project-credits-copy"><span>Ideazione e creazione</span><strong>CARLO RELLA</strong></p>
+   </section>
+   <p class="hint">Il credito riguarda l’ideazione e la creazione del progetto. Le attribuzioni e le licenze di fotografie, personaggi, font e altri materiali sono conservate nelle sezioni dedicate qui sotto.</p>
+   <section class="static-info"><h3>QR senza tunnel · come funziona</h3><p>Apri questo HTML o il nuovo avvio Windows senza server. La creazione e il QR sono locali: il PC non deve avere Internet e può essere chiuso dopo la generazione del collegamento. Sul telefono serve Internet per aprire il ricevitore e caricare le risorse. Nessuna stessa Wi-Fi, database o registrazione del visitatore.</p><p>Il telefono ricostruisce la cartolina con lo stesso motore e le risorse di questa revisione, non riceve il file binario del PC. Restano 3000 × 2000 px e tutti i dettagli; browser, font di sistema e protezioni privacy possono causare differenze nei pixel.</p><h3>Privacy e durata</h3><p>Nome facoltativo, personaggio e composizione sono nel frammento del link, dopo #. L’app non li carica in un database. Chi possiede il QR può ricostruire la cartolina finché la revisione è online. La scadenza facoltativa è applicata solo dal browser e non è un controllo di accesso sicuro: orologio o codice modificati possono aggirarla. Ricomincia cancella il lavoro sul PC ma non revoca i link già condivisi. Browser e scanner possono conservare il link; l’hosting riceve le normali informazioni di connessione, incluso l’IP.</p><h3>Salvataggio</h3><p>Scarica PNG salva su questo dispositivo. Sul telefono la pagina dedicata offre Scarica PNG, Apri immagine e la condivisione di file se supportata. Per Foto/Galleria usa, se necessario, il menu del browser o la pressione prolungata. Nessuna installazione richiesta.</p><h3>Windows e compatibilità</h3><p>L’avvio facoltativo <code>APRI_CARTOLINA.cmd</code> apre soltanto il file completo nel browser, senza listener HTTP o tunnel. Puoi sempre aprire direttamente <code>Cartolina_Casardi_Revisione_4.html</code>. Le precedenti consegne con servizio LAN/Cloudflare restano nella storia Git, non vengono attivate da questa edizione.</p><p>QA con Chromium, Firefox e WebKit su Linux e viewport/touch emulati. Non equivale a esecuzione Windows nativa, fotocamera Android fisica o Safari su iPhone. Il vecchio problema del creatore Android/Arena non è dichiarato risolto.</p><h3>Riserva indipendente</h3><p>La riserva viene mostrata solo se questa specifica revisione è stata pubblicata e verificata. I QR della precedente revisione v1 restano separati e non vengono modificati. Due hosting non sono failover automatico: se il sito principale non carica, va usato il secondo QR già disponibile sul PC. Le quote gratuite non garantiscono disponibilità illimitata.</p></section>
+   <h3>Fotografie autentiche</h3>
+   <p>Il Casardi è documentato con una foto storica del 1936, nativa 707 × 491 pixel: non è una foto attuale né un’immagine realmente acquisita a 3000 pixel. Le altre fotografie mantengono le dimensioni della precedente edizione (lato massimo 3000 pixel), ricompresse in AVIF qualità 35 senza riduzione di risoluzione. La compressione fotografica è lossy; non è una promessa di identità dei pixel. Gli sfondi NES sono WebP lossless con tutti i pixel 600 × 400 originali invariati. I file originali con hash e i riferimenti completi sono nel pacchetto sorgente.</p>
+   <div id="credits-list"></div>
+   <p>La licenza della fotografia non sostituisce eventuali autorizzazioni per l’uso dei beni culturali o dell’identità dell’istituto. Nessuna autorizzazione per foto tratte dal sito della scuola è presunta. Nessuna affiliazione dei fotografi è implicata.</p>
+   <h3>Composizione e decorazioni facoltative</h3><p>Nell’ultimo passaggio trascina il personaggio con mouse o dito: il companion lo segue e rimane dentro la cornice. Per la tastiera seleziona l’elemento e usa le frecce; con Maiusc lo spostamento è maggiore. «Posizione consigliata» ripristina l’appoggio previsto per il luogo. Una posizione libera è una scelta grafica: non promette un appoggio architettonico reale in ogni punto. Ombre e occlusione vengono ricalcolate al rilascio.</p><p>Puoi aggiungere fino a sei sticker spostabili, ridimensionabili e, salvo il logo ufficiale, inclinabili; «Porta davanti» ne cambia il livello e «Annulla» recupera l’ultima modifica. La targhetta può avere finitura, simbolo, percorso e posizione opzionali. «Ripristina composizione» rimuove tutte queste aggiunte senza cambiare personaggio, luogo o nome.</p><p>I sette sticker decorativi sono originali assistiti da IA, rifiniti su griglia 96 × 96, riutilizzabili CC0 nella misura dei diritti disponibili. Il logo ufficiale del Casardi è invece estratto, non generato, dalla pagina 1 della <a href="https://www.liceocasardi.edu.it/wp-content/uploads/2025/12/POF-26-27-Liceo-Casardi-Brochure.pdf" target="_blank" rel="noopener">brochure scolastica 2026/27</a>; il riuso segue le <a href="https://www.liceocasardi.edu.it/note-legali/" target="_blank" rel="noopener">note legali CC BY 4.0 del sito</a>, salvi diritti distinti e di marchio, senza approvazione implicita dell’istituto. È conservato con sfondo bianco e proporzioni originali; la sola versione NES è ridotta su griglia. Non è lo stemma della Repubblica né l’immagine del progetto Studente atleta. Crediti specifici sono aggiunti al PNG soltanto se viene scelto.</p>
+   <h3>Personalizzazione: dettagli e coperture</h3><p>Le alternative attenuate sono confrontate con i pixel del personaggio attuale: una scelta coperta non viene presentata come una modifica visibile. «Scopri questo dettaglio» cambia esplicitamente gli strati che lo nascondono. Lo zoom del viso ingrandisce i pixel reali, senza sostituire il personaggio. Capelli, barba e sopracciglia condividono il colore. I capi senza una variante LPC per la corporatura scelta rimangono disattivati.</p>
+   <h3>Nuove ambientazioni pixel</h3>
+   <p>Le dodici illustrazioni NES sono ricostruzioni architettoniche <strong>assistite da IA</strong>, create dai riferimenti fotografici autorizzati e rifinite su griglia nativa 600 × 400 con una palette di 64 colori per sfondo. Non sono fotografie a cui è stato applicato un filtro, né disegni dichiarati interamente a mano. La generazione è avvenuta solo durante lo sviluppo: nell’app ci sono esclusivamente immagini locali, nessun modello o servizio esterno. Le architetture sono interpretazioni illustrative, non rilievi documentari; i colori del Casardi reinterpretano il riferimento del 1936, non documentano la scuola attuale. Non si rivendica un’esclusiva sugli elementi generati automaticamente. Lo stile è ispirato al rétro, senza simulare i limiti hardware originali NES.</p>
+   <h3>Codice, disegni e font</h3>
+   <p>Codice originale: MIT. Nuova base dei personaggi: Universal LPC, con veri livelli disegnati da artisti e licenze per parte OGA-BY 3.0 / CC-BY-SA 3.0; <strong>non è tutta CC0</strong>. Crediti completi sotto e nei metadati di ogni PNG. Equipaggiamento fantascientifico originale e companion: CC0. Le ricostruzioni NES e le cartoline composte si distribuiscono come adattamenti CC BY-SA 4.0, conservando crediti e licenze dei riferimenti e dei materiali originali. Nessun personaggio o asset di videogiochi commerciali. Font Cinzel, EB Garamond e Press Start 2P: SIL OFL 1.1, incorporati in WOFF2 con i glifi originali U+0000–U+052F. EB Garamond è un’istanza statica del peso 400 effettivamente usato dalla composizione. Il sottoinsieme modificato di Press Start 2P è rinominato internamente «Casardi Pixel», nel rispetto del nome riservato; i font originali non sono modificati.</p>
+   <details><summary>Autori e licenze delle parti LPC incluse</summary><pre id="lpc-credits" class="lpc-credits"></pre></details>
+   <details><summary>Libreria QR locale — qrcode-generator 2.0.4, MIT</summary><pre>QR Code Generator for JavaScript
+Copyright (c) 2009 Kazuhiko Arase
+
+The distributed upstream JavaScript header and npm metadata declare the MIT license. The complete standard MIT text is reproduced below; the npm tarball does not contain a separate LICENSE file.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the &quot;Software&quot;), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+</pre></details>
+   <details><summary>Testi completi delle licenze incorporate</summary><div id="license-texts"></div></details>
+  </div>
+ </section>
+</div>
+<dialog id="static-qr-zoom" class="static-qr-zoom" aria-labelledby="static-zoom-title"><button id="static-zoom-close" class="secondary" autofocus>Chiudi ×</button><h2 id="static-zoom-title">Scansiona con la fotocamera</h2><div id="static-zoom-image"></div><p>Sul telefono serve Internet, non la stessa Wi-Fi. Apri il link e scarica il PNG.</p></dialog>
+<div id="kiosk-timer" class="kiosk-timer" role="timer" aria-live="off" hidden></div>
+<dialog id="reset-dialog" class="confirm-dialog" aria-labelledby="reset-title"><h2 id="reset-title">Cancellare questa cartolina?</h2><p>Personaggi, nome, PNG e galleria di sessione verranno rimossi dalla memoria della pagina. I link già condivisi non vengono revocati.</p><div class="inline-actions"><button id="cancel-reset" class="secondary" autofocus>Conserva il lavoro</button><button id="confirm-reset" class="primary">Sì, ricomincia</button></div></dialog>
+<section id="print-sheet" aria-label="Cartolina per la stampa"><img id="print-card" alt="Cartolina pronta per la stampa"><p id="print-credit"></p></section>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden><span></span><button aria-label="Chiudi messaggio">×</button></div>
+<noscript><div class="noscript">Per creare la cartolina occorre aprire questo HTML completo in un browser con JavaScript attivo. L’anteprima statica di un allegato non è sufficiente.</div></noscript>
+<!--__ASSETS__-->
+<script>/*__BUNDLE__*/</script>
+</body>
+</html>

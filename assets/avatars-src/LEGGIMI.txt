@@ -1,0 +1,17 @@
+METTI QUI LE FOTO REALI DEGLI AUTORI
+====================================
+
+Formati accettati: .png .jpg .jpeg .webp
+Il nome del file deve iniziare con l'id dell'autore (vedi AUTHORS in projects.config.js):
+
+  carlo.jpg        → icona generata in assets/avatars/carlo.png (128×128)
+  francesco.png    → icona generata in assets/avatars/francesco.png (128×128)
+
+Poi esegui:
+
+  node scripts/sync_hub.mjs --avatars
+
+L'hub mostrerà le foto vere (ritaglio quadrato centrale → cerchio) accanto ai
+progetti dei due autori, senza toccare una riga di UI. Fino ad allora compaiono
+gli avatar placeholder circolari con l'iniziale (mai 404, mai immagini rotte).
+Per tornare ai placeholder: elimina la foto e rilancia --avatars.

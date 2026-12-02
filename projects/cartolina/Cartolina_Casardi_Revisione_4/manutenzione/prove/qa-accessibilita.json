@@ -1,0 +1,222 @@
+[
+  {
+    "state": "390-welcome",
+    "violations": [],
+    "overflow": false
+  },
+  {
+    "state": "390-info",
+    "violations": [],
+    "overflow": false
+  },
+  {
+    "state": "390-step-1",
+    "violations": [],
+    "overflow": false
+  },
+  {
+    "state": "390-step-2",
+    "violations": [],
+    "overflow": false
+  },
+  {
+    "state": "390-step-3",
+    "violations": [],
+    "overflow": false
+  },
+  {
+    "state": "390-step-4",
+    "violations": [],
+    "overflow": false
+  },
+  {
+    "state": "390-step-5",
+    "violations": [],
+    "overflow": false
+  },
+  {
+    "state": "390-step-6",
+    "violations": [],
+    "overflow": false
+  },
+  {
+    "state": "390-result",
+    "violations": [],
+    "overflow": false
+  },
+  {
+    "state": "390-qr-zoom",
+    "violations": [],
+    "overflow": false
+  },
+  {
+    "state": "390-reset-modal",
+    "violations": [],
+    "overflow": false
+  },
+  {
+    "state": "768-welcome",
+    "violations": [],
+    "overflow": false
+  },
+  {
+    "state": "768-info",
+    "violations": [],
+    "overflow": false
+  },
+  {
+    "state": "768-step-1",
+    "violations": [],
+    "overflow": false
+  },
+  {
+    "state": "768-step-2",
+    "violations": [],
+    "overflow": false
+  },
+  {
+    "state": "768-step-3",
+    "violations": [],
+    "overflow": false
+  },
+  {
+    "state": "768-step-4",
+    "violations": [],
+    "overflow": false
+  },
+  {
+    "state": "768-step-5",
+    "violations": [],
+    "overflow": false
+  },
+  {
+    "state": "768-step-6",
+    "violations": [],
+    "overflow": false
+  },
+  {
+    "state": "768-result",
+    "violations": [],
+    "overflow": false
+  },
+  {
+    "state": "768-qr-zoom",
+    "violations": [],
+    "overflow": false
+  },
+  {
+    "state": "768-reset-modal",
+    "violations": [],
+    "overflow": false
+  },
+  {
+    "state": "1440-welcome",
+    "violations": [],
+    "overflow": false
+  },
+  {
+    "state": "1440-info",
+    "violations": [],
+    "overflow": false
+  },
+  {
+    "state": "1440-step-1",
+    "violations": [],
+    "overflow": false
+  },
+  {
+    "state": "1440-step-2",
+    "violations": [],
+    "overflow": false
+  },
+  {
+    "state": "1440-step-3",
+    "violations": [],
+    "overflow": false
+  },
+  {
+    "state": "1440-step-4",
+    "violations": [],
+    "overflow": false
+  },
+  {
+    "state": "1440-step-5",
+    "violations": [],
+    "overflow": false
+  },
+  {
+    "state": "1440-step-6",
+    "violations": [],
+    "overflow": false
+  },
+  {
+    "state": "1440-result",
+    "violations": [],
+    "overflow": false
+  },
+  {
+    "state": "1440-qr-zoom",
+    "violations": [],
+    "overflow": false
+  },
+  {
+    "state": "1440-reset-modal",
+    "violations": [],
+    "overflow": false
+  },
+  {
+    "state": "1920-welcome",
+    "violations": [],
+    "overflow": false
+  },
+  {
+    "state": "1920-info",
+    "violations": [],
+    "overflow": false
+  },
+  {
+    "state": "1920-step-1",
+    "violations": [],
+    "overflow": false
+  },
+  {
+    "state": "1920-step-2",
+    "violations": [],
+    "overflow": false
+  },
+  {
+    "state": "1920-step-3",
+    "violations": [],
+    "overflow": false
+  },
+  {
+    "state": "1920-step-4",
+    "violations": [],
+    "overflow": false
+  },
+  {
+    "state": "1920-step-5",
+    "violations": [],
+    "overflow": false
+  },
+  {
+    "state": "1920-step-6",
+    "violations": [],
+    "overflow": false
+  },
+  {
+    "state": "1920-result",
+    "violations": [],
+    "overflow": false
+  },
+  {
+    "state": "1920-qr-zoom",
+    "violations": [],
+    "overflow": false
+  },
+  {
+    "state": "1920-reset-modal",
+    "violations": [],
+    "overflow": false
+  }
+]

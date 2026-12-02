@@ -1,0 +1,8 @@
+{
+  "result": "PASS",
+  "files_byte_exact": 131,
+  "package_sha256": "90b380231129a30518f789ce6d18471714497bb23b08a61bbb72ca7348e9ffe1",
+  "fresh_extraction": true,
+  "build_without_external_Python_dependencies": true,
+  "online_paths_corrected": true
+}

@@ -1,0 +1,746 @@
+[
+  {
+    "engine": "chromium",
+    "viewport": [
+      1440,
+      900
+    ],
+    "boot_ms": 428,
+    "errors": [],
+    "status": "PASS",
+    "zoom_independently_decoded": true,
+    "navigation_clearance": {
+      "buttonBottom": 725.828125,
+      "navTop": 816
+    },
+    "QR": "https://dreamer2664.github.io/cartolina-casardi-ricezione/v2/#AtwGr3lrDbpkAAAAAIgAAAAAABAMgIBs8AEIIABAhCFGAagAAAD90CWB",
+    "overflow": false,
+    "parse": [
+      {
+        "group": "core",
+        "bytes": 43840,
+        "parse_ms": 0.5
+      },
+      {
+        "group": "thumbs",
+        "bytes": 256848,
+        "parse_ms": 0.10000000055879354
+      },
+      {
+        "group": "examples",
+        "bytes": 99952,
+        "parse_ms": 0
+      },
+      {
+        "group": "avatar",
+        "bytes": 206199,
+        "parse_ms": 1.1000000005587935
+      },
+      {
+        "group": "sticker-alloro-photo",
+        "bytes": 2005,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-alloro-nes",
+        "bytes": 2005,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-pegaso-photo",
+        "bytes": 2637,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-pegaso-nes",
+        "bytes": 2637,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-lira-photo",
+        "bytes": 3329,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-lira-nes",
+        "bytes": 3329,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-libro-photo",
+        "bytes": 2081,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-libro-nes",
+        "bytes": 2081,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-teatro-photo",
+        "bytes": 2281,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-teatro-nes",
+        "bytes": 2281,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-capitello-photo",
+        "bytes": 2361,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-capitello-nes",
+        "bytes": 2361,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-astrolabio-photo",
+        "bytes": 3573,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-astrolabio-nes",
+        "bytes": 3573,
+        "parse_ms": 0.09999999962747097
+      },
+      {
+        "group": "sticker-logo_casardi-photo",
+        "bytes": 254553,
+        "parse_ms": 0.09999999962747097
+      },
+      {
+        "group": "sticker-logo_casardi-nes",
+        "bytes": 4249,
+        "parse_ms": 0
+      },
+      {
+        "group": "scene-pantheon-nes",
+        "bytes": 83717,
+        "parse_ms": 0
+      }
+    ]
+  },
+  {
+    "engine": "chromium",
+    "viewport": [
+      390,
+      844
+    ],
+    "boot_ms": 328,
+    "errors": [],
+    "status": "PASS",
+    "zoom_independently_decoded": true,
+    "navigation_clearance": {
+      "buttonBottom": 644.609375,
+      "navTop": 726.625
+    },
+    "QR": "https://dreamer2664.github.io/cartolina-casardi-ricezione/v2/#AtwGr3lrDbpnAAAAAIgAAAAAABAMgIBs8AEIIABAhCFGAagAAAC5cQCZ",
+    "overflow": false,
+    "parse": [
+      {
+        "group": "core",
+        "bytes": 43840,
+        "parse_ms": 0.39999999944120646
+      },
+      {
+        "group": "thumbs",
+        "bytes": 256848,
+        "parse_ms": 0.09999999962747097
+      },
+      {
+        "group": "examples",
+        "bytes": 99952,
+        "parse_ms": 0
+      },
+      {
+        "group": "avatar",
+        "bytes": 206199,
+        "parse_ms": 0.5
+      },
+      {
+        "group": "sticker-alloro-photo",
+        "bytes": 2005,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-alloro-nes",
+        "bytes": 2005,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-pegaso-photo",
+        "bytes": 2637,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-pegaso-nes",
+        "bytes": 2637,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-lira-photo",
+        "bytes": 3329,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-lira-nes",
+        "bytes": 3329,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-libro-photo",
+        "bytes": 2081,
+        "parse_ms": 0.10000000055879354
+      },
+      {
+        "group": "sticker-libro-nes",
+        "bytes": 2081,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-teatro-photo",
+        "bytes": 2281,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-teatro-nes",
+        "bytes": 2281,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-capitello-photo",
+        "bytes": 2361,
+        "parse_ms": 0.09999999962747097
+      },
+      {
+        "group": "sticker-capitello-nes",
+        "bytes": 2361,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-astrolabio-photo",
+        "bytes": 3573,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-astrolabio-nes",
+        "bytes": 3573,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-logo_casardi-photo",
+        "bytes": 254553,
+        "parse_ms": 0.09999999962747097
+      },
+      {
+        "group": "sticker-logo_casardi-nes",
+        "bytes": 4249,
+        "parse_ms": 0
+      },
+      {
+        "group": "scene-pantheon-nes",
+        "bytes": 83717,
+        "parse_ms": 0
+      }
+    ]
+  },
+  {
+    "engine": "firefox",
+    "viewport": [
+      1440,
+      900
+    ],
+    "boot_ms": 407,
+    "errors": [],
+    "status": "PASS",
+    "zoom_independently_decoded": true,
+    "navigation_clearance": {
+      "buttonBottom": 726,
+      "navTop": 816
+    },
+    "QR": "https://dreamer2664.github.io/cartolina-casardi-ricezione/v2/#AtwGr3lrDbprAAAAAIgAAAAAABAMgIBs8AEIIABAhCFGAagAAABwhJK4",
+    "overflow": false,
+    "parse": [
+      {
+        "group": "core",
+        "bytes": 43840,
+        "parse_ms": 1
+      },
+      {
+        "group": "thumbs",
+        "bytes": 256848,
+        "parse_ms": 1
+      },
+      {
+        "group": "examples",
+        "bytes": 99952,
+        "parse_ms": 0
+      },
+      {
+        "group": "avatar",
+        "bytes": 206199,
+        "parse_ms": 1
+      },
+      {
+        "group": "sticker-alloro-photo",
+        "bytes": 2005,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-alloro-nes",
+        "bytes": 2005,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-pegaso-photo",
+        "bytes": 2637,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-pegaso-nes",
+        "bytes": 2637,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-lira-photo",
+        "bytes": 3329,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-lira-nes",
+        "bytes": 3329,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-libro-photo",
+        "bytes": 2081,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-libro-nes",
+        "bytes": 2081,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-teatro-photo",
+        "bytes": 2281,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-teatro-nes",
+        "bytes": 2281,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-capitello-photo",
+        "bytes": 2361,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-capitello-nes",
+        "bytes": 2361,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-astrolabio-photo",
+        "bytes": 3573,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-astrolabio-nes",
+        "bytes": 3573,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-logo_casardi-photo",
+        "bytes": 254553,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-logo_casardi-nes",
+        "bytes": 4249,
+        "parse_ms": 0
+      },
+      {
+        "group": "scene-pantheon-nes",
+        "bytes": 83717,
+        "parse_ms": 0
+      }
+    ]
+  },
+  {
+    "engine": "firefox",
+    "viewport": [
+      390,
+      844
+    ],
+    "boot_ms": 449,
+    "errors": [],
+    "status": "PASS",
+    "zoom_independently_decoded": true,
+    "navigation_clearance": {
+      "buttonBottom": 645,
+      "navTop": 726.5999755859375
+    },
+    "QR": "https://dreamer2664.github.io/cartolina-casardi-ricezione/v2/#AtwGr3lrDbpuAAAAAIgAAAAAABAMgIBs8AEIIABAhCFGAagAAAC9Z_2Q",
+    "overflow": false,
+    "parse": [
+      {
+        "group": "core",
+        "bytes": 43840,
+        "parse_ms": 1
+      },
+      {
+        "group": "thumbs",
+        "bytes": 256848,
+        "parse_ms": 0
+      },
+      {
+        "group": "examples",
+        "bytes": 99952,
+        "parse_ms": 0
+      },
+      {
+        "group": "avatar",
+        "bytes": 206199,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-alloro-photo",
+        "bytes": 2005,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-alloro-nes",
+        "bytes": 2005,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-pegaso-photo",
+        "bytes": 2637,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-pegaso-nes",
+        "bytes": 2637,
+        "parse_ms": 1
+      },
+      {
+        "group": "sticker-lira-photo",
+        "bytes": 3329,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-lira-nes",
+        "bytes": 3329,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-libro-photo",
+        "bytes": 2081,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-libro-nes",
+        "bytes": 2081,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-teatro-photo",
+        "bytes": 2281,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-teatro-nes",
+        "bytes": 2281,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-capitello-photo",
+        "bytes": 2361,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-capitello-nes",
+        "bytes": 2361,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-astrolabio-photo",
+        "bytes": 3573,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-astrolabio-nes",
+        "bytes": 3573,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-logo_casardi-photo",
+        "bytes": 254553,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-logo_casardi-nes",
+        "bytes": 4249,
+        "parse_ms": 0
+      },
+      {
+        "group": "scene-pantheon-nes",
+        "bytes": 83717,
+        "parse_ms": 0
+      }
+    ]
+  },
+  {
+    "engine": "webkit",
+    "viewport": [
+      1440,
+      900
+    ],
+    "boot_ms": 566,
+    "errors": [],
+    "status": "PASS",
+    "zoom_independently_decoded": true,
+    "navigation_clearance": {
+      "buttonBottom": 725.828125,
+      "navTop": 816
+    },
+    "QR": "https://dreamer2664.github.io/cartolina-casardi-ricezione/v2/#AtwGr3lrDbpyAAAAAIgAAAAAABAMgIBs8AEIIABAhCFGAagAAAAEflOz",
+    "overflow": false,
+    "parse": [
+      {
+        "group": "core",
+        "bytes": 43840,
+        "parse_ms": 0
+      },
+      {
+        "group": "thumbs",
+        "bytes": 256848,
+        "parse_ms": 0
+      },
+      {
+        "group": "examples",
+        "bytes": 99952,
+        "parse_ms": 0
+      },
+      {
+        "group": "avatar",
+        "bytes": 206199,
+        "parse_ms": 1
+      },
+      {
+        "group": "sticker-alloro-photo",
+        "bytes": 2005,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-alloro-nes",
+        "bytes": 2005,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-pegaso-photo",
+        "bytes": 2637,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-pegaso-nes",
+        "bytes": 2637,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-lira-photo",
+        "bytes": 3329,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-lira-nes",
+        "bytes": 3329,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-libro-photo",
+        "bytes": 2081,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-libro-nes",
+        "bytes": 2081,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-teatro-photo",
+        "bytes": 2281,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-teatro-nes",
+        "bytes": 2281,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-capitello-photo",
+        "bytes": 2361,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-capitello-nes",
+        "bytes": 2361,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-astrolabio-photo",
+        "bytes": 3573,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-astrolabio-nes",
+        "bytes": 3573,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-logo_casardi-photo",
+        "bytes": 254553,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-logo_casardi-nes",
+        "bytes": 4249,
+        "parse_ms": 0
+      },
+      {
+        "group": "scene-pantheon-nes",
+        "bytes": 83717,
+        "parse_ms": 0
+      }
+    ]
+  },
+  {
+    "engine": "webkit",
+    "viewport": [
+      390,
+      844
+    ],
+    "boot_ms": 485,
+    "errors": [],
+    "status": "PASS",
+    "zoom_independently_decoded": true,
+    "navigation_clearance": {
+      "buttonBottom": 644.609375,
+      "navTop": 726.625
+    },
+    "QR": "https://dreamer2664.github.io/cartolina-casardi-ricezione/v2/#AtwGr3lrDbp2AAAAAIgAAAAAABAMgIBs8AEIIABAhCFGAagAAAD1_d-T",
+    "overflow": false,
+    "parse": [
+      {
+        "group": "core",
+        "bytes": 43840,
+        "parse_ms": 1
+      },
+      {
+        "group": "thumbs",
+        "bytes": 256848,
+        "parse_ms": 0
+      },
+      {
+        "group": "examples",
+        "bytes": 99952,
+        "parse_ms": 1
+      },
+      {
+        "group": "avatar",
+        "bytes": 206199,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-alloro-photo",
+        "bytes": 2005,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-alloro-nes",
+        "bytes": 2005,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-pegaso-photo",
+        "bytes": 2637,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-pegaso-nes",
+        "bytes": 2637,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-lira-photo",
+        "bytes": 3329,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-lira-nes",
+        "bytes": 3329,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-libro-photo",
+        "bytes": 2081,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-libro-nes",
+        "bytes": 2081,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-teatro-photo",
+        "bytes": 2281,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-teatro-nes",
+        "bytes": 2281,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-capitello-photo",
+        "bytes": 2361,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-capitello-nes",
+        "bytes": 2361,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-astrolabio-photo",
+        "bytes": 3573,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-astrolabio-nes",
+        "bytes": 3573,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-logo_casardi-photo",
+        "bytes": 254553,
+        "parse_ms": 0
+      },
+      {
+        "group": "sticker-logo_casardi-nes",
+        "bytes": 4249,
+        "parse_ms": 0
+      },
+      {
+        "group": "scene-pantheon-nes",
+        "bytes": 83717,
+        "parse_ms": 0
+      }
+    ]
+  }
+]

@@ -1,0 +1,10 @@
+# dipendenze di sviluppo (non servono su GitHub Pages: three/draco/font sono vendorizzati)
+node_modules/
+tools/
+
+# output test e screenshot QA (versionati in docs/qa-screenshots/)
+qa-shots/
+
+# foto sorgenti autorali reali: versionale solo le icone generate in assets/avatars/
+assets/avatars-src/*
+!assets/avatars-src/LEGGIMI.txt

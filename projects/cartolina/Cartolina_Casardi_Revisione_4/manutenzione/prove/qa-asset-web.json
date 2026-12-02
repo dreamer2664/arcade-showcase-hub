@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "engine": "chromium",
+      "mode": "photo",
+      "welcome_images": 18,
+      "all_scene_thumbnails": 12,
+      "HTTP_errors": []
+    },
+    {
+      "engine": "chromium",
+      "mode": "nes",
+      "welcome_images": 18,
+      "all_scene_thumbnails": 12,
+      "HTTP_errors": []
+    },
+    {
+      "engine": "firefox",
+      "mode": "photo",
+      "welcome_images": 18,
+      "all_scene_thumbnails": 12,
+      "HTTP_errors": []
+    },
+    {
+      "engine": "firefox",
+      "mode": "nes",
+      "welcome_images": 18,
+      "all_scene_thumbnails": 12,
+      "HTTP_errors": []
+    },
+    {
+      "engine": "webkit",
+      "mode": "photo",
+      "welcome_images": 18,
+      "all_scene_thumbnails": 12,
+      "HTTP_errors": []
+    },
+    {
+      "engine": "webkit",
+      "mode": "nes",
+      "welcome_images": 18,
+      "all_scene_thumbnails": 12,
+      "HTTP_errors": []
+    }
+  ]
+}

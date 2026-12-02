@@ -1,0 +1,310 @@
+{
+  "results": [
+    {
+      "phase": "A-HOME",
+      "label": "1920×1080: 7 card visibili a colpo d'occhio",
+      "ok": true,
+      "detail": "cards=7"
+    },
+    {
+      "phase": "A-HOME",
+      "label": "1920×1080: nessuna scrollbar goffa",
+      "ok": true,
+      "detail": "scrollH/vh ok=true scrollW/vw ok=true"
+    },
+    {
+      "phase": "A-HOME",
+      "label": "1366×768: 7 card visibili a colpo d'occhio",
+      "ok": true,
+      "detail": "cards=7"
+    },
+    {
+      "phase": "A-HOME",
+      "label": "1366×768: nessuna scrollbar goffa",
+      "ok": true,
+      "detail": "scrollH/vh ok=true scrollW/vw ok=true"
+    },
+    {
+      "phase": "A-HOME",
+      "label": "1280×720: 7 card visibili a colpo d'occhio",
+      "ok": true,
+      "detail": "cards=7"
+    },
+    {
+      "phase": "A-HOME",
+      "label": "1280×720: nessuna scrollbar goffa",
+      "ok": true,
+      "detail": "scrollH/vh ok=true scrollW/vw ok=true"
+    },
+    {
+      "phase": "B-CREDITI",
+      "label": "card eipass: credito \"di Carlo\"",
+      "ok": true,
+      "detail": "Cdi Carlo"
+    },
+    {
+      "phase": "B-CREDITI",
+      "label": "card casardi-8bit-school: credito \"di Carlo\"",
+      "ok": true,
+      "detail": "Cdi Carlo"
+    },
+    {
+      "phase": "B-CREDITI",
+      "label": "card oracolo: credito \"di Carlo\"",
+      "ok": true,
+      "detail": "Cdi Carlo"
+    },
+    {
+      "phase": "B-CREDITI",
+      "label": "card cartolina: credito \"di Carlo\"",
+      "ok": true,
+      "detail": "Cdi Carlo"
+    },
+    {
+      "phase": "B-CREDITI",
+      "label": "card glb-viewer: credito \"di Carlo\"",
+      "ok": true,
+      "detail": "Cdi Carlo"
+    },
+    {
+      "phase": "B-CREDITI",
+      "label": "card roma-vs-ia: credito \"di Francesco\"",
+      "ok": true,
+      "detail": "Fdi Francesco"
+    },
+    {
+      "phase": "B-CREDITI",
+      "label": "card pixelizer: NESSUN badge autore (campo null)",
+      "ok": true,
+      "detail": "null"
+    },
+    {
+      "phase": "B-CREDITI",
+      "label": "avatar placeholder circolari renderizzati (6 attesi)",
+      "ok": true,
+      "detail": "phAvatars=6"
+    },
+    {
+      "phase": "B-CREDITI",
+      "label": "zero immagini rotte in home",
+      "ok": true,
+      "detail": "0/7"
+    },
+    {
+      "phase": "C-SLOT",
+      "label": "GLB: canvas WebGL renderizza il modello (mai nero/vuoto)",
+      "ok": true,
+      "detail": "diff=31.5% mean=176.4"
+    },
+    {
+      "phase": "C-SLOT",
+      "label": "GLB: auto-rotazione attiva (azimut camera avanza)",
+      "ok": true,
+      "detail": "delta=0.0826 autoRotate=true"
+    },
+    {
+      "phase": "C-SLOT",
+      "label": "GLB: toggle sfondo Chiaro/Scuro funziona",
+      "ok": true,
+      "detail": "isDark=false Δcorner=636 [10,13,24]→[233,230,220]"
+    },
+    {
+      "phase": "C-SLOT",
+      "label": "GLB: dispose completo alla chiusura (zero leak WebGL)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "phase": "C-SLOT",
+      "label": "eipass: iframe caricato nello stage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "phase": "C-SLOT",
+      "label": "popover EIPASS contiene il tasto reale \"FRECCE\"",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "phase": "C-SLOT",
+      "label": "popover EIPASS contiene il tasto reale \"SPAZIO\"",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "phase": "C-SLOT",
+      "label": "popover EIPASS contiene il tasto reale \"E\"",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "phase": "C-SLOT",
+      "label": "popover EIPASS contiene il tasto reale \"F1\"",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "phase": "C-SLOT",
+      "label": "popover EIPASS contiene il tasto reale \"F9\"",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "phase": "C-SLOT",
+      "label": "popover chiuso con ESC",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "phase": "C-SLOT",
+      "label": "eipass: \"Ricomincia\" ricarica senza errori",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "phase": "C-SLOT",
+      "label": "popover 8-BIT SCHOOL contiene WASD/FRECCE",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "phase": "C-SLOT",
+      "label": "popover 8-BIT SCHOOL contiene i tasti Hoops (PASSA/LOB)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "phase": "C-SLOT",
+      "label": "popover ORACOLO contiene INVIO e MUSICA",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "phase": "C-SLOT",
+      "label": "cartolina: iframe studio-v4 presente",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "phase": "C-SLOT",
+      "label": "cartolina: flusso reale Start → scelta stile → \"Avanti\" abilitato",
+      "ok": true,
+      "detail": "aria-disabled=false"
+    },
+    {
+      "phase": "C-SLOT",
+      "label": "popover CARTOLINA contiene GENERA PNG / TRASCINA",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "phase": "C-SLOT",
+      "label": "placeholder Roma vs IA: titolo + badge \"IN PREPARAZIONE\"",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "phase": "C-SLOT",
+      "label": "placeholder Roma vs IA: credito Francesco con icona",
+      "ok": true,
+      "detail": "Fdi Francesco"
+    },
+    {
+      "phase": "C-SLOT",
+      "label": "placeholder: popover avvisa \"comandi in arrivo\"",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "phase": "C-SLOT",
+      "label": "placeholder Pixel/NES: nessun badge autore (authorId null) e nessun buco visivo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "phase": "D-FOCUS",
+      "label": "focus: la tastiera entra nell'iframe dopo il click",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "phase": "D-FOCUS",
+      "label": "focus: la pagina padre non scrolla MAI con la tastiera",
+      "ok": true,
+      "detail": "[0,0]"
+    },
+    {
+      "phase": "E-PULIZIA",
+      "label": "pulizia: 0 iframe residui, 0 viewer vivo, stage chiuso",
+      "ok": true,
+      "detail": "{\"iframes\":0,\"viewer\":false,\"stageOpen\":false,\"listenersCanvas\":0}"
+    },
+    {
+      "phase": "F-ERRORI",
+      "label": "0 errori console su tutti i test",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "phase": "F-ERRORI",
+      "label": "0 eccezioni JS non catturate",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "phase": "F-ERRORI",
+      "label": "0 richieste fallite (404/CORS/abort)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "phase": "F-ERRORI",
+      "label": "0 risposte HTTP ≥ 400",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "phase": "G-PIPELINE",
+      "label": "pipeline: sync_hub.mjs --validate esce 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "phase": "G-PIPELINE",
+      "label": "pipeline: sync --avatars genera l'icona da foto test",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "phase": "G-PIPELINE",
+      "label": "icona avatar 128×128 esatta",
+      "ok": true,
+      "detail": "128×128"
+    },
+    {
+      "phase": "G-PIPELINE",
+      "label": "js/avatars.generated.js contiene carlo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "phase": "G-PIPELINE",
+      "label": "UI: foto reale di Carlo appare sui badge (senza toccare la UI)",
+      "ok": true,
+      "detail": "img.real=5"
+    },
+    {
+      "phase": "G-PIPELINE",
+      "label": "pipeline: ripristino stato pulito (placeholder torna, 0 img reali)",
+      "ok": true,
+      "detail": "{\"real\":0,\"ph\":6,\"gen\":{}}"
+    }
+  ],
+  "errors": {
+    "console": [],
+    "pageerror": [],
+    "requestfailed": [],
+    "http": []
+  }
+}

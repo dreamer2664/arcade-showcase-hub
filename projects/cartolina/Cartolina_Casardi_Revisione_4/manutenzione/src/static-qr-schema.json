@@ -1,0 +1,518 @@
+{
+  "revision": null,
+  "scenes": [
+    "casardi",
+    "pantheon",
+    "foro",
+    "epidauro",
+    "biblioteca",
+    "paestum",
+    "colosseo",
+    "acropoli",
+    "pompei",
+    "taormina",
+    "casteldelmonte",
+    "castellobarletta"
+  ],
+  "fields": [
+    {
+      "key": "build",
+      "values": [
+        "snello",
+        "medio",
+        "minuto"
+      ]
+    },
+    {
+      "key": "face",
+      "values": [
+        "ovale",
+        "squadrato",
+        "affusolato",
+        "tondo"
+      ]
+    },
+    {
+      "key": "eye_shape",
+      "values": [
+        "classici",
+        "mandorla",
+        "tondi"
+      ]
+    },
+    {
+      "key": "brows",
+      "values": [
+        "naturali",
+        "folte",
+        "sottili"
+      ]
+    },
+    {
+      "key": "nose",
+      "values": [
+        "piccolo",
+        "largo",
+        "aquilino"
+      ]
+    },
+    {
+      "key": "mouth",
+      "values": [
+        "sottili",
+        "piene"
+      ]
+    },
+    {
+      "key": "hair",
+      "values": [
+        "corti",
+        "caschetto",
+        "ricci",
+        "lunghi",
+        "coda",
+        "crocchia",
+        "trecce",
+        "ondulati",
+        "cresta",
+        "longhawk",
+        "cornrows",
+        "dreadlocks",
+        "afro",
+        "rasati",
+        "calvo"
+      ]
+    },
+    {
+      "key": "beard",
+      "values": [
+        "none",
+        "baffi",
+        "barba",
+        "barba_lunga"
+      ]
+    },
+    {
+      "key": "expression",
+      "values": [
+        "neutra",
+        "sorriso",
+        "entusiasta",
+        "seria",
+        "curiosa",
+        "sorpresa"
+      ]
+    },
+    {
+      "key": "top",
+      "values": [
+        "cyber_jacket",
+        "field_suit",
+        "tech_vest",
+        "cappotto",
+        "trench",
+        "tshirt",
+        "camicia",
+        "felpa",
+        "maglione",
+        "giacca"
+      ]
+    },
+    {
+      "key": "bottom",
+      "values": [
+        "cargo",
+        "jeans",
+        "chino",
+        "shorts",
+        "gonna",
+        "gonna_lunga"
+      ]
+    },
+    {
+      "key": "shoes",
+      "values": [
+        "tech_boots",
+        "sneakers",
+        "stivaletti",
+        "mocassini",
+        "sandali"
+      ]
+    },
+    {
+      "key": "hat",
+      "values": [
+        "none",
+        "cuffie",
+        "berretto",
+        "bandana",
+        "cappuccio",
+        "corona_alloro"
+      ]
+    },
+    {
+      "key": "glasses",
+      "values": [
+        "none",
+        "tondi",
+        "sole",
+        "spessi",
+        "visore"
+      ]
+    },
+    {
+      "key": "accessory",
+      "values": [
+        "none",
+        "exopack",
+        "collana",
+        "sciarpa",
+        "zaino",
+        "tracolla"
+      ]
+    },
+    {
+      "key": "held",
+      "values": [
+        "none",
+        "libro",
+        "tablet",
+        "pergamena",
+        "cetra",
+        "oloproiettore"
+      ]
+    },
+    {
+      "key": "pose",
+      "values": [
+        "rilassata",
+        "movimento",
+        "aperta",
+        "libro"
+      ]
+    },
+    {
+      "key": "skin",
+      "values": [
+        "porcellana",
+        "chiara",
+        "dorata",
+        "ambra",
+        "olivastra",
+        "bruna",
+        "ebano"
+      ]
+    },
+    {
+      "key": "hair_color",
+      "values": [
+        "nero",
+        "castano",
+        "nocciola",
+        "biondo",
+        "ramato",
+        "rosso",
+        "cenere",
+        "platino",
+        "viola",
+        "verde",
+        "ciano",
+        "rosa",
+        "blu_elettrico"
+      ]
+    },
+    {
+      "key": "eyes",
+      "values": [
+        "castani",
+        "neri",
+        "verdi",
+        "azzurri",
+        "grigi",
+        "ambra"
+      ]
+    },
+    {
+      "key": "top_color",
+      "values": [
+        "bianco",
+        "crema",
+        "rosso",
+        "bordeaux",
+        "blu",
+        "navy",
+        "azzurro",
+        "verde",
+        "oliva",
+        "giallo",
+        "senape",
+        "grigio",
+        "antracite",
+        "nero",
+        "rosa",
+        "lilla",
+        "ciano",
+        "magenta"
+      ]
+    },
+    {
+      "key": "inner_color",
+      "values": [
+        "bianco",
+        "crema",
+        "rosso",
+        "bordeaux",
+        "blu",
+        "navy",
+        "azzurro",
+        "verde",
+        "oliva",
+        "giallo",
+        "senape",
+        "grigio",
+        "antracite",
+        "nero",
+        "rosa",
+        "lilla",
+        "ciano",
+        "magenta"
+      ]
+    },
+    {
+      "key": "bottom_color",
+      "values": [
+        "jeans",
+        "jeans-chiaro",
+        "jeans-scuro",
+        "nero",
+        "grigio",
+        "beige",
+        "verde",
+        "bordeaux",
+        "bianco",
+        "crema",
+        "rosso",
+        "blu",
+        "navy",
+        "azzurro",
+        "oliva",
+        "giallo",
+        "senape",
+        "antracite",
+        "rosa",
+        "lilla",
+        "ciano",
+        "magenta"
+      ]
+    },
+    {
+      "key": "belt_color",
+      "values": [
+        "nero",
+        "cuoio",
+        "cognac",
+        "bianco",
+        "rosso",
+        "blu"
+      ]
+    },
+    {
+      "key": "shoes_color",
+      "values": [
+        "nero",
+        "cuoio",
+        "cognac",
+        "bianco",
+        "rosso",
+        "blu"
+      ]
+    },
+    {
+      "key": "hat_color",
+      "values": [
+        "bianco",
+        "crema",
+        "rosso",
+        "bordeaux",
+        "blu",
+        "navy",
+        "azzurro",
+        "verde",
+        "oliva",
+        "giallo",
+        "senape",
+        "grigio",
+        "antracite",
+        "nero",
+        "rosa",
+        "lilla",
+        "ciano",
+        "magenta"
+      ]
+    },
+    {
+      "key": "accessory_color",
+      "values": [
+        "bianco",
+        "crema",
+        "rosso",
+        "bordeaux",
+        "blu",
+        "navy",
+        "azzurro",
+        "verde",
+        "oliva",
+        "giallo",
+        "senape",
+        "grigio",
+        "antracite",
+        "nero",
+        "rosa",
+        "lilla",
+        "ciano",
+        "magenta",
+        "oro",
+        "argento",
+        "bronzo",
+        "rame"
+      ]
+    }
+  ],
+  "animals": [
+    {
+      "id": "gatto",
+      "variants": [
+        "soriano",
+        "nero",
+        "bianco",
+        "grigio"
+      ],
+      "poses": [
+        "seduto",
+        "in_piedi"
+      ]
+    },
+    {
+      "id": "cane",
+      "variants": [
+        "cucciolo",
+        "nero",
+        "bianco"
+      ],
+      "poses": [
+        "seduto",
+        "in_piedi"
+      ]
+    },
+    {
+      "id": "volpe",
+      "variants": [
+        "rossa",
+        "argento"
+      ],
+      "poses": [
+        "seduto",
+        "accovacciato"
+      ]
+    },
+    {
+      "id": "gufo",
+      "variants": [
+        "comune",
+        "neve"
+      ],
+      "poses": [
+        "posato",
+        "ali"
+      ]
+    },
+    {
+      "id": "coniglio",
+      "variants": [
+        "grigio",
+        "bianco",
+        "marrone"
+      ],
+      "poses": [
+        "seduto",
+        "in_piedi"
+      ]
+    },
+    {
+      "id": "corvo",
+      "variants": [
+        "nero",
+        "blu"
+      ],
+      "poses": [
+        "posato",
+        "ali"
+      ]
+    },
+    {
+      "id": "tartaruga",
+      "variants": [
+        "verde",
+        "marrone"
+      ],
+      "poses": [
+        "cammina",
+        "ritirata"
+      ]
+    },
+    {
+      "id": "drago",
+      "variants": [
+        "smeraldo",
+        "rubino",
+        "ambra"
+      ],
+      "poses": [
+        "seduto",
+        "ali"
+      ]
+    }
+  ],
+  "stickers": [
+    "alloro",
+    "pegaso",
+    "lira",
+    "libro",
+    "teatro",
+    "capitello",
+    "astrolabio",
+    "logo_casardi"
+  ],
+  "plaque": {
+    "theme": [
+      "originale",
+      "notte",
+      "avorio",
+      "pergamena"
+    ],
+    "ornament": [
+      "none",
+      "alloro",
+      "pegaso",
+      "lira",
+      "libro",
+      "teatro",
+      "capitello",
+      "astrolabio",
+      "logo_casardi"
+    ],
+    "position": [
+      "scene",
+      "top-left",
+      "top-right",
+      "bottom-left",
+      "bottom-right"
+    ],
+    "track": [
+      "none",
+      "classico",
+      "scienze_umane",
+      "musicale"
+    ]
+  }
+}

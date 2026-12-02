@@ -1,0 +1,157 @@
+{
+  "result": "REVIEWED_WITH_LOSS_EXPLICITLY_RETAINED",
+  "method": "Four locally generated comparison sheets read by the assistant: all 12 full-frame previews, plus central native-resolution 440x240 crops of original JPEG and AVIF. Not a human photographic quality panel or exhaustive print assessment.",
+  "findings": "No image missing, swapped, rotated or dimensionally reduced. Fine texture visibly softened at native resolution; lossy compromise is explicitly documented, not described as pixel-preserving. NES/stickers are separately pixel-exact.",
+  "files": [
+    {
+      "scene": "acropoli",
+      "dimensions": [
+        3000,
+        2000
+      ],
+      "PSNR_dB": 28.24,
+      "dimensions_unchanged": true,
+      "lossy": true,
+      "agent_visual_review_full_preview_and_center_1to1_crop": "Geometria e colore coerenti; texture delle scanalature più liscia a 1:1."
+    },
+    {
+      "scene": "biblioteca",
+      "dimensions": [
+        3000,
+        2003
+      ],
+      "PSNR_dB": 34.56,
+      "dimensions_unchanged": true,
+      "lossy": true,
+      "agent_visual_review_full_preview_and_center_1to1_crop": "Colonnato e geometria preservati; a 1:1 lievi levigature della parete."
+    },
+    {
+      "scene": "casardi",
+      "dimensions": [
+        707,
+        491
+      ],
+      "PSNR_dB": 34.46,
+      "dimensions_unchanged": true,
+      "lossy": true,
+      "agent_visual_review_full_preview_and_center_1to1_crop": "Storico monocromatico: contorni mantenuti, leggere levigature della grana."
+    },
+    {
+      "scene": "casteldelmonte",
+      "dimensions": [
+        3000,
+        2371
+      ],
+      "PSNR_dB": 31.16,
+      "dimensions_unchanged": true,
+      "lossy": true,
+      "agent_visual_review_full_preview_and_center_1to1_crop": "Inquadratura e tonalità coerenti; giunti della pietra smussati a 1:1."
+    },
+    {
+      "scene": "castellobarletta",
+      "dimensions": [
+        3000,
+        1908
+      ],
+      "PSNR_dB": 33.66,
+      "dimensions_unchanged": true,
+      "lossy": true,
+      "agent_visual_review_full_preview_and_center_1to1_crop": "Inquadratura e tonalità coerenti; pietra meno incisa a 1:1."
+    },
+    {
+      "scene": "colosseo",
+      "dimensions": [
+        3000,
+        1761
+      ],
+      "PSNR_dB": 29.63,
+      "dimensions_unchanged": true,
+      "lossy": true,
+      "agent_visual_review_full_preview_and_center_1to1_crop": "Composizione e luce conservate; pietra e grana semplificate a 1:1."
+    },
+    {
+      "scene": "epidauro",
+      "dimensions": [
+        3000,
+        1997
+      ],
+      "PSNR_dB": 27.05,
+      "dimensions_unchanged": true,
+      "lossy": true,
+      "agent_visual_review_full_preview_and_center_1to1_crop": "Preview coerente; a 1:1 perdita evidente delle microtexture delle gradinate, nessun pixel equivalente promesso."
+    },
+    {
+      "scene": "foro",
+      "dimensions": [
+        3000,
+        2325
+      ],
+      "PSNR_dB": 28.17,
+      "dimensions_unchanged": true,
+      "lossy": true,
+      "agent_visual_review_full_preview_and_center_1to1_crop": "Preview coerente; a 1:1 rilievi e vegetazione più morbidi."
+    },
+    {
+      "scene": "paestum",
+      "dimensions": [
+        3000,
+        1839
+      ],
+      "PSNR_dB": 28.12,
+      "dimensions_unchanged": true,
+      "lossy": true,
+      "agent_visual_review_full_preview_and_center_1to1_crop": "Architettura e colori conservati; pietra più morbida a 1:1."
+    },
+    {
+      "scene": "pantheon",
+      "dimensions": [
+        3000,
+        2250
+      ],
+      "PSNR_dB": 31.63,
+      "dimensions_unchanged": true,
+      "lossy": true,
+      "agent_visual_review_full_preview_and_center_1to1_crop": "Preview coerente; a 1:1 si perde grana e parte della trama della colonna nelle ombre."
+    },
+    {
+      "scene": "pompei",
+      "dimensions": [
+        3000,
+        2250
+      ],
+      "PSNR_dB": 34.85,
+      "dimensions_unchanged": true,
+      "lossy": true,
+      "agent_visual_review_full_preview_and_center_1to1_crop": "Preview coerente, ammorbidimento di mattoni e granulosità a 1:1."
+    },
+    {
+      "scene": "taormina",
+      "dimensions": [
+        3000,
+        1289
+      ],
+      "PSNR_dB": 28.02,
+      "dimensions_unchanged": true,
+      "lossy": true,
+      "agent_visual_review_full_preview_and_center_1to1_crop": "Struttura coerente; dettagli delle sedute più morbidi a 1:1."
+    }
+  ],
+  "sheets": [
+    {
+      "file": "foto-1.png",
+      "sha256": "60e1c6e520f039452105a58229ea1f260b8a5e68fe2416b30d3498b5621643e1"
+    },
+    {
+      "file": "foto-2.png",
+      "sha256": "a608d649327ce79fc2494be05fe01c76b3ff27ce349b90fcc75d5ae022e06483"
+    },
+    {
+      "file": "foto-3.png",
+      "sha256": "1a41a8db49509413f2fc33455f718068c8ed8d931a108e2eb332f01395a4c485"
+    },
+    {
+      "file": "foto-4.png",
+      "sha256": "3d57218f9e2ba6fca02f0a381e4d0ff6096aaac9928a79e2057ba56b15ac0e7a"
+    }
+  ]
+}
