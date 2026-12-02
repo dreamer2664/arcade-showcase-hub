@@ -1,0 +1,122 @@
+/* ============================================================================
+   LIM · stile della scheda "SCRIVI SULLA LIM" (css/lim.css)
+   ----------------------------------------------------------------------------
+   Stesso linguaggio arcade dell'hub (palette + Press Start 2P da hub.css),
+   ma il modulo vive in un LAYER separato: si apre a richiesta, chiude con ESC,
+   le connessioni si aprono SOLO da qui. Nessuna regola tocca le 7 station.
+   ========================================================================== */
+
+/* ---- bottone sempre visibile (in header, a fianco dei chip) ---- */
+.lim-launch {
+  font-family: var(--px-font); font-size: 9px; letter-spacing: 0.06em;
+  color: #10142a; background: linear-gradient(180deg, var(--gold), var(--gold-deep));
+  border: 1px solid #6d5420; border-bottom-width: 3px; border-radius: 8px;
+  padding: 9px 13px; cursor: pointer; white-space: nowrap;
+  transition: filter 0.15s ease, transform 0.1s ease;
+}
+.lim-launch:hover, .lim-launch:focus-visible { filter: brightness(1.12); }
+.lim-launch:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+.lim-launch:active { transform: translateY(1px); border-bottom-width: 2px; }
+.lim-launch[disabled] { filter: grayscale(0.8) brightness(0.7); cursor: not-allowed; }
+
+/* ---- overlay + pannello ---- */
+.lim-overlay {
+  position: fixed; inset: 0; z-index: 200;
+  display: none; align-items: center; justify-content: center;
+  background: rgba(6, 8, 16, 0.78); backdrop-filter: blur(4px);
+  padding: 18px;
+}
+.lim-overlay.open { display: flex; }
+
+.lim-panel {
+  width: min(560px, 94vw); max-height: 92vh; overflow-y: auto;
+  background: linear-gradient(180deg, var(--panel), var(--navy) 75%);
+  border: 2px solid var(--gold-deep); border-radius: var(--r-lg);
+  box-shadow: var(--shadow), 0 0 42px rgba(241, 198, 117, 0.10);
+  padding: 18px 20px 20px;
+  position: relative;
+}
+.lim-panel::before {                       /* cornice pixel interna */
+  content: ''; position: absolute; inset: 5px; border-radius: 10px;
+  border: 1px dashed rgba(241, 198, 117, 0.22); pointer-events: none;
+}
+
+.lim-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.lim-head h2 {
+  font-family: var(--px-font); font-size: 12px; color: var(--gold);
+  letter-spacing: 0.05em; line-height: 1.4; flex: 1;
+}
+.lim-x {
+  font-family: var(--px-font); font-size: 10px; color: var(--muted);
+  background: none; border: 1px solid var(--line-soft); border-radius: 6px;
+  padding: 6px 9px; cursor: pointer;
+}
+.lim-x:hover, .lim-x:focus-visible { color: var(--text); border-color: var(--line); }
+
+/* ---- stato LIM (punto + testo) ---- */
+.lim-status {
+  display: flex; align-items: center; gap: 8px;
+  font-family: var(--mono-font); font-size: 11.5px; color: var(--muted);
+  background: rgba(12, 16, 32, 0.6); border: 1px solid var(--line-soft);
+  border-radius: var(--r-sm); padding: 8px 10px; margin-bottom: 14px;
+}
+.lim-status .dot { width: 9px; height: 9px; border-radius: 2px; background: #6b7390; flex: 0 0 auto; }
+.lim-status.online .dot { background: var(--mint); box-shadow: 0 0 8px rgba(130, 228, 196, 0.7); }
+.lim-status.offline .dot { background: #ff9d9d; box-shadow: 0 0 8px rgba(255, 157, 157, 0.5); }
+.lim-status.paused { color: var(--gold); }
+
+/* ---- campi ---- */
+.lim-field { margin-bottom: 12px; }
+.lim-field label {
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-family: var(--px-font); font-size: 8.5px; color: var(--muted);
+  letter-spacing: 0.06em; margin-bottom: 6px;
+}
+.lim-field label .count { color: var(--gold); }
+.lim-field label .count.over { color: #ff9d9d; }
+.lim-field input, .lim-field textarea {
+  width: 100%; background: #0c1020; color: var(--text);
+  border: 1px solid var(--line-soft); border-radius: var(--r-sm);
+  font-family: var(--mono-font); font-size: 14px; padding: 9px 11px;
+}
+.lim-field input:focus-visible, .lim-field textarea:focus-visible {
+  outline: 2px solid var(--gold); outline-offset: 1px; border-color: transparent;
+}
+.lim-field textarea { resize: none; height: 74px; line-height: 1.5; }
+
+.lim-warn {
+  font-family: var(--mono-font); font-size: 11px; color: var(--muted);
+  background: rgba(241, 198, 117, 0.06); border: 1px solid rgba(241, 198, 117, 0.18);
+  border-left: 3px solid var(--gold-deep); border-radius: 6px;
+  padding: 8px 10px; margin-bottom: 14px; line-height: 1.5;
+}
+
+/* ---- invio + esito ---- */
+.lim-send {
+  width: 100%; font-family: var(--px-font); font-size: 11px; letter-spacing: 0.06em;
+  color: #10142a; background: linear-gradient(180deg, var(--mint), #4fc9a2);
+  border: 1px solid #1e6b52; border-bottom-width: 3px; border-radius: 8px;
+  padding: 13px; cursor: pointer; transition: filter 0.15s ease;
+}
+.lim-send:hover:not([disabled]), .lim-send:focus-visible { filter: brightness(1.1); }
+.lim-send[disabled] { filter: grayscale(0.75) brightness(0.65); cursor: not-allowed; }
+.lim-send .cd { color: #30584a; }
+
+.lim-result {
+  margin-top: 12px; min-height: 20px;
+  font-family: var(--mono-font); font-size: 12.5px; line-height: 1.5;
+  text-align: center;
+}
+.lim-result.ok { color: var(--mint); }
+.lim-result.err { color: #ffb3b3; }
+.lim-result .spin { color: var(--gold); }
+
+.lim-foot-note {
+  margin-top: 12px; font-family: var(--mono-font); font-size: 10.5px;
+  color: var(--muted); text-align: center; opacity: 0.8;
+}
+
+@media (max-width: 560px) {
+  .lim-panel { padding: 14px; }
+  .lim-launch { padding: 8px 10px; font-size: 8px; }
+}

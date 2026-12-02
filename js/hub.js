@@ -448,13 +448,34 @@ async function toggleFullscreen() {
   }
 }
 
+/* ------------------------------------------------------------------- LIM ---
+   Modulo "Scrivi sulla LIM" caricato ON DEMAND (import dinamico): l'hub resta
+   identico e leggero. Il pannello si apre solo al click / deep-link #lim;
+   le connessioni ai relay vivono dentro lim-hub.js e si aprono solo lì.   */
+let limBootPromise = null;
+function bootLim() {
+  if (!limBootPromise) {
+    limBootPromise = import('./lim/lim-hub.js')
+      .then((m) => {
+        // deep-link #lim (es. test automatici): apri il pannello
+        if (location.hash === '#lim') m.openPanel();
+        return m;
+      })
+      .catch((e) => { limBootPromise = null; return { error: e }; });
+  }
+  return limBootPromise;
+}
+window.__bootLim = bootLim;
+
 /* ---------------------------------------------------------------- routing -- */
 let suppressHash = false;
 window.addEventListener('hashchange', () => {
   if (suppressHash) { suppressHash = false; return; }
   const m = location.hash.match(/^#\/p\/([\w-]+)$/);
-  if (m) openProject(m[1], { pushHash: false });
-  else if (state.view === 'stage') closeStage();
+  if (m) { openProject(m[1], { pushHash: false }); return; }
+  // #lim è un deep-link del modulo LIM: lo gestisce lim-hub.js (hashchange),
+  // l'hub qui non lo interpreta → non chiude lo stage e non fa nient'altro.
+  if (state.view === 'stage') closeStage();
 });
 
 /* ------------------------------------------------------------- tastiera -- */
@@ -479,6 +500,8 @@ function boot() {
   // deep-link iniziale (test automatici / segnalibri)
   const m = location.hash.match(/^#\/p\/([\w-]+)$/);
   if (m) openProject(m[1], { pushHash: false });
+  // LIM: bottone + eventuale deep-link #lim (nessun caricamento di rete oltre ai moduli locali)
+  bootLim();
   // API di test
   window.__HUB = {
     state,

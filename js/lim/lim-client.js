@@ -61,7 +61,7 @@ export function getClientId() {
  * @returns {Promise<object>} client { publishMessage, limOnline, isPaused,
  *          lastHeartbeatAt, transports, close, topicId, keyPresent }
  */
-export async function createLimbClient(o = {}) {
+export async function createLimClient(o = {}) {
   const cfg = o.cfg || getConfig();
   const keyB64 = o.keyB64 || readEventKey();
   const state = {

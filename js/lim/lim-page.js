@@ -1,0 +1,354 @@
+/* ============================================================================
+   LIM · PAGINA LIM (js/lim/lim-page.js) — il proiettore / la LIM dell'evento
+   ----------------------------------------------------------------------------
+   · Riceve i messaggi (receiver = autorità: dedup, filtro, rate-limit, store)
+   · Li mostra nella colonna "HALL OF FAME": nuovi in cima, vecchi che scorrono
+     giù e sfumano; numero di righe visibili CALCOLATO dall'altezza reale
+   · Burst: i messaggi arrivati insieme entrano a gruppi (~700 ms) per non
+     schiacciare la colonna
+   · Video ~75%: se assets/lim/video.mp4 manca → placeholder pixel-art dei
+     3 capitoli + scelta del video da USB (pannello admin)
+   · Pannello admin NASCOSTO: tripla click sul contatore dei messaggi →
+     pausa invii / svuota tutto / nascondi-cancelletto per messaggio /
+     diagnostica relay / scegli video
+   · Wake Lock + riconnessione automatica (gestita dai transport) + cursore
+     che svanisce dopo 3 s
+   · DOM limitato: al massimo ~40 nodi messaggio (8 h di evento tranquille)
+   ========================================================================== */
+
+import { createReceiver, LS_STORE } from './lim-receiver.js';
+import { getConfig } from '../../lim.config.js';
+
+const cfg = getConfig();
+const $ = (sel) => document.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+
+/* --------------------------------------------------------------- stato DOM -- */
+const ticker = $('#limTicker');
+const emptyEl = $('#limEmpty');
+const countEl = $('#limCount');
+const connDot = $('#limConnDot');
+const videoEl = $('#limVideo');
+const placeholderEl = $('#limPlaceholder');
+
+const MAX_NODES = 40;               // limite duro per 8 h di evento
+let nodeQueue = [];                 // messaggi in attesa di entrare (burst)
+let flushTimer = null;
+let lastFlushAt = 0;
+const BATCH_MS = cfg.limits.queueMs || 700;
+
+/* -------------------------------------------------------------- ricezione -- */
+const receiver = createReceiver({
+  cfg,
+  keyB64: readKeyFromUrl(),
+  onMessage: (msg) => queueMessage(msg),
+  onStatus: renderConn,
+});
+if (!receiver.state.keyPresent) $('#limNoKey').classList.add('show');
+receiver.start().then(() => {
+  // ripristino messaggi salvati (reload della LIM): li rimettiamo in colonna
+  for (const m of [...receiver.state.messages].reverse()) renderMessage(m, { instant: true, fresh: false });
+  renderConn();
+  renderCount();
+});
+window.__LIM_RECEIVER = receiver;   // hook per i test automatici
+
+function readKeyFromUrl() {
+  try {
+    const m = String(location.hash || '').match(/[#&]k=([A-Za-z0-9_-]{22})/);
+    if (m) return m[1];
+  } catch (_) {}
+  return null;
+}
+
+/* -------------------------------------------------------------- ticker UI -- */
+function visibleRows() {
+  /* quante righe da ~100px (msg medio) stanno nella colonna reale */
+  const h = ticker.clientHeight || 500;
+  return Math.max(2, Math.floor(h / 100));
+}
+
+function queueMessage(msg) {
+  nodeQueue.push(msg);
+  if (!flushTimer) {
+    const wait = Math.max(0, BATCH_MS - (Date.now() - lastFlushAt));
+    flushTimer = setTimeout(flushBatch, wait);
+  }
+}
+
+function flushBatch() {
+  flushTimer = null;
+  lastFlushAt = Date.now();
+  const batch = nodeQueue.splice(0, 4);      // al massimo 4 per raffica
+  for (const msg of batch.reverse()) renderMessage(msg, { fresh: true });
+  trimNodes();
+  renderCount();
+  if (nodeQueue.length) flushTimer = setTimeout(flushBatch, BATCH_MS);
+}
+
+function renderMessage(m, { instant = false, fresh = true } = {}) {
+  if (m.hidden) return;
+  emptyEl.style.display = 'none';
+  const node = document.createElement('div');
+  node.className = 'lim-msg' + (fresh && !instant ? ' fresh' : '');
+  node.dataset.id = m.id;
+  if (instant) node.style.animation = 'none';
+
+  const who = document.createElement('div');
+  who.className = 'who';
+  who.textContent = m.name.toUpperCase();
+  const txt = document.createElement('div');
+  txt.className = 'txt';
+  txt.textContent = m.msg;                    // SOLO textContent: mai innerHTML
+  node.append(who, txt);
+  ticker.prepend(node);                       // nuovi in cima
+
+  if (!instant) {
+    setTimeout(() => node.classList.remove('fresh'), 2600);
+    /* fade progressivo di ciò che scorre giù */
+    const nodes = $$('.lim-msg', ticker);
+    nodes.forEach((n, i) => {
+      if (i < visibleRows()) n.classList.remove('fading');
+      else n.classList.add('fading');
+    });
+  }
+}
+
+function trimNodes() {
+  const nodes = $$('.lim-msg', ticker);
+  for (let i = MAX_NODES; i < nodes.length; i++) nodes[i].remove();
+}
+
+function renderCount() {
+  const n = receiver.state.messages.filter((m) => !m.hidden).length;
+  countEl.textContent = String(n);
+}
+
+function renderConn() {
+  const st = receiver.statuses();
+  const anyOnline = Object.values(st).some((s) => s === 'online');
+  connDot.className = anyOnline ? 'on' : 'off';
+  connDot.title = anyOnline
+    ? 'Connesso ai relay: ' + Object.entries(st).filter(([, s]) => s === 'online').map(([id]) => id).join(', ')
+    : 'Nessun relay raggiungibile — riprova automaticamente';
+  $('#limPaused').classList.toggle('show', receiver.isPaused());
+}
+
+/* --------------------------------------------------------- admin (nascosto) */
+let adminClicks = 0, adminClickTimer = null;
+countEl.addEventListener('click', () => {
+  adminClicks++;
+  clearTimeout(adminClickTimer);
+  adminClickTimer = setTimeout(() => { adminClicks = 0; }, 1200);
+  if (adminClicks >= 3) { adminClicks = 0; toggleAdmin(); }
+});
+
+function toggleAdmin() {
+  const adm = $('#limAdmin');
+  const open = !adm.classList.contains('open');
+  adm.classList.toggle('open', open);
+  if (open) { renderAdminList(); renderAdminStats(); }
+  else $('#diagPanel').classList.remove('show');
+}
+
+function renderAdminList() {
+  const list = $('#admList');
+  list.innerHTML = '';
+  const msgs = [...receiver.state.messages].reverse();   // più nuovi prima
+  if (!msgs.length) {
+    const p = document.createElement('div');
+    p.style.cssText = 'font-family:var(--mono-font);font-size:12px;color:var(--muted);padding:6px';
+    p.textContent = 'Nessun messaggio salvato.';
+    list.append(p);
+    return;
+  }
+  for (const m of msgs) {
+    const item = document.createElement('div');
+    item.className = 'adm-item' + (m.hidden ? ' hidden-msg' : '');
+    const who = document.createElement('span');
+    who.className = 'who';
+    who.textContent = m.name;
+    const txt = document.createElement('span');
+    txt.className = 'txt';
+    txt.textContent = m.msg;
+    const acts = document.createElement('span');
+    acts.className = 'acts';
+    const hideBtn = document.createElement('button');
+    hideBtn.type = 'button';
+    hideBtn.textContent = m.hidden ? 'mostra' : 'nascondi';
+    hideBtn.addEventListener('click', () => {
+      receiver.hideMessage(m.id);
+      const node = ticker.querySelector(`[data-id="${CSS.escape(m.id)}"]`);
+      if (node) node.remove();
+      renderAdminList(); renderCount();
+    });
+    const delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.textContent = '✕';
+    delBtn.title = 'Elimina definitivamente';
+    delBtn.addEventListener('click', () => {
+      receiver.deleteMessage(m.id);
+      const node = ticker.querySelector(`[data-id="${CSS.escape(m.id)}"]`);
+      if (node) node.remove();
+      renderAdminList(); renderCount();
+    });
+    acts.append(hideBtn, delBtn);
+    item.append(who, txt, acts);
+    list.append(item);
+  }
+}
+
+function renderAdminStats() {
+  const s = receiver.state.stats;
+  $('#admStats').textContent =
+    `ricevuti ${s.received} · mostrati ${s.displayed} · scartati (crypto/freschi/forma) ` +
+    `${s.badFormat + s.stale + s.badShape} · filtro ${s.filtered} · rate-limit ${s.ratelimited} · ` +
+    `duplicati ${s.dup} · ack ${s.ackSent} · hb ${s.hbSent}`;
+}
+
+$('#admPause').addEventListener('click', () => {
+  receiver.setPaused(!receiver.isPaused());
+  $('#admPause').textContent = receiver.isPaused() ? 'RIPRENDI INVII' : 'PAUSA INVII';
+  renderConn();
+});
+$('#admClear').addEventListener('click', () => {
+  receiver.clearAll();
+  $$('.lim-msg', ticker).forEach((n) => n.remove());
+  emptyEl.style.display = '';
+  renderCount(); renderAdminList();
+});
+$('#admClose').addEventListener('click', toggleAdmin);
+$('#admDiag').addEventListener('click', () => runDiagnostics());
+
+/* ------------------------------------------------------------- video / USB -- */
+function tryVideo() {
+  videoEl.src = cfg.videoSrc;
+  videoEl.addEventListener('error', () => {
+    placeholderEl.classList.add('show');
+    videoEl.style.display = 'none';
+  }, { once: true });
+  videoEl.play().catch(() => { /* autoplay bloccato: il placeholder resta visibile */ });
+}
+tryVideo();
+
+function handleVideoFile(file) {
+  if (!file || !/video\//.test(file.type)) return;
+  const url = URL.createObjectURL(file);
+  videoEl.src = url;
+  videoEl.style.display = '';
+  placeholderEl.classList.remove('show');
+  videoEl.play().catch(() => {});
+  $('#admVideo').value = '';
+}
+$('#admVideo').addEventListener('change', (e) => handleVideoFile(e.target.files[0]));
+$('#limUsbPick').addEventListener('change', (e) => handleVideoFile(e.target.files[0]));
+
+/* --------------------------------------------- diagnostica (admin, ~5 s) --- */
+async function runDiagnostics() {
+  const panel = $('#diagPanel');
+  panel.classList.add('show');
+  panel.innerHTML = '';
+  const head = document.createElement('div');
+  head.style.cssText = 'font-family:var(--px-font);font-size:9px;color:var(--gold);margin-bottom:8px';
+  head.textContent = 'TEST RELAY (~5 secondi)';
+  panel.append(head);
+
+  const rows = [];
+  for (const spec of cfg.transports) {
+    const row = document.createElement('div');
+    row.className = 'diag-row';
+    const light = document.createElement('span'); light.className = 'light';
+    const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = spec.label;
+    const ms = document.createElement('span'); ms.className = 'ms'; ms.textContent = '…';
+    row.append(light, nm, ms);
+    panel.append(row);
+    rows.push({ spec, row, light, ms });
+  }
+
+  const { createTransport } = await import('./lim-transport.js');
+  const { deriveEvent, seal, open } = await import('./lim-crypto.js');
+  const key = readKeyFromUrl();
+  let derived = null;
+  try { if (key) derived = await deriveEvent(key); } catch (_) {}
+
+  const TIMEOUT = 5000;
+  for (const r of rows) {
+    const t0 = performance.now();
+    let ok = false, note = '';
+    try {
+      const res = await Promise.race([
+        (async () => {
+          const transport = createTransport(r.spec, {
+            topicId: derived ? derived.topicId : 'diag-no-key',
+            cfg,
+            onRaw: () => {},
+            onStatus: () => {},
+          });
+          /* attendiamo online (max 2.5 s) */
+          const tConn = performance.now();
+          while (transport.status() !== 'online' && performance.now() - tConn < 2500) {
+            await new Promise((s) => setTimeout(s, 120));
+          }
+          if (transport.status() === 'online') {
+            ok = true;
+            note = Math.round(performance.now() - t0) + ' ms';
+          } else note = 'non raggiungibile';
+          transport.close();
+        })(),
+        new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), TIMEOUT)),
+      ]);
+    } catch (_) { note = 'errore di rete'; }
+    r.light.parentElement.className = 'diag-row ' + (ok ? 'ok' : 'bad');
+    r.ms.textContent = note;
+  }
+
+  const tail = document.createElement('div');
+  tail.style.cssText = 'font-family:var(--mono-font);font-size:11px;color:var(--muted);margin-top:8px;line-height:1.5';
+  tail.textContent = ' verde = relay raggiungibile · rosso = no. Se TUTTO è rosso, la rete della scuola blocca i relay: procedi con il piano B (vedi SETUP_LIM.md).';
+  panel.append(tail);
+}
+
+/* ------------------------------------------------- video placeholder: cicli */
+const chapterCards = $$('#limPlaceholder .ch-card');
+let chIdx = 0;
+setInterval(() => {
+  if (placeholderEl.classList.contains('show') === false && videoEl.style.display !== 'none') return;
+  chapterCards.forEach((c, i) => c.classList.toggle('live', i === chIdx));
+  chIdx = (chIdx + 1) % 3;
+}, 2600);
+
+/* ------------------------------------------------------------ wake lock ---- */
+async function keepAwake() {
+  try {
+    if ('wakeLock' in navigator) {
+      await navigator.wakeLock.request('screen');
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') keepAwake();
+      });
+    }
+  } catch (_) { /* non disponibile: non è critico */ }
+}
+keepAwake();
+
+/* ----------------------------------------------------- cursore idle 3 s ---- */
+let idleTimer = null;
+function pokeCursor() {
+  document.body.classList.remove('idle');
+  clearTimeout(idleTimer);
+  idleTimer = setTimeout(() => document.body.classList.add('idle'), 3000);
+}
+['mousemove', 'keydown', 'touchstart'].forEach((ev) => window.addEventListener(ev, pokeCursor, { passive: true }));
+pokeCursor();
+
+/* --------------------------------------------- ESC chiude admin; tripla click */
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && $('#limAdmin').classList.contains('open')) toggleAdmin();
+});
+
+/* hook di test */
+window.__LIM = {
+  receiver,
+  toggleAdmin,
+  runDiagnostics,
+  queueMessage,
+};
