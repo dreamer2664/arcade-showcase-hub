@@ -24,7 +24,17 @@ Tutto passa da **`projects.config.js`** (unico file di controllo) e da
 - `Roma vs IA` (in arrivo): **Francesco**
 - `Foto in Pixel / NES` (in arrivo): autore da configurare in `projects.config.js`
 
+## «Scrivi sulla LIM» (nuovo)
+
+I visitatori scrivono un messaggio dai PC del laboratorio e questo appare —
+cifrato end-to-end (AES-GCM) e filtrato — sulla LIM dell'aula in fullscreen.
+Trasporti con failover automatico (3 broker MQTT pubblici + ntfy.sh su 443),
+consegna con ACK, chiave evento monouso. Guida operativa completa in
+**[`SETUP_LIM.md`](SETUP_LIM.md)**; report dei test in **`REPORT_LIM.md`**.
+
 ## Test
 
-`node scripts/test_hub.mjs` — protocollo completo (3 risoluzioni, tutti gli
-slot, crediti, viewer 3D, pipeline avatar) con screenshot in `qa-shots/`.
+- `node scripts/test_hub.mjs` — protocollo hub completo (3 risoluzioni, tutti gli
+  slot, crediti, viewer 3D, pipeline avatar) con screenshot in `qa-shots/`.
+- LIM: `npm run test:lim:unit` (114) · `test:lim` (26) · `test:lim:soak` (13) ·
+  `test:lim:e2e` (13) · `test:lim:fw` (15) — dettaglio in `REPORT_LIM.md`.

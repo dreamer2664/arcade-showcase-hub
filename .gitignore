@@ -8,3 +8,10 @@ qa-shots/
 # foto sorgenti autorali reali: versionale solo le icone generate in assets/avatars/
 assets/avatars-src/*
 !assets/avatars-src/LEGGIMI.txt
+
+# --- LIM: chiavi evento e artefatti test (NON committare mai) ---
+event.key
+*.event.key
+lim-link-LOCAL.txt
+tools/local-relay.log
+tools/aedes-*.mjs
