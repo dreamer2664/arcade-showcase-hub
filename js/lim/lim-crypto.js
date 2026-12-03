@@ -4,23 +4,36 @@
    La chiave evento (128 bit, generata da scripts/make_event_links.mjs) NON
    finisce mai nei topic né nei log: viaggia solo nel fragment dell'URL
    (#k=…) e vive in localStorage. Da essa, via HKDF-SHA256 (RFC 5869,
-   implementato a mano con HMAC-SHA256 di WebCrypto — così funziona ovunque,
-   anche dove crypto.subtle.deriveKey('HKDF') non esiste ancora):
+   implementato con HMAC-SHA256 di WebCrypto), deriviamo:
 
      · topicId  = HKDF(key, info "lim-topic-v1") → 8 byte → 16 cifre esadecimali
        → i topic dei relay diventano `limmsg/<topicId>/in|ack|hb`: chi non ha
-       la chiave non sa nemmeno CHE topic guardare (i relay pubblici sono
-       leggibili da chiunque, wildcard incluse).
+         la chiave non sa nemmeno CHE topic guardare (i relay pubblici sono
+         leggibili da chiunque, wildcard incluse).
      · aesKey   = HKDF(key, info "lim-aes-v1") → 32 byte → AES-GCM 256.
 
-   Ogni messaggio/ACK/heartbeat è un envelope JSON:
+   Perché HKDF fatto a mano (scelta PRUDENZIALE, non "manca ovunque"):
+   WebCrypto nativo NON espone HKDF in deriveKey/deriveBits nei browser
+   moderni (la spec è in lavorazione: MDN/w3c WICG); HMAC-SHA256 di
+   crypto.subtle invece c'è da sempre e ovunque. Un'implementazione sopra
+   l'HMAC nativo è quindi portabile al 100% e AUDITABILE contro i vettori
+   ufficiali RFC 5869 (vedi scripts/test_lim_unit.mjs: PRK dei TC1/TC2/TC3 +
+   OKM del TC1 multi-blocco). È una scelta di prudenza, non una limitazione.
+
+   OGNI envelope è cifrato con **AAD (additional authenticated data)**:
+   {v, id, ts} dell'header entrano nel MAC di AES-GCM. Conseguenza:
+   ri-pubblicare lo STESSO ciphertext cambiando id/ts/v (replay mirato contro
+   il dedup, che legge l'header in chiaro) fallisce la verifica GCM → scarta.
+   L'integrità dell'header è quindi criptografica, non solo di convenzione.
+
+   Envelope in transito:
      { v: 1, id: <uuid>, ts: <ms epoch>, c: <base64url(nonce||AES-GCM-ct)> }
-   con dentro (cifra) { cl, n, m, ts } — timestamp DENTRO il cifrato, così non
-   è manomipolabile. La LIM scarta ciò che non decifra, è più vecchio di
-   ~2 minuti (MAX_AGE_MS, in lim.config.js) o è un replay (id già visto).
+   con dentro (cifra) { cl, n, m, ts } — il timestamp DENTRO il cifrato, non
+   manomipolabile. La LIM scarta ciò che non decifra, è fuori finestra (±5 min
+   in lim.config.js) o è un replay (id già visto).
 
    La chiave non compare MAI in: topic, envelope in chiaro, console, log.
-   Modulo puro ESM: browser + Node (test in scripts/test_lim.mjs).
+   Modulo puro ESM: browser + Node (test in scripts/test_lim_unit.mjs).
    ========================================================================== */
 
 const enc = new TextEncoder();
@@ -63,14 +76,42 @@ async function hmacRaw(keyBytes, dataBytes) {
   const k = await crypto.subtle.importKey('raw', keyBytes, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   return new Uint8Array(await crypto.subtle.sign('HMAC', k, dataBytes));
 }
-/** HKDF extract-and-expand (RFC 5869), un solo blocco T(1) basta per L≤32. */
-async function hkdf(ikm, saltStr, infoStr, outLen) {
-  const salt = enc.encode(saltStr);
-  const prk = await hmacRaw(salt, ikm);                       // extract
-  const info = enc.encode(infoStr + '\x01');                  // expand, T(1)
-  const okmFull = await hmacRaw(prk, info);
-  if (outLen > okmFull.length) throw new Error('hkdf: outLen non supportato (>32)');
-  return okmFull.slice(0, outLen);
+function concat(...parts) {
+  const n = parts.reduce((a, p) => a + p.length, 0);
+  const out = new Uint8Array(n);
+  let o = 0;
+  for (const p of parts) { out.set(p, o); o += p.length; }
+  return out;
+}
+
+/** HKDF-Extract (RFC 5869 §2.2): PRK = HMAC-Hash(salt, IKM). Esportato per
+    i vettori di test RFC (salt vuoto = 32 zero, come da spec). */
+export async function hkdfExtract(ikm, salt) {
+  const saltBytes = (salt === undefined || salt === null) ? new Uint8Array(32) : salt;
+  return hmacRaw(saltBytes, ikm);
+}
+
+/** HKDF completo (extract + expand multi-blocco, RFC 5869 §2.3):
+    T(i) = HMAC-Hash(PRK, T(i-1) || info || i), OKM = T(1)||T(2)||… troncato a L.
+    Il loop multi-blocco è quello verificato dai vettori RFC (L=42 → 2 blocchi). */
+export async function hkdf(ikm, saltStr, infoStr, outLen) {
+  const toBytes = (x) => (x == null ? new Uint8Array(0) : (typeof x === 'string' ? enc.encode(x) : x));
+  const ikmBytes = toBytes(ikm);
+  /* RFC 5869: salt non fornito (o vuoto) = 32 zero; WebCrypto rifiuta chiave
+     HMAC di lunghezza zero, e la spec dice esplicitamente come riempirla */
+  const saltBytes = toBytes(saltStr);
+  const salt = saltBytes.length ? saltBytes : new Uint8Array(32);
+  const info = toBytes(infoStr);
+  const prk = await hkdfExtract(ikmBytes, salt);
+  const okm = [];
+  let prev = new Uint8Array(0);
+  let got = 0;
+  for (let i = 1; got < outLen; i++) {
+    prev = await hmacRaw(prk, concat(prev, info, new Uint8Array([i])));
+    okm.push(prev);
+    got += prev.length;
+  }
+  return concat(...okm).slice(0, outLen);
 }
 
 /* ------------------------------------------------------------- derivazione */
@@ -89,32 +130,42 @@ export async function deriveEvent(keyB64) {
   return { topicId, aesKey, keyBytes };
 }
 
-/* ----------------------------------------------------------- seal / open */
+/* --------------------------------------------------------------- AAD header */
+/** Byte autenticati dell'header: {v,id,ts} in ordine fisso. Usati come AAD in
+    seal E in open: manomettere anche SOLO l'id rende il ciphertext non
+    verificabile (replay con id diverso → scarta). */
+export function envelopeAad(env) {
+  return enc.encode(JSON.stringify({ v: env.v, id: env.id, ts: env.ts }));
+}
+
+/* ------------------------------------------------------------- seal / open */
 /**
- * Sigilla un payload JSON in envelope {v,id,ts,c}.
+ * Sigilla un payload JSON in envelope {v,id,ts,c} con AAD = header {v,id,ts}.
  * @param {CryptoKey} aesKey
  * @param {object} payload  es. { cl, n, m, ts } oppure { ok: true, id }
  */
 export async function seal(aesKey, payload) {
-  const data = enc.encode(JSON.stringify(payload));
-  const nonce = new Uint8Array(12);
-  crypto.getRandomValues(nonce);
-  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: nonce }, aesKey, data));
-  const joined = new Uint8Array(nonce.length + ct.length);
-  joined.set(nonce, 0);
-  joined.set(ct, nonce.length);
-  return {
+  const header = {
     v: 1,
     id: (crypto.randomUUID ? crypto.randomUUID() : b64urlFromBytes(crypto.getRandomValues(new Uint8Array(16)))),
     ts: Date.now(),
-    c: b64urlFromBytes(joined),
   };
+  const data = enc.encode(JSON.stringify(payload));
+  const nonce = new Uint8Array(12);
+  crypto.getRandomValues(nonce);
+  const ct = new Uint8Array(await crypto.subtle.encrypt(
+    { name: 'AES-GCM', iv: nonce, additionalData: envelopeAad(header) }, aesKey, data));
+  const joined = new Uint8Array(nonce.length + ct.length);
+  joined.set(nonce, 0);
+  joined.set(ct, nonce.length);
+  return { ...header, c: b64urlFromBytes(joined) };
 }
 
 /**
  * Apre un envelope. Lancia Error con .code:
- * 'bad-format' (struttura), 'bad-key' (GCM non verifica: chiave errata o
- * dato manomesso), 'bad-json' (payload interno corrotto).
+ * 'bad-format' (struttura), 'bad-key' (GCM non verifica: chiave errata, dato
+ * manomesso O header {v,id,ts} non coerente con l'AAD col quale è stato
+ * cifrato), 'bad-json' (payload interno corrotto).
  */
 export async function open(aesKey, envelope) {
   let env = envelope;
@@ -131,9 +182,10 @@ export async function open(aesKey, envelope) {
   const ct = raw.slice(12);
   let plain;
   try {
-    plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: nonce }, aesKey, ct);
+    plain = await crypto.subtle.decrypt(
+      { name: 'AES-GCM', iv: nonce, additionalData: envelopeAad(env) }, aesKey, ct);
   } catch (_) {
-    throw Object.assign(new Error('decrittifica fallita (chiave errata o manomissione)'), { code: 'bad-key' });
+    throw Object.assign(new Error('decrittifica fallita (chiave errata, manomissione o header incoerente)'), { code: 'bad-key' });
   }
   let payload;
   try { payload = JSON.parse(dec.decode(plain)); } catch (_) { throw Object.assign(new Error('payload interno non JSON'), { code: 'bad-json' }); }
