@@ -37,9 +37,10 @@ jobs:
         run: |
           mkdir -p _site
           # solo ciò che serve al browser: HTML, CSS, JS, font, vendor, progetti
-          cp index.html lim.html _site/
+          cp index.html lim.html sw.js _site/
           cp -r css js fonts vendor projects assets _site/
           cp projects.config.js lim.config.js _site/
+          cp *.md _site/   # guide (SETUP_SENZA_ADMIN ecc.) aprili da Pages
           touch _site/.nojekyll
 
       - name: Setup Pages
