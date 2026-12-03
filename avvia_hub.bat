@@ -33,6 +33,25 @@ if defined EVENTKEY (
 )
 
 rem server in primo piano: Ctrl+C o chiusura finestra = stop
+rem (ExecutionPolicy Bypass da RIGA DI COMANDO: nessun cambio di policy a
+rem livello macchina, nessun UAC. Se la policy della scuola lo blocca lo
+rem script qui sotto lo dice e rimanda al percorso 1 senza server.)
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0server.ps1"
+if errorlevel 1 (
+  echo.
+  echo  ============================================================
+  echo   Il server locale NON e' riuscito a partire: nessun problema!
+  echo  ============================================================
+  echo.
+  echo   Usa il percorso PRIMARIO, senza installare nulla:
+  echo   apri nel browser (Chrome/Edge/Firefox gia' presenti):
+  echo.
+  echo     https://dreamer2664.github.io/arcade-showcase-hub/
+  echo.
+  echo   Con la chiave evento nel link (#k=...) oppure con il campo
+  echo   "Incolla la chiave evento" nella scheda LIM dell'hub.
+  echo   Dettagli: SETUP_SENZA_ADMIN.md
+  echo.
+)
 
 pause

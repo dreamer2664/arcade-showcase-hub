@@ -27,6 +27,10 @@ httpServer.on('error', (e) => {
   throw e;
 });
 
-httpServer.listen(port, '0.0.0.0', () => {
+/* ADMIN-FREE: bind SOLO loopback (0.0.0.0 → prompt firewall/UAC su Windows).
+   Questo relay serve i test automatici sulla stessa macchina; il piano B in LAN
+   richiede di aprire il firewall = AMMINISTRAZIONE → NON supportato in
+   modalita' admin-free (vedi SETUP_SENZA_ADMIN.md). */
+httpServer.listen(port, '127.0.0.1', () => {
   console.log(`[aedes-relay] MQTT-over-WS in ascolto su ws://localhost:${port}/mqtt`);
 });

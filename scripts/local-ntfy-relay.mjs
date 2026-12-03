@@ -156,6 +156,9 @@ server.on('error', (e) => {
   if (e.code === 'EADDRINUSE') { console.error(`[ntfy-local] porta ${port} già in uso (chiudi il processo vecchio)`); process.exit(2); }
   throw e;
 });
-server.listen(port, '0.0.0.0', () => {
+/* ADMIN-FREE: bind SOLO loopback (0.0.0.0 → prompt firewall/UAC su Windows).
+   Relay di test sulla stessa macchina; l'uso in LAN richiede il firewall
+   (admin) → non supportato in modalita' admin-free. */
+server.listen(port, '127.0.0.1', () => {
   console.log(`[ntfy-local] relay ntfy locale su http://localhost:${port} (limiti: ${LIMITS ? 'ON daily=' + DAILY_CAP + ' subs=' + SUBS_CAP : 'off'})`);
 });
