@@ -328,11 +328,92 @@ test_lim 240 s, soak 280 s, e2e 240 s, fw 280 s, test_hub **850 s**.
 - `main` = PR #1 mergiata; Pages **attivo via API** (`build_type: workflow`),
   workflow «Deploy Hub a GitHub Pages» ESEGUITO CON SUCCESSO; sito verificato:
   tutti gli asset LIM → 200, `event.key`/`lim-link-LOCAL.txt` → 404.
+- Branch **`fix/lim-review-p1`**: review completa (P1→P2→P3) implementata e
+  testata — riepilogo in §8-bis qui sotto; commit `69beb77`…`8ecab67` + docs.
 - Chiave evento corrente in `event.key` (rigenerata alla consegna, gitignorata);
-  link in `lim-link-LOCAL.txt`.
-- Test: 114+26+13+13+15 LIM + 50 hub, tutti verdi all'ultimo run completo.
+  link in `lim-link-LOCAL.txt` + scorciatoie desktop `apri-hub.url`/`apri-lim.url`
+  (gitignorate). `avvia_hub.bat` legge `event.key` se è accanto allo script:
+  la chiavetta dell'organizzatore porta il link GIÀ con `#k=…`.
+- Test: 123 unit + 26 LIM + 13 soak + 13 e2e + 15 fw + **7 budget (nuova)**
+  + 50 hub = **247**, tutti verdi all'ultimo run completo.
 - Screenshot consegna: `qa-shots/app-hub-home.png`, `app-hub-lim-panel.png`,
   `app-lim.png` (rigenerabili con `node scripts/_shots_app.mjs`).
+
+## 8-bis · Cosa è cambiato nella review (P1 → P2 → P3)
+
+**P1 — blocca-prima-della-lezione**
+
+1. **Budget ntfy (lim-transport.js + config)**: i limiti REALI di ntfy.sh per IP
+   (verificati: bucket 60 req + refill 1/5 s, 250 msg/giorno, 30 SSE/IP) sono
+   applicati client-side: `dailyMsgCap` 250, `hbReserve` 40, 429+`Retry-After`
+   → `exhaustedUntil` + errore `.code='rate-limited'`, cap superato →
+   `.code='budget-exhausted'` (l'hub mostra `relay-saturated`/`relay-budget`).
+   L'hub è **publish-only** su ntfy (zero SSE); la LIM ascolta `hb` via SSE con
+   backoff 1→30 s e ripiega su polling budget-calcolato (`sseGiveUpMs` 8 s).
+   Il mock `scripts/local-ntfy-relay.mjs` ora applica gli stessi tetti
+   (`NTFY_MOCK_LIMITS=1`, `NTFY_MOCK_DAILY`, `NTFY_MOCK_SUBS`, `NTFY_MOCK_SSE_DROP`).
+2. **Clock offset (lim-client + lim-receiver)**: l'heartbeat della LIM porta il
+   suo `ts`; il client stima `clockOffset` e firma i messaggi con
+   `ts = Date.now() + offset`. Un ACK `{ok:false, why:'clock', limTs}` corregge
+   l'offset e ritenta UNA volta. Finestre receiver ±(maxAgeMs+clockSkewMs)=±5 min;
+   ts fuori finestra → scarto + ACK clock (il PC può correggersi da solo).
+3. **Chiave evento**: `avvia_hub.bat` legge `event.key` accanto allo script e
+   apre `index.html#k=…` (PC con profilo resettato: la chiave arriva dal file,
+   non dal localStorage); `make_event_links.mjs` genera anche `apri-hub.url` /
+   `apri-lim.url` (trascinabili sul desktop). Regex chiave: ESATTAMENTE 22 char
+   b64url — una chiave più corta viene ignorata in silenzio (trappola nota).
+4. **WebCrypto guard**: hub e LIM verificano `crypto.subtle` e mostrano un
+   errore chiaro (Chrome/Edge recenti, https o localhost) invece di fallire in
+   silenzio; `crypto.subtle` richiede secure context — su http LAN i browser
+   moderni lo negano: la docs lo dice.
+
+**P2 — qualità/correttezza**
+
+5. **AAD `{v,id,ts}` sull'header** dell'envelope (lim-crypto): manomettere `ts`
+   senza la chiave → `open()` fallisce `bad-key` (prima il ts era dentro il
+   ciphertext GCM ma l'header no; ora è tutto vincolato).
+6. **HKDF multi-blocco verificato** coi vettori RFC 5869 A.1/A.2/A.3 (unit
+   §9): PRK OK per tutti e tre i vettori, OKM 42 byte (2 blocchi) esatta,
+   salt vuoto → 32 zero (WebCrypto rifiuta chiave HMAC zero-lunghezza).
+   `deriveEvent` usa HKDF-SHA256 fatto a mano su HMAC nativo: `subtle.deriveKey`
+   con `name:'HKDF'` NON è supportato dai browser (verificato) — non è una
+   scelta estetica, è l'unica via portable.
+7. **Un trasporto attivo per hub** (failover pigro): il client apre un solo
+   trasporto alla volta, avanza solo dopo publish fallito o assenza ACK entro
+   `ackMs`; `connect()` all'apertura del pannello (senza connessione non c'è
+   heartbeat da vedere). Esiti onesti: `{ok:true, confirmed:true}` (MQTT+ACK),
+   `{ok:true, confirmed:false}` (ntfy: inviato, non verificabile), reason
+   `no-key|closed|no-transport|relay-saturated|relay-budget|clock|duplicate|…`.
+   `limState()` → `online|offline|unknown` (ntfy attivo, heartbeat mai visto).
+8. **Receiver = autorità**: dedup/in-flight, shape (nameMax/msgMax), pausa,
+   filtro `analyze()`, rate-limit per-cliente + globale 60 s (20/min),
+   soppressione testi identici (ACK `why:'duplicate'`), abuse: 8 reject in 30 s
+   → pausa automatica 60 s (`pausedBy='abuse'`, banner dedicato). Probe
+   `TEST RETE` dell'hub con latenza per-trasporto (risposta sullo STESSO
+   trasporto, con `limTs` della LIM).
+9. **Pannello admin PROTETTO** (lavagna touch): PIN 4-6 cifre (hash sha256
+   `lim-admin-v1`+PIN in `lim.config.js`, `scripts/set_admin_pin.mjs` scrive
+   solo l'hash), lock 10 min dopo 5 tentativi, chiusura dopo 60 s idle,
+   scorciatoia Ctrl+Shift+A oltre al triple-click. **PIN di default 2468:
+   cambiarlo prima dell'uso reale** (`node scripts/set_admin_pin.mjs <PIN>` +
+   push, il sito è statico).
+10. **Hook di test solo con `?debug=1`** (`window.limDebugEnabled()`): in
+    produzione `window.__LIM`/`window.__LIM_RECEIVER` non esistono. I test
+    aprono gli URL con `?debug=1`.
+
+**P3 — igiene**
+
+11. `lim.config.js`: limiti nuovi (finestre ±5 min, globale 20/min,
+    `abuseRejects/WindowMs/PauseMs`, `ntfyHbMinMs` 60 s, `connectWaitMs` 4 s,
+    blocco `admin`, `ntfy.*` budget), commenti porte WSS corretti,
+    override `LIM_CONFIG_OVERRIDE`/`window.limDebugEnabled` onorati SOLO con
+    `?debug=1`.
+12. Suite nuova **`test:lim:budget`** (7 check): mock con limiti veri, 429+
+    Retry-After, cap client `relay-budget` senza toccare il relay, SSE rotto →
+    mai `offline` per questo, invio comunque possibile, heartbeat solo-ntfy
+    parte (≥60 s, canSpend). Unit +9 (clock ±, RFC 5869, ts vincolato AAD).
+13. `npm test` (hub 50/50) invariato; tutte le suite esistenti adattate
+    (debug=1, PIN, esiti onesti) e verdi.
 
 ## 9 · TODO / possibili prossimi passi
 
@@ -341,9 +422,8 @@ test_lim 240 s, soak 280 s, e2e 240 s, fw 280 s, test_hub **850 s**.
 2. **Prova piano B in LAN** con i relay locali su un vero PC della scuola.
 3. **Monitoraggio relay pubblici**: se EMQX/HiveMQ degradano, l'ordine in
    `lim.config.js` è l'unico cambio necessario.
-4. Commento stale in `lim.config.js` che cita `diagnostics.html`: la diagnostica
-   vive nel pannello admin di `lim.html` (il file non esiste; correggere il
-   commento alla prossima modifica).
+4. ~~Commento stale `diagnostics.html`~~ → corretto in `fix/lim-review-p1`
+   (la diagnostica vive nel pannello admin di `lim.html`, protetto da PIN).
 5. Eventuali export/report messaggi per la segreteria: NO per design (privacy) —
    lo store localStorage è capped e locale.
 

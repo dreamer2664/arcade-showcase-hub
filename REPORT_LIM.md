@@ -1,7 +1,8 @@
 # REPORT_LIM — «Scrivi sulla LIM» · report finale
 
-Data: 2 dicembre 2026 · Branch `feature/lim-messages` · Tutti i test riproducibili
-da `/home/user/hub` (vedi §6). Screenshot in `/home/user/qa-shots/`.
+Data: 2 dicembre 2026 · Branch `feature/lim-messages` + review `fix/lim-review-p1`
+· Tutti i test riproducibili da `/home/user/hub` (vedi §6). Screenshot in
+`/home/user/qa-shots/`.
 
 ---
 
@@ -25,13 +26,31 @@ da `/home/user/hub` (vedi §6). Screenshot in `/home/user/qa-shots/`.
 
 | Suite | Comando | Esito | Durata | Cosa copre |
 |---|---|---|---|---|
-| Unit | `npm run test:lim:unit` | **114/114** | ~2 s | crypto round-trip+tamper, filtro IT/EN, rate-limit, dedup, store cap, heartbeat, envelope malformati |
+| Unit | `npm run test:lim:unit` | **123/123** | ~2 s | crypto round-trip+tamper, filtro IT/EN, rate-limit, dedup, store cap, heartbeat, envelope malformati, **vettori RFC 5869 A.1/A.2/A.3**, **clock-offset ± (ACK `{why:clock,limTs}`)**, ts vincolato all'header AAD |
 | Integrazione | `npm run test:lim` | **26/26** | ~48 s | relay locali, invio→ACK, failover MQTT↔ntfy, dedup cross-trasporto, filtro/pausa/rate-limit live, XSS, persistenza chiave, diagnostica, reconnect |
 | Soak | `npm run test:lim:soak` | **13/13** | ~19 s | 2000 msg × 2 trasporti in 5.4 s: zero perdite, dedup esatto (dup=2000), DOM ≤40, store ≤100, seen ≤500, **heap piana 15.4 MB**, kill/restart relay → reconnect automatico |
 | E2E 30 PC | `npm run test:lim:e2e` | **13/13** | ~22 s | fase 1: 30 publisher MQTT concorrenti (60 msg simultanei); fase 2: 30 contesti Chromium reali (3 onde ×10) con ACK; 120 msg totali: zero perdite/dup, ordine per-PC, zero pageerror |
 | Firewall/443 | `npm run test:lim:fw` | **15/15** | ~14 s | fase A: MQTT su porta bloccata → failover automatico a ntfy, diagnostica Rosso/Verde; fase B: **ntfy.sh pubblico (443) da due origini diverse** (`localhost:8765` ↔ `127.0.0.1:8766`), 3/3 messaggi, latenza media **213 ms**, heartbeat LIM→PC osservato via SSE; fase C: grep percorso messaggio senza localhost/IP-LAN |
+| **Budget ntfy** (nuovo) | `npm run test:lim:budget` | **7/7** | ~9 s | mock con i limiti REALI di ntfy.sh (bucket+refill, 250/giorno, 30 SSE, SSE-drop): 429+`Retry-After` → `relay-saturated` senza retry infiniti; cap client → `relay-budget` prima di toccare il relay; SSE rotto → mai `offline`, invio comunque possibile; heartbeat solo-ntfy con budget ≥60 s |
 | Hub (regressione) | `npm test` | **50/50** | ~13 min | fase 1 invariata (slot, viewer 3D, pipeline): nessuna regressione |
 | Pipeline | `node scripts/sync_hub.mjs --validate` | exit 0 | ~1 s | `projects.config.js` valido |
+
+## 2-bis · La review (P1→P2→P3) in una tabella
+
+| Punto | Problema | Fix | Verifica |
+|---|---|---|---|
+| P1-1 | ntfy.sh ha tetti REALI per IP (60 req/bucket+1/5s, 250 msg/giorno, 30 SSE — verificati su server.yml/docs): un evento grande li saturava e il relay smetteva di rispondere senza preavviso | Budget client-side (`dailyMsgCap`/`hbReserve`/429+`Retry-After`→`exhaustedUntil`), hub publish-only su ntfy, polling budget-calcolato, mock con limiti veri | `test:lim:budget` 7/7 |
+| P1-2 | Orologi dei PC scolastici sfasati: messaggi scartati come «vecchi» o accettati col ts sbagliato | `clockOffset` stimato dall'heartbeat LIM, firma `ts+offset`, ACK `{why:clock,limTs}` → correzione+retry unico, finestre ±5 min | unit §8 (4 check) + receiver live |
+| P1-3 | PC con profilo resettato: la chiave evento (localStorage) spariva | `avvia_hub.bat` legge `event.key` accanto allo script → link con `#k=…`; `apri-hub.url`/`apri-lim.url` sul desktop | test lim 26/26 (chiave da URL) |
+| P1-4 | WebCrypto assente (http non-localhost, browser vecchi) → fallimenti muti | guard `crypto.subtle` in hub+LIM con messaggio chiaro; docs: secure context obbligatorio | fw fase C (grep), test lim |
+| P2-5 | `ts` dell'envelope non vincolato: un manomesso passava l'header | AAD = `{v,id,ts}` dell'header: manomissione → `bad-key` | unit §6/§9 |
+| P2-6 | HKDF non verificato contro standard | vettori RFC 5869 A.1/A.2/A.3 (PRK×3, OKM 42 byte, salt vuoto→32 zero) | unit §9 (5 check) |
+| P2-7 | Hub apriva TUTTI i trasporti insieme (connessioni verso i relay pubblici) | UN trasporto attivo, failover pigro su publish fallito/assenza ACK, `connect()` all'apertura | test lim + fw |
+| P2-8 | «HKDF nativo non supportato» dato per scontato | Verificato: `subtle.deriveKey` `{name:'HKDF'`} resta non supportato dai browser → HKDF a mano su HMAC nativo è la via portable (scelta motivata, non estetica) | nota docs |
+| P2-9 | Pannello admin su lavagna touch: 3 click e chiunque pausa/svuota | PIN (hash sha256, `set_admin_pin.mjs`), lock 10 min/5 tentativi, idle 60 s, Ctrl+Shift+A | test lim+fw (PIN 2468) |
+| P2-10 | `window.__LIM`/`__LIM_RECEIVER` esposti in produzione | hook solo con `?debug=1` | tutti i test usano `?debug=1` |
+| P3-11 | Config: finestre/stili obsoleti, commenti porte sbagliati | limiti nuovi (±5 min, globale 20/min, abuse 8/30s→60s, `ntfyHbMinMs`, `connectWaitMs`), blocco `admin`, commenti corretti, override solo `?debug=1` | config smoke |
+| P3-12 | Nessun test dei limiti | suite `test:lim:budget` + unit clock | — |
 
 ## 3 · Bug trovati dai test e corretti (il valore dei test)
 
@@ -53,6 +72,16 @@ da `/home/user/hub` (vedi §6). Screenshot in `/home/user/qa-shots/`.
 5. Tooling: aedes 1.x non accetta `ws` crudo (serve `websocket-stream`);
    il bundle mqtt.js vendorizzato in Node richiede `forceNativeWebSocket: true`
    (nei browser invariato); indice topic del mock ntfy (`parts[0]`).
+6. **SSE che moriva in silenzio** (trovato dai test budget/fw): `onRaw` del
+   client è async (apre la busta con WebCrypto) e un reject non gestito dentro
+   l'`onmessage` dell'EventSource uccideva il trasporto senza errori visibili
+   → `Promise.resolve(onRaw(...)).catch(...)` esplicito nel transport ntfy.
+7. **Heartbeat invisibile all'hub via ntfy**: la LIM pubblica `hb` solo via
+   MQTT (ntfy era publish-only) → con firewall l'hub non vedeva mai la LIM.
+   Ora l'hub ascolta `hb` via SSE ntfy (un solo topic, budget-guardato) e la
+   LIM pubblica l'heartbeat su ntfy solo se l'MQTT è giù, ≥60 s e `canSpend`.
+   Stato onesto intermedio: `limState()` = `unknown` (invio possibile, non
+   confermato) invece di «offline» falso o «online» non verificato.
 
 ## 4 · Evidence numeriche chiave
 
@@ -70,7 +99,13 @@ da `/home/user/hub` (vedi §6). Screenshot in `/home/user/qa-shots/`.
 
 - Chiave evento mai in chiaro sui relay, nei topic, negli URL inviati ai server
   (fragment `#k=`), nei log o nel codice committato (`event.key` gitignorato;
-  i link generati stanno in `lim-link-LOCAL.txt`, gitignorato).
+  i link generati stanno in `lim-link-LOCAL.txt` + `apri-*.url`, gitignorati).
+- Envelope con **AAD `{v,id,ts}`**: il timestamp è vincolato alla firma —
+  manomettere l'header senza la chiave → `bad-key` (verificato dai test).
+- Pannello admin LIM con **PIN** (hash sha256 in config, mai in chiaro),
+  lock dopo 5 tentativi, chiusura idle: la lavagna touch non è un pulsante
+  pubblico per pausa/svuotamento. PIN di default `2468` → **cambiarlo prima
+  dell'uso reale** (`node scripts/set_admin_pin.mjs <PIN>` + push).
 - AES-GCM: integrità garantita; envelope manomessi/chave sbagliata → scartati
   in silenzio (test unit: tamper → `bad-key`).
 - Anti-replay: dedup per `id` + finestra temporale `ts`; rate-limit per PC e globale.
@@ -84,9 +119,12 @@ da `/home/user/hub` (vedi §6). Screenshot in `/home/user/qa-shots/`.
 cd hub
 npx playwright install chromium        # una sola volta
 npm run test:lim:unit && npm run test:lim && npm run test:lim:soak
+npm run test:lim:budget                # limiti ntfy (relay locali, ~9 s)
 npm run test:lim:e2e && npm run test:lim:fw      # fw usa internet (4 POST a ntfy.sh)
 npm test                                          # regressione hub (13 min)
 ```
+
+Totale: **123+26+13+13+15+7+50 = 247 check**, tutti verdi.
 
 I test LIM avviano/fermano da soli i relay locali (`:8084`, `:8788`); prima di una
 nuova esecuzione uccidere eventuali relay residui su quelle porte.
