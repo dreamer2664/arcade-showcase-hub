@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Hub interattivo Open Day — Liceo Alfredo Casardi, Barletta",
+  "description": "Hub interattivo Open Day \u2014 Liceo Alfredo Casardi, Barletta",
   "scripts": {
     "dev": "node scripts/static-server.mjs 8765",
     "sync": "node scripts/sync_hub.mjs",
@@ -13,7 +13,8 @@
     "test:lim:unit": "node scripts/test_lim_unit.mjs",
     "test:lim:soak": "node scripts/test_lim_soak.mjs",
     "test:lim:e2e": "node scripts/test_lim_e2e.mjs",
-    "test:lim:fw": "node scripts/test_lim_firewall.mjs"
+    "test:lim:fw": "node scripts/test_lim_firewall.mjs",
+    "test:lim:budget": "node scripts/test_lim_budget.mjs"
   },
   "devDependencies": {
     "aedes": "^1.2.0",
