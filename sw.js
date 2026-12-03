@@ -26,6 +26,8 @@ const CORE = [
   'css/hub.css',
   'css/lim.css',
   'js/hub.js',
+  'js/avatars.generated.js',
+  'projects.config.js',
   'js/sw-reg.js',
   'js/lim/lim-filter.js',
   'js/lim/lim-crypto.js',
