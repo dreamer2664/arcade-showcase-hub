@@ -16,6 +16,8 @@
 
 import { analyze } from './lim-filter.js';
 import { createLimClient, readEventKey, readEventKeyFromUrl, getClientId, LS_LAST_SENT } from './lim-client.js';
+import { createTransport } from './lim-transport.js';
+import { deriveEvent, seal, open } from './lim-crypto.js';
 /* config unica: lim.config.js è uno script classico → window.getConfig */
 const getConfig = () => window.getConfig();
 
@@ -59,16 +61,19 @@ function renderStatus() {
   const c = state.client;
   s.classList.remove('online', 'offline', 'paused');
   if (!c || !c.keyPresent) {
-    txt.textContent = 'Questa pagina non ha la chiave dell\u2019evento: apri il link LIM o richiedi la chiave all\u2019organizzatore.';
+    txt.textContent = 'Link evento mancante: chiedi al team il link con #k=… (oppure usa avvia_hub.bat dalla chiavetta: legge event.key e apre il link giusto).';
     s.classList.add('offline');
     return;
   }
   if (c.isPaused()) {
     txt.textContent = 'La LIM è in pausa: gli invii riprenderanno tra poco.';
     s.classList.add('paused');
-  } else if (c.limOnline()) {
+  } else if (c.limState() === 'online') {
     txt.textContent = 'LIM collegata — puoi scrivere!';
     s.classList.add('online');
+  } else if (c.limState() === 'unknown') {
+    txt.textContent = 'Trasporto ntfy attivo: invio SENZA conferma (quel relay non permette l\u2019ACK).';
+    s.classList.add('paused');
   } else {
     txt.textContent = 'LIM non raggiungibile in questo momento… riprova fra qualche secondo.';
     s.classList.add('offline');
@@ -78,7 +83,7 @@ function renderStatus() {
 
 function canSendNow() {
   const c = state.client;
-  return !!c && !!c.keyPresent && c.limOnline() && !c.isPaused() && !state.sending && cooldownLeftMs() === 0;
+  return !!c && !!c.keyPresent && c.limState() !== 'offline' && !c.isPaused() && !state.sending && cooldownLeftMs() === 0;
 }
 function updateSendEnabled() {
   const btn = $('#limSend');
@@ -191,6 +196,16 @@ function build() {
   btn.addEventListener('click', send);
   panel.append(btn);
 
+  const netBtn = el('button', 'lim-nettest', 'TEST RETE');
+  netBtn.type = 'button';
+  netBtn.id = 'limNetTest';
+  netBtn.title = 'Verifica ogni trasporto fino alla LIM (latenza + semaforo) prima dell evento';
+  netBtn.addEventListener('click', runNetTest);
+  panel.append(netBtn);
+  const netPanel = el('div', 'lim-netpanel');
+  netPanel.id = 'limNetPanel';
+  panel.append(netPanel);
+
   const res = el('div', 'lim-result');
   res.id = 'limResult';
   panel.append(res);
@@ -226,6 +241,12 @@ async function openPanel() {
   state.open = true;
   $('#limOverlay').classList.add('open');
   setResult('', '');
+  /* WebCrypto serve per cifrare: manca su http non-localhost e su browser
+     vecchi → errore chiaro invece di un fallimento muto */
+  if (!(window.crypto && window.crypto.subtle)) {
+    setResult('err', 'WebCrypto non disponibile in questo browser/contesto: usa Chrome o Edge recenti, su https:// o su localhost.');
+    return;
+  }
 
   /* avvio il client: le connessioni si aprono SOLO ora.
      La chiave: URL (#k=…) → localStorage (initLimHub l'ha già salvata e
@@ -271,7 +292,7 @@ async function send() {
 
   if (!c || !c.keyPresent) { setResult('err', 'Chiave evento mancante: richiedi il link all\u2019organizzatore.'); return; }
   if (c.isPaused()) { setResult('err', 'La LIM è in pausa: riprova più tardi.'); return; }
-  if (!c.limOnline()) { setResult('err', 'LIM non raggiungibile: la LIM deve essere accesa e collegata alla rete.'); return; }
+  if (c.limState() === 'offline') { setResult('err', 'LIM non raggiungibile: la LIM deve essere accesa e collegata alla rete.'); return; }
   const left = cooldownLeftMs();
   if (left > 0) { setResult('err', `Ogni 30 secondi: attendi ancora ${Math.ceil(left / 1000)} s.`); startCountdown(); return; }
 
@@ -282,11 +303,24 @@ async function send() {
   const res = await c.publishMessage({ name: v.name, msg: v.msg, clientId: getClientId() });
   state.sending = false;
 
-  if (res.ok) {
+  if (res.ok && res.confirmed === false) {
+    stampCooldown();
+    setResult('ok', 'Inviato al relay: conferma non disponibile (modalità ntfy). Se compare sulla LIM, è arrivato.');
+    startCountdown();
+    const ta = $('#limMsg'); if (ta) { ta.value = ''; ta.dispatchEvent(new Event('input')); }
+  } else if (res.ok) {
     stampCooldown();
     setResult('ok', '✨ Apparso sulla LIM! ✨');
     startCountdown();
     const ta = $('#limMsg'); if (ta) { ta.value = ''; ta.dispatchEvent(new Event('input')); }
+  } else if (res.reason === 'relay-saturated' || res.reason === 'relay-budget') {
+    setResult('err', 'Il relay ntfy è saturo (limiti giornalieri per IP della scuola): riprova più tardi o su un altro trasporto.');
+  } else if (res.reason === 'clock') {
+    setResult('err', 'Orologio del PC sfasato oltre la finestra: ho corretto e ritentato una volta. Se il messaggio non compare, aggiorna l\u2019ora del PC.');
+  } else if (res.reason === 'duplicate') {
+    setResult('err', 'Testo già inviato poco fa: la LIM non ripete messaggi identici.');
+  } else if (res.reason === 'no-transport') {
+    setResult('err', 'Nessun trasporto raggiungibile: fai TEST RETE e avvisa chi di voi.');
   } else if (res.reason === 'filtered') {
     setResult('err', 'La LIM non ha potuto mostrare questo messaggio. Riprova in modo più semplice.');
   } else if (res.reason === 'ratelimit') {
@@ -299,6 +333,71 @@ async function send() {
     setResult('err', 'Non è riuscito: ' + res.reason + '. Riprova.');
   }
   updateSendEnabled();
+}
+
+/* ------------------------------------------------------- TEST RETE (probe) -- */
+/* Per OGNI trasporto del config: apertura temporanea in ascolto di 'probe',
+   publish sigillato, attesa della risposta della LIM sullo STESSO trasporto
+   (la LIM ascolta 'in'+'probe' su tutti). Semaforo + latenza per riga.
+   I trasporti sono aperti UNO ALLA VOLTA: nessuna raffica di connessioni. */
+async function runNetTest() {
+  const panel = $('#limNetPanel');
+  if (!panel) return;
+  const key = readEventKeyFromUrl() || readEventKey();
+  if (!key) { panel.textContent = 'Manca la chiave evento: niente test di rete.'; return; }
+  panel.textContent = 'Test in corso…';
+  let derived;
+  try { derived = await deriveEvent(key); }
+  catch (_) { panel.textContent = 'Chiave evento non valida.'; return; }
+  panel.innerHTML = '';
+  for (const spec of (cfg.transports || [])) {
+    const row = el('div', 'lim-netrow');
+    const light = el('span', 'light');
+    const nm = el('span', 'nm', spec.label || spec.id);
+    const ms = el('span', 'ms', '…');
+    row.append(light, nm, ms);
+    panel.append(row);
+    let done = false;
+    let resolveAck = null;
+    const t = createTransport(spec, {
+      topicId: derived.topicId,
+      cfg,
+      subscribe: ['probe'],
+      onRaw: async (k, text) => {
+        if (k !== 'probe' || done) return;
+        try {
+          const { envelope, payload } = await open(derived.aesKey, text);
+          if (payload && payload.probe === 1) { done = true; if (resolveAck) resolveAck(envelope); }
+        } catch (_) {}
+      },
+      onStatus: () => {},
+    });
+    try {
+      if (spec.kind === 'mqtt') {
+        const t0 = Date.now();
+        while (t.status() === 'connecting' && Date.now() - t0 < 3000) await new Promise((r) => setTimeout(r, 100));
+      }
+      const env = await seal(derived.aesKey, { probe: 1, ts: Date.now(), n: 'nettest', m: '', cl: 'nettest' });
+      const t0 = Date.now();
+      const got = new Promise((res2) => { resolveAck = res2; setTimeout(() => res2(null), 4000); });
+      await t.publish('probe', JSON.stringify(env));
+      const ackEnv = await got;
+      const lat = Date.now() - t0;
+      if (ackEnv && ackEnv.id === env.id) {
+        light.className = 'light ok';
+        ms.textContent = lat + ' ms';
+      } else {
+        light.className = 'light bad';
+        ms.textContent = t.status() === 'online' ? 'nessuna risposta LIM' : 'non raggiungibile';
+      }
+    } catch (_) {
+      light.className = 'light bad';
+      ms.textContent = 'errore di rete';
+    }
+    try { t.close(); } catch (_) {}
+  }
+  panel.append(el('div', 'lim-netnote',
+    'verde = messaggio andato e tornato dalla LIM · rosso = trasporto inutilizzabile da questo PC.'));
 }
 
 /* ---------------------------------------------------------------- avvio ---- */
@@ -326,8 +425,8 @@ export async function initLimHub() {
 }
 export { openPanel };
 
-/* API di test (usata dagli harness Playwright) */
-window.__LIM = {
+/* API di test (usata dagli harness Playwright): SOLO con ?debug=1 */
+if (window.limDebugEnabled && window.limDebugEnabled()) window.__LIM = {
   open: openPanel,
   close: closePanel,
   isOpen: () => state.open,
