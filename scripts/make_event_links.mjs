@@ -51,6 +51,11 @@ const local = `${LOCAL_BASE}lim.html#k=${key}`;
 const hubWithKey = `${LOCAL_BASE}index.html#k=${key}`;
 const hubPagesWithKey = `${PAGES_BASE}index.html#k=${key}`;
 
+/* scorciatoie .url da trascinare sul desktop: contengono la chiave come il
+   link testuale (gitignorate: apri-*.url) */
+writeFileSync(join(ROOT, 'apri-hub.url'), '[InternetShortcut]\r\nURL=' + hubPagesWithKey + '\r\n', 'utf8');
+writeFileSync(join(ROOT, 'apri-lim.url'), '[InternetShortcut]\r\nURL=' + pages + '\r\n', 'utf8');
+
 writeFileSync(LINKS_FILE, [
   `# LINK LIM — evento del ${today}  (generati da scripts/make_event_links.mjs)`,
   '# NON committare e NON pubblicare: contengono la chiave dell\'evento.',
@@ -74,5 +79,6 @@ console.log('  ▶ PC LABORATORIO (i visitor scrivono da qui):');
 console.log(`      ${hubWithKey}`);
 console.log(`      (Pages, senza server locale: ${hubPagesWithKey})`);
 console.log('');
-console.log('  ▶ Salvati anche in: event.key + lim-link-LOCAL.txt (gitignorati)');
+console.log('  ▶ Salvati anche in: event.key + lim-link-LOCAL.txt + apri-hub.url/apri-lim.url (gitignorati)');
+console.log('    (avvia_hub.bat legge event.key se è accanto allo script: chiavetta = funziona)');
 console.log('');

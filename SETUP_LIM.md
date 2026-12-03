@@ -1,5 +1,10 @@
 # SETUP_LIM — «Scrivi sulla LIM» · guida completa
 
+> **PC senza account admin?** Esiste la guida dedicata **`SETUP_SENZA_ADMIN.md`**
+> (account studente, zero UAC/firewall/installazioni, chiave senza tool,
+> checklist manuale): il sistema è progettato per funzionare anche così —
+> percorso primario = GitHub Pages nel browser già presente.
+
 Funzione **LIM** (Large Interactive Monitor): i PC del laboratorio permettono ai
 visitatori di scrivere un messaggio che appare, cifrato e filtrato, sulla LIM
 dell'aula (proiettore/fullscreen). Zero accounts, zero installazioni sui PC,
@@ -25,6 +30,11 @@ chiave evento monouso per ogni evento.
   rate-limit per PC (30 s), pause dall'admin, dedup esatto.
 - **Consegna con ACK**: l'hub ritenta su un altro trasporto finché la LIM non
   conferma; senza conferma l'utente vede un errore onesto, mai un falso «inviato».
+  Su ntfy (publish-only) l'esito onesto è «inviato al relay: conferma non
+  disponibile» — l'MQTT è l'unico trasporto con ACK vero.
+- **Orologio dei PC**: la LIM stima l'offset del PC dall'heartbeat e i PC
+  firmano con l'ora stimata della LIM; se lo sfasamento è troppo grande la LIM
+  risponde «clock» e il PC corregge e ritenta una volta (vedi §3).
 
 ---
 
@@ -72,11 +82,26 @@ Lo script stampa i link pronti da copiare (esempio):
 > `lim.html` e `index.html` sono 100% statici. Il server locale serve solo per
 > prove offline (§4).
 
-### Pannello admin LIM (nascosto)
+### Pannello admin LIM (nascosto + PROTETTO da PIN)
 
-Tripla click sul contatore messaggi in basso a sinistra → pannello admin:
-**DIAGNOSTICA RELAY** (ping a ogni trasporto, ~5 s), **PAUSA** (blocca ricezione
-con messaggio gentile ai PC), statistiche. `Esc` chiude.
+Tripla click sul contatore messaggi in basso a sinistra (oppure **Ctrl+Shift+A**)
+→ richiesta **PIN** (4-6 cifre) → pannello admin: **DIAGNOSTICA RELAY** (ping a
+ogni trasporto, ~5 s), **PAUSA** (blocca ricezione con messaggio gentile ai PC),
+statistiche. Il pannello si chiude da solo dopo 60 s di inattività; 5 tentativi
+PIN errati lo bloccano per 10 minuti.
+
+> **PIN di default: `2468`** (hash sha256 in `lim.config.js`, mai in chiaro).
+> **Cambialo prima dell'uso reale**: `node scripts/set_admin_pin.mjs <TUO-PIN>`
+> e pusha (il sito è statico: vale al prossimo deploy).
+
+### Limite ntfy.sh: cosa aspettarsi (verificato sui server/docs ufficiali)
+
+ntfy.sh limita **per IP** (la scuola condivide un solo IP): 60 richieste a
+bucket + 1 ogni 5 s, **250 messaggi/giorno**, 30 sottoscrizioni SSE. Il codice
+rispetta questi tetti client-side (budget, 429 → «relay saturo, riprova più
+tardi») e la LIM ascolta solo l'heartbeat (1 topic SSE, ≥60 s di intervallo).
+Con molti PC contemporaneamente l'MQTT è la via normale; ntfy è la rete di
+sicurezza del 443, non un canale per milioni di messaggi.
 
 ## 3 · Firewall scolastico: cosa succede e piano B
 
@@ -109,10 +134,12 @@ già questi relay per simulare il firewall.)*
 ```bash
 npm run dev               # server statico su http://localhost:8765 (hub + LIM)
 
-npm run test:lim:unit     # 114 check unitari: crypto, filtro, rate-limit, dedup, store
+npm run test:lim:unit     # 123 check unitari: crypto (incl. vettori RFC 5869), filtro,
+                          #   rate-limit, dedup, store, clock-offset, ts vincolato AAD
 npm run test:lim          # 26 test integrazione Playwright: relay locali, ACK, failover,
-                          #   rate-limit, filtro, pausa, admin, diagnostica, reconnect
+                          #   rate-limit, filtro, pausa, admin+PIN, diagnostica, reconnect
 npm run test:lim:soak     # 13 check: 2000 msg × 2 trasporti, memoria piana, kill/restart relay
+npm run test:lim:budget   # 7 check: limiti ntfy veri (429+Retry-After, cap client, SSE rotto)
 npm run test:lim:e2e      # 13 check: 30 publisher concorrenti + 30 contesti browser reali
 npm run test:lim:fw       # 15 check: firewall simulato + 443 REALE (ntfy.sh) + 2 origini
                           #   (usa internet: 4 POST pubblici, traffico leggerissimo)
@@ -140,14 +167,18 @@ lim.config.js             config unica (trasporti, limiti, filtro) — script cl
 vendor/mqtt/              bundle mqtt.js per il browser (nessun CDN a runtime)
 scripts/local-mqtt-relay.mjs / local-ntfy-relay.mjs   relay LAN per test/piano B
 scripts/make_event_links.mjs                         genatore chiave+link evento
-event.key, lim-link-LOCAL.txt                         gitignorati (chiavi evento)
+event.key, lim-link-LOCAL.txt, apri-*.url             gitignorati (chiavi evento)
+scripts/set_admin_pin.mjs              imposta il PIN del pannello admin (solo hash)
 ```
 
 ## 6 · Sicurezza (in breve)
 
 - Chiave evento 128 bit CSPRNG; da essa derivati separati per topic e cifratura.
 - Envelope `{v, id, ts, c}` con `c = nonce || AES-GCM ciphertext`: integrità
-  garantita (GCM), replay rilevato dal dedup `id`, clock fuori finestra scartato.
+  garantita (GCM) e **`{v,id,ts}` vincolati all'header AAD** (manomettere il
+  ts senza la chiave → `bad-key`), replay rilevato dal dedup `id`, clock fuori
+  finestra (±5 min) scartato con risposta «clock» che permite al PC di
+  correggersi.
 - La chiave non compare mai in topic, URL inviati ai server, log o storage remoto;
   il fragment `#k=…` non lascia il browser.
 - Rate-limit per PC (30 s) e globale; store LIM capped (100 messaggi mostrati,

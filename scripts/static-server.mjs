@@ -68,7 +68,11 @@ export function startServer(port = PORT, root = ROOT) {
       });
     });
   });
-  return new Promise((resolve) => server.listen(port, '0.0.0.0', () => resolve(server)));
+  /* ADMIN-FREE: bind SOLO su 127.0.0.1. Un listen() senza host (o su 0.0.0.0)
+     apre tutte le interfacce e su Windows fa comparire il prompt del Firewall
+     che richiede la password dell'amministratore — qui non c'è. Il server è
+     solo per lo stesso PC: il percorso primario è GitHub Pages nel browser. */
+  return new Promise((resolve) => server.listen(port, '127.0.0.1', () => resolve(server)));
 }
 
 /* avvio diretto: node scripts/static-server.mjs */

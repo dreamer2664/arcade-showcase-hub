@@ -17,11 +17,22 @@
    ========================================================================== */
 
 import { createReceiver, LS_STORE } from './lim-receiver.js';
+import { readEventKey, readEventKeyFromUrl } from './lim-client.js';
 /* config unica: lim.config.js è uno script classico → window.getConfig */
 const getConfig = () => window.getConfig();
 
 const cfg = getConfig();
 const $ = (sel) => document.querySelector(sel);
+
+/* WebCrypto assente (http non-localhost, browser vecchi): niente cifratura è
+   possibile → messaggio chiaro invece di una LIM muta */
+if (!(window.crypto && window.crypto.subtle)) {
+  const warn = document.createElement('div');
+  warn.style.cssText = 'position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#000c;color:#ffd479;font-family:monospace;font-size:14px;padding:24px;text-align:center;z-index:9999';
+  warn.textContent = 'WebCrypto non disponibile in questo browser/contesto: usa Chrome o Edge recenti, su https:// o su localhost.';
+  document.addEventListener('DOMContentLoaded', () => document.body.append(warn));
+  if (document.body) document.body.append(warn);
+}
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
 /* --------------------------------------------------------------- stato DOM -- */
@@ -55,7 +66,8 @@ receiver.start().then(() => {
   renderConn();
   renderCount();
 });
-window.__LIM_RECEIVER = receiver;   // hook per i test automatici
+/* hook di test: SOLO con ?debug=1 (in produzione nessun gancio globale) */
+if (window.limDebugEnabled && window.limDebugEnabled()) window.__LIM_RECEIVER = receiver;
 
 function readKeyFromUrl() {
   try {
@@ -137,7 +149,14 @@ function renderConn() {
   connDot.title = anyOnline
     ? 'Connesso ai relay: ' + Object.entries(st).filter(([, s]) => s === 'online').map(([id]) => id).join(', ')
     : 'Nessun relay raggiungibile — riprova automaticamente';
-  $('#limPaused').classList.toggle('show', receiver.isPaused());
+  const paused = receiver.isPaused();
+  const pl = $('#limPaused');
+  pl.classList.toggle('show', paused);
+  if (paused) {
+    pl.textContent = (receiver.pausedBy && receiver.pausedBy() === 'abuse')
+      ? 'PAUSA AUTOMATICA: troppi messaggi rifiutati — la LIM riprende tra poco'
+      : 'LIM IN PAUSA';
+  }
 }
 
 /* --------------------------------------------------------- admin (nascosto) */
@@ -146,16 +165,141 @@ countEl.addEventListener('click', () => {
   adminClicks++;
   clearTimeout(adminClickTimer);
   adminClickTimer = setTimeout(() => { adminClicks = 0; }, 1200);
-  if (adminClicks >= 3) { adminClicks = 0; toggleAdmin(); }
+  if (adminClicks >= 3) { adminClicks = 0; requestAdmin(); }
 });
 
-function toggleAdmin() {
-  const adm = $('#limAdmin');
-  const open = !adm.classList.contains('open');
-  adm.classList.toggle('open', open);
-  if (open) { renderAdminList(); renderAdminStats(); }
-  else $('#diagPanel').classList.remove('show');
+/* Pannello admin PROTETTO: la LIM è una lavagna TOUCH, tre click non devono
+   bastare per pausare/svuotare. PIN 4-6 cifre (hash sha256 in config),
+   blocco dopo maxAttempts tentativi, chiusura dopo idleMs di inattività,
+   scorciatoia da tastiera Ctrl+Shift+A oltre al gesto. */
+const ADMIN = cfg.admin || {};
+let adminAttempts = 0;
+let adminIdleTimer = null;
+let adminIdleStop = null;
+
+function adminLockedUntil() {
+  try { return parseInt(sessionStorage.getItem('lim.adminLockUntil') || '0', 10); } catch (_) { return 0; }
 }
+function lockAdmin() {
+  try { sessionStorage.setItem('lim.adminLockUntil', String(Date.now() + (ADMIN.lockMs || 600000))); } catch (_) {}
+}
+function sha256Hex(str) {
+  return crypto.subtle.digest('SHA-256', new TextEncoder().encode('lim-admin-v1' + str))
+    .then((b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join(''));
+}
+function ensurePinDialog() {
+  let dlg = $('#limPin');
+  if (dlg) return dlg;
+  dlg = document.createElement('div');
+  dlg.id = 'limPin';
+  dlg.className = 'lim-pin';
+  const box = document.createElement('div');
+  box.className = 'lim-pin-box';
+  const h = document.createElement('div');
+  h.className = 'lim-pin-title';
+  h.textContent = 'PIN AMMINISTRAZIONE LIM';
+  const inp = document.createElement('input');
+  inp.id = 'limPinInput';
+  inp.type = 'password';
+  inp.inputMode = 'numeric';
+  inp.maxLength = 6;
+  inp.autocomplete = 'off';
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.textContent = 'ENTRA';
+  btn.addEventListener('click', submitPin);
+  inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') submitPin(); });
+  const err = document.createElement('div');
+  err.id = 'limPinErr';
+  err.className = 'lim-pin-err';
+  box.append(h, inp, btn, err);
+  dlg.append(box);
+  document.body.append(dlg);
+  return dlg;
+}
+function showAdminNotice(text) {
+  const adm = $('#limAdmin');
+  adm.classList.add('open');
+  let n = $('#admNotice');
+  if (!n) {
+    n = document.createElement('div');
+    n.id = 'admNotice';
+    n.style.cssText = 'font-family:var(--mono-font);font-size:11px;color:var(--gold);padding:6px';
+    adm.prepend(n);
+  }
+  n.textContent = text;
+  setTimeout(() => { n.textContent = ''; closeAdmin(); }, 4000);
+}
+function requestAdmin() {
+  const adm = $('#limAdmin');
+  if (adm.classList.contains('open')) { closeAdmin(); return; }
+  if (Date.now() < adminLockedUntil()) {
+    const mins = Math.max(1, Math.ceil((adminLockedUntil() - Date.now()) / 60000));
+    showAdminNotice('Pannello bloccato dopo troppi tentativi: riprova tra ' + mins + ' min.');
+    return;
+  }
+  if (!ADMIN.pinHash) {
+    showAdminNotice('PIN non configurato: node scripts/set_admin_pin.mjs <PIN> e ripubblica il sito.');
+    return;
+  }
+  const dlg = ensurePinDialog();
+  dlg.classList.add('show');
+  const inp = $('#limPinInput');
+  inp.value = '';
+  $('#limPinErr').textContent = '';
+  setTimeout(() => inp.focus(), 50);
+}
+async function submitPin() {
+  const val = ($('#limPinInput').value || '').trim();
+  const hex = await sha256Hex(val);
+  if (ADMIN.pinHash && hex === String(ADMIN.pinHash).toLowerCase()) {
+    adminAttempts = 0;
+    $('#limPin').classList.remove('show');
+    openAdminPanel();
+  } else {
+    adminAttempts++;
+    if (adminAttempts >= (ADMIN.maxAttempts || 5)) {
+      lockAdmin();
+      $('#limPin').classList.remove('show');
+      showAdminNotice('Troppi tentativi errati: pannello bloccato per 10 minuti.');
+    } else {
+      $('#limPinErr').textContent = 'PIN errato (' + adminAttempts + '/' + (ADMIN.maxAttempts || 5) + ')';
+    }
+  }
+}
+function openAdminPanel() {
+  const adm = $('#limAdmin');
+  adm.classList.add('open');
+  renderAdminList();
+  renderAdminStats();
+  fillAdminKey();
+  const idleMs = ADMIN.idleMs || 60000;
+  const reset = () => {
+    if (adminIdleTimer) clearTimeout(adminIdleTimer);
+    adminIdleTimer = setTimeout(closeAdmin, idleMs);
+  };
+  const onAct = () => reset();
+  document.addEventListener('pointerdown', onAct);
+  document.addEventListener('keydown', onAct);
+  adminIdleStop = () => {
+    document.removeEventListener('pointerdown', onAct);
+    document.removeEventListener('keydown', onAct);
+    if (adminIdleTimer) { clearTimeout(adminIdleTimer); adminIdleTimer = null; }
+  };
+  reset();
+}
+function closeAdmin() {
+  const adm = $('#limAdmin');
+  adm.classList.remove('open');
+  $('#diagPanel').classList.remove('show');
+  if (adminIdleStop) { adminIdleStop(); adminIdleStop = null; }
+}
+function toggleAdmin() { requestAdmin(); }
+
+/* scorciatoia da tastiera oltre al triple-click */
+document.addEventListener('keydown', (e) => {
+  if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) { requestAdmin(); e.preventDefault(); }
+});
 
 function renderAdminList() {
   const list = $('#admList');
@@ -209,7 +353,41 @@ function renderAdminStats() {
   $('#admStats').textContent =
     `ricevuti ${s.received} · mostrati ${s.displayed} · scartati (crypto/freschi/forma) ` +
     `${s.badFormat + s.stale + s.badShape} · filtro ${s.filtered} · rate-limit ${s.ratelimited} · ` +
-    `duplicati ${s.dup} · ack ${s.ackSent} · hb ${s.hbSent}`;
+    `duplicati ${s.dup} · ack ${s.ackSent} (saltati ntfy ${s.ackSkipped || 0}) · hb ${s.hbSent}`;
+  renderBudget();
+}
+
+/* BUDGET LOOP in tempo reale (1 loop = messaggio che completa il ciclo
+   PC→LIM). Barre + avviso sotto il 25% + riserva emergenza ntfy.
+   Modello completo: scripts/loop_budget.mjs + REPORT_LOOP_BUDGET.md. */
+function renderBudget() {
+  const box = $('#admBudget');
+  if (!box || typeof receiver.budgetInfo !== 'function') return;
+  const b = receiver.budgetInfo();
+  const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const rows = [];
+  const perTr = Object.entries(b.loopsBy).map(([k, v]) => `${esc(k)}: ${v}`).join(' · ') || '—';
+  rows.push(`<div class="budget-row"><b>Loop completati (LIM): ${b.loops}</b> — per trasporto: ${perTr}</div>`);
+  if (b.ntfy) {
+    const u = b.ntfy;
+    const pct = Math.min(100, Math.round((u.dayCount / Math.max(1, u.cap)) * 100));
+    const leftFrac = (u.cap - u.dayCount) / Math.max(1, u.cap);
+    const leftLoops = Math.max(0, Math.floor(u.cap - u.dayCount - u.reserve));
+    const cls = leftFrac < 0.25 ? 'crit' : (leftFrac < 0.5 ? 'warn' : '');
+    rows.push(`<div class="budget-row">ntfy oggi: <b>${u.dayCount}/${u.cap}</b> msg
+      <div class="budget-bar"><div class="budget-fill ${cls}" style="width:${pct}%"></div></div>
+      loop restanti (cap−riserva): ~${leftLoops} · riserva emergenza: ${b.reserveLoops} loop — usabile solo con MQTT giù</div>`);
+    if (leftFrac < 0.25) {
+      rows.push('<div class="budget-warn">⚠ BUDGET NTFY SOTTO IL 25%: heartbeat allargato a 5 min; i trasporti principali (MQTT) non consumano quota ntfy</div>');
+    }
+  } else {
+    rows.push('<div class="budget-row">ntfy: assente dal config</div>');
+  }
+  const gPct = Math.min(100, Math.round((b.recentAccepts / Math.max(1, b.globalPerMin)) * 100));
+  rows.push(`<div class="budget-row">rate-limit interno: <b>${b.recentAccepts}/${b.globalPerMin}</b> accettati nell'ultimo minuto
+    <div class="budget-bar"><div class="budget-fill ${gPct >= 90 ? 'crit' : gPct >= 70 ? 'warn' : ''}" style="width:${gPct}%"></div></div></div>`);
+  rows.push(`<div class="budget-note">MQTT: quote dei broker pubblici NON documentate → limite vincolante = quelli interni (globalPerMin). 1 loop = publish→accettato→mostrato→ACK; su ntfy publish-only l\'esito è «inviato, conferma non disponibile» (ACK saltati: ${b.ackSkipped}).</div>`);
+  box.innerHTML = rows.join('');
 }
 
 $('#admPause').addEventListener('click', () => {
@@ -225,6 +403,49 @@ $('#admClear').addEventListener('click', () => {
 });
 $('#admClose').addEventListener('click', toggleAdmin);
 $('#admDiag').addEventListener('click', () => runDiagnostics());
+
+/* --------------------- chiave evento nel pannello admin (PIN) --------------
+   Il team può così copiare la chiave / scaricare i .url anche se chiavetta,
+   .url e link sono bloccati: nessun tool, nessun privilegio. */
+function currentKey() { return readEventKeyFromUrl() || readEventKey() || ''; }
+function fillAdminKey() {
+  const v = $('#admKeyValue');
+  if (!v) return;
+  const k = currentKey();
+  v.textContent = k || '(chiave assente: apri la LIM con il link #k=… e riprova)';
+}
+function downloadUrlFile(name, url) {
+  /* [InternetShortcut] = file .url nativo Windows: niente admin, niente
+     installazione — si copia su Desktop/USB e fa doppio click */
+  const blob = new Blob(['[InternetShortcut]\r\nURL=' + url + '\r\n'], { type: 'application/internet-shortcut' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.append(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+}
+function dirUrl() { return location.origin + location.pathname.replace(/[^/]*$/, ''); }
+$('#admKeyCopy')?.addEventListener('click', async () => {
+  const k = currentKey();
+  if (!k) return;
+  try {
+    await navigator.clipboard.writeText(k);
+    const b = $('#admKeyCopy'); b.textContent = 'COPIATA ✓'; setTimeout(() => { b.textContent = 'COPIA'; }, 1500);
+  } catch (_) {
+    /* clipboard bloccata (contesto non sicuro): la chiave è già selezionabile
+       (user-select: all) → Ctrl+C manuale */
+    const b = $('#admKeyCopy'); b.textContent = 'Seleziona e Ctrl+C'; setTimeout(() => { b.textContent = 'COPIA'; }, 2500);
+  }
+});
+$('#admKeyUrlHub')?.addEventListener('click', () => {
+  const k = currentKey();
+  if (k) downloadUrlFile('apri-hub.url', `${dirUrl()}index.html#k=${k}`);
+});
+$('#admKeyUrlLim')?.addEventListener('click', () => {
+  const k = currentKey();
+  if (k) downloadUrlFile('apri-lim.url', `${dirUrl()}lim.html#k=${k}`);
+});
 
 /* ------------------------------------------------------------- video / USB -- */
 function tryVideo() {
@@ -324,18 +545,48 @@ setInterval(() => {
   chIdx = (chIdx + 1) % 3;
 }, 2600);
 
-/* ------------------------------------------------------------ wake lock ---- */
+/* ------------------------------------------------------------ wake lock ----
+   Schermo acceso SOLO da pagina (i PC scuola sono account studente: niente
+   impostazioni di alimentazione, niente installazioni):
+     1. Wake Lock API (Chrome/Edge/Firefox recenti, secure context);
+     2. fallback «NoSleep»: video muto in loop (assets/lim/nosleep.mp4, ~3 KB,
+        vendorizzato nel repo — la chiavetta USB può essere bloccata): un
+        video in riproduzione tiene lo schermo acceso senza toccare nulla di
+        sistema. Il video LIM invece resta assets/lim/video.mp4 nel repo. */
+let nosleepEl = null;
+let visListenerAdded = false;
+function nosleepFallback() {
+  if (nosleepEl) return;
+  nosleepEl = document.createElement('video');
+  nosleepEl.src = 'assets/lim/nosleep.mp4';
+  nosleepEl.muted = true;
+  nosleepEl.loop = true;
+  nosleepEl.setAttribute('playsinline', '');
+  nosleepEl.setAttribute('aria-hidden', 'true');
+  nosleepEl.style.cssText = 'position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:0.01;pointer-events:none;z-index:-1';
+  document.body.append(nosleepEl);
+  nosleepEl.play().catch(() => { /* autoplay bloccato: riprova alla 1ª interazione */ });
+}
 async function keepAwake() {
-  try {
-    if ('wakeLock' in navigator) {
+  if ('wakeLock' in navigator) {
+    try {
       await navigator.wakeLock.request('screen');
-      document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible') keepAwake();
-      });
-    }
-  } catch (_) { /* non disponibile: non è critico */ }
+      if (!visListenerAdded) {
+        visListenerAdded = true;
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') keepAwake();
+        });
+      }
+      return;                                   // Wake Lock ok: niente video
+    } catch (_) { /* negato/non supportato → fallback video */ }
+  }
+  nosleepFallback();
 }
 keepAwake();
+/* autoplay bloccato: al primo click/tasto il video NoSleep riparte */
+['pointerdown', 'keydown'].forEach((ev) => window.addEventListener(ev, () => {
+  if (nosleepEl && nosleepEl.paused) nosleepEl.play().catch(() => {});
+}, { once: true, passive: true }));
 
 /* ----------------------------------------------------- cursore idle 3 s ---- */
 let idleTimer = null;
@@ -352,8 +603,8 @@ window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && $('#limAdmin').classList.contains('open')) toggleAdmin();
 });
 
-/* hook di test */
-window.__LIM = {
+/* hook di test: SOLO con ?debug=1 */
+if (window.limDebugEnabled && window.limDebugEnabled()) window.__LIM = {
   receiver,
   toggleAdmin,
   runDiagnostics,

@@ -68,7 +68,7 @@ async function main() {
   const limErrors = [];
   lim.on('pageerror', (e) => limErrors.push(String(e)));
   await lim.addInitScript(OVERRIDE);
-  await lim.goto(`${HUB}/lim.html#k=${KEY}`, { waitUntil: 'domcontentloaded' });
+  await lim.goto(`${HUB}/lim.html?debug=1#k=${KEY}`, { waitUntil: 'domcontentloaded' });
   await lim.waitForTimeout(1000);
   const limReady = await lim.evaluate(() => !!window.__LIM_RECEIVER?.state?.keyPresent);
   ok('E2E: LIM pronta', limReady);
@@ -141,7 +141,7 @@ async function main() {
     page.on('pageerror', (e) => errs.push(String(e)));
     try {
       await page.addInitScript(OVERRIDE);
-      await page.goto(`${HUB}/index.html#k=${KEY}`, { waitUntil: 'domcontentloaded' });
+      await page.goto(`${HUB}/index.html?debug=1#k=${KEY}`, { waitUntil: 'domcontentloaded' });
       await page.waitForSelector('#limLaunch', { timeout: 20000 });
       await page.click('#limLaunch');
       await page.waitForFunction(() => window.__LIM?.client?.keyPresent === true, null, { timeout: 20000 });

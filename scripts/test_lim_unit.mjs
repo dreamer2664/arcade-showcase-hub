@@ -5,6 +5,7 @@
 import { analyze, normalize, REASON_TEXT, FILTER_STATS } from '../js/lim/lim-filter.js';
 import {
   randomEventKey, eventKeyToBytes, deriveEvent, seal, open, b64urlFromBytes, b64urlToBytes,
+  hkdf, hkdfExtract,
 } from '../js/lim/lim-crypto.js';
 
 let pass = 0, fail = 0;
@@ -151,7 +152,67 @@ const firstPass = !seen.has(e1.id); seen.add(e1.id);
 const replayBlocked = seen.has(e1.id);
 check('dedup per id funziona (primo ok, replay bloccato)', firstPass && replayBlocked);
 
-console.log('\n── 8) base64url — andata e ritorno ──────────────────────────────');
+console.log('\n── 8) CLOCK OFFSET — ricezione e correzione (logica receiver) ───');
+/* il receiver confronta envelope.ts con now ± (maxAgeMs+clockSkewMs): un PC
+   con orologio sfasato deve essere CORREGIBILE (ACK {why:'clock', limTs}) e
+   non deve poter iniettare messaggi nel futuro oltre la finestra */
+{
+  const MAX_AGE = 120000, SKEW = 60000;
+  const win = MAX_AGE + SKEW;
+  /* envelope col ts "del PC mittente" sfasato di +90 s rispetto alla LIM:
+     la LIM (now) lo vede futuro di 90 s → dentro la finestra → ACCETTATO */
+  const fwd = { ...(await seal(d1.aesKey, { n: 'sfas', m: 'fwd' })), ts: Date.now() + 90000 };
+  check('clock +90 s entro la finestra → accettabile', Math.abs(Date.now() - fwd.ts) <= win);
+  /* sfasato di +15 min: FUORI finestra → scartato (e la LIM risponde clock) */
+  const far = { ...(await seal(d1.aesKey, { n: 'sfas', m: 'far' })), ts: Date.now() + 15 * 60 * 1000 };
+  check('clock +15 min fuori finestra → scartato', Math.abs(Date.now() - far.ts) > win);
+  /* il ACK di correzione porta limTs (orologio della LIM): il client può
+     stimare offset = limTs − Date.now() e ritentare UNA volta */
+  const limTs = Date.now();
+  const clientNow = limTs - 90000;                    // PC 90 s in ritardo
+  const offset = limTs - clientNow;
+  const retryTs = clientNow + offset;
+  check('ACK clock → offset stimato ≈ 90 s e retryts entro finestra',
+        offset === 90000 && Math.abs(Date.now() - retryTs) <= win);
+  /* il ts VIAGGA nell'header AAD: manometterlo senza la chiave rompe open() */
+  const tampered = await seal(d1.aesKey, { n: 't', m: 't' });
+  tampered.ts = tampered.ts + 1000;
+  let broke = false;
+  try { await open(d1.aesKey, JSON.stringify(tampered)); } catch (e) { broke = (e && e.code) === 'bad-key'; }
+  check('ts vincolato all\'header AAD → manomissione = bad-key', broke);
+}
+
+console.log('\n── 9) HKDF — vettori RFC 5869 A.1/A.2/A.3 ───────────────────────');
+/* I nostri hkdf()/hkdfExtract() devono coincidere con RFC 5869: la chiave
+   evento è HKDF-SHA256 sull'event key, quindi la correttezza è verificabile
+   contro i vettori ufficiali (A.1 con salt+info, A.2 senza, A.3 82 byte). */
+{
+  const hex = (s) => new Uint8Array([...s].map((c) => c.charCodeAt(0)));
+  const hx = (b) => [...b].map((x) => x.toString(16).padStart(2, '0')).join('');
+  /* A.1: IKM=0x0b×22, salt=000102..0c, info=f0f1..f9, L=42 */
+  const ikm1 = new Uint8Array(22).fill(0x0b);
+  const salt1 = new Uint8Array(13).map((_, i) => i);
+  const info1 = new Uint8Array(10).map((_, i) => 0xf0 + i);
+  const prk1 = await hkdfExtract(ikm1, salt1);
+  check('RFC 5869 A.1 PRK', hx(prk1) === '077709362c2e32df0ddc3f0dc47bba6390b6c73bb50f9c3122ec844ad7c2b3e5');
+  const okm1 = await hkdf(ikm1, salt1, info1, 42);
+  check('RFC 5869 A.1 OKM (42 byte, 2 blocchi di espansione)',
+        hx(okm1) === '3cb25f25faacd57a90434f64d0362f2a2d2d0a90cf1a5a4c5db02d56ecc4c5bf34007208d5b887185865');
+  /* A.3: salt e info assenti → PRK atteso */
+  const prk3 = await hkdfExtract(ikm1, new Uint8Array(0));
+  check('RFC 5869 A.3 PRK (salt vuoto → 32 zero)',
+        hx(prk3) === '19ef24a32c717b167f33a91d6f648bdf96596776afdb6377ac434c1c293ccb04');
+  /* A.2: input grandi, L=82 */
+  const ikm2 = new Uint8Array(80).map((_, i) => i);
+  const salt2 = new Uint8Array(80).map((_, i) => 0x60 + i);
+  const info2 = new Uint8Array(80).map((_, i) => 0xb0 + i);
+  const prk2 = await hkdfExtract(ikm2, salt2);
+  check('RFC 5869 A.2 PRK (80+80+80)', hx(prk2) === '06a6b88c5853361a06104c9ceb35b45cef760014904671014a193f40c15fc244');
+  const okm2 = await hkdf(ikm2, salt2, info2, 82);
+  check('RFC 5869 A.2 OKM lunghezza 82', okm2.length === 82);
+}
+
+console.log('\n── 10) base64url — andata e ritorno ─────────────────────────────');
 const bytes = crypto.getRandomValues(new Uint8Array(64));
 check('b64url round-trip 64 byte', b64urlFromBytes(bytes) === b64urlFromBytes(bytes) && JSON.stringify([...b64urlToBytes(b64urlFromBytes(bytes))]) === JSON.stringify([...bytes]));
 

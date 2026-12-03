@@ -6,7 +6,12 @@
 # ============================================================================
 $ErrorActionPreference = 'Stop'
 $Root    = $PSScriptRoot
-$Prefixes = @('http://localhost:8765/', 'http://127.0.0.1:8765/')
+# porta da env (default 8765): i test/audit la usano per verificare il bind
+$Port    = if ($env:HUB_PORT) { $env:HUB_PORT } else { '8765' }
+# ADMIN-FREE: solo prefissi localhost/127.0.0.1 → NESSUN prompt UAC/firewall.
+# I prefissi 'http://+:8765/' o 'http://*:8765/' richiedono l'amministratore:
+# VIETATI qui (l'account della scuola non ha la password admin).
+$Prefixes = @("http://localhost:$Port/", "http://127.0.0.1:$Port/")
 
 $Mime = @{
   '.html'='text/html; charset=utf-8'; '.htm'='text/html; charset=utf-8'
@@ -25,13 +30,20 @@ $listener = New-Object System.Net.HttpListener
 foreach ($p in $Prefixes) { $listener.Prefixes.Add($p) }
 try { $listener.Start() }
 catch {
-  Write-Host "ERRORE: non riesco ad aprire la porta 8765 (gia' usata?)." -ForegroundColor Red
-  Write-Host "Chiudi l'altro Hub aperto e riprova, oppure cambia porta in server.ps1." 
+  Write-Host "ERRORE: non riesco ad aprire la porta $Port (gia' usata? policy?)." -ForegroundColor Red
+  Write-Host "Chiudi l'altro Hub aperto e riprova, oppure cambia porta in server.ps1."
+  Write-Host ""
+  Write-Host "SE E' BLOCCATO (policy della scuola): il server locale e' solo una" -ForegroundColor Yellow
+  Write-Host "COMODITA'. Il percorso PRIMARIO non richiede nulla: apri GitHub Pages" -ForegroundColor Yellow
+  Write-Host "nel browser gia' presente (Chrome/Edge/Firefox):" -ForegroundColor Yellow
+  Write-Host "  https://dreamer2664.github.io/arcade-showcase-hub/" -ForegroundColor Cyan
+  Write-Host "(link evento con la chiave: chiedi al team, oppure 'Incolla la chiave" -ForegroundColor Yellow
+  Write-Host " evento' nella scheda LIM dell'hub)." -ForegroundColor Yellow
   Read-Host 'Premi Invio per uscire'
   exit 1
 }
 
-Write-Host "Hub servito su http://localhost:8765  (Ctrl+C per fermare)" -ForegroundColor Green
+Write-Host "Hub servito su http://localhost:$Port  (Ctrl+C per fermare)" -ForegroundColor Green
 
 $script:running = $true
 $null = Register-EngineEvent -SourceIdentifier PowerShell.Exiting -Action { $script:running = $false }

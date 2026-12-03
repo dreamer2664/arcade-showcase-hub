@@ -15,7 +15,9 @@
    ========================================================================== */
 
 import { analyze } from './lim-filter.js';
-import { createLimClient, readEventKey, readEventKeyFromUrl, getClientId, LS_LAST_SENT } from './lim-client.js';
+import { createLimClient, readEventKey, readEventKeyFromUrl, getClientId, LS_LAST_SENT, LS_EVENT_KEY } from './lim-client.js';
+import { createTransport } from './lim-transport.js';
+import { deriveEvent, seal, open } from './lim-crypto.js';
 /* config unica: lim.config.js è uno script classico → window.getConfig */
 const getConfig = () => window.getConfig();
 
@@ -58,17 +60,23 @@ function renderStatus() {
   if (!s || !txt) return;                 // pannello non ancora costruito: niente da fare
   const c = state.client;
   s.classList.remove('online', 'offline', 'paused');
+  const keyBoxEl = $('#limKeyBox');
   if (!c || !c.keyPresent) {
-    txt.textContent = 'Questa pagina non ha la chiave dell\u2019evento: apri il link LIM o richiedi la chiave all\u2019organizzatore.';
+    txt.textContent = 'Chiave evento mancante: incollala nel campo qui sotto, oppure chiedi al team il link con #k=…';
     s.classList.add('offline');
+    if (keyBoxEl) keyBoxEl.style.display = '';
     return;
   }
+  if (keyBoxEl) keyBoxEl.style.display = 'none';
   if (c.isPaused()) {
     txt.textContent = 'La LIM è in pausa: gli invii riprenderanno tra poco.';
     s.classList.add('paused');
-  } else if (c.limOnline()) {
+  } else if (c.limState() === 'online') {
     txt.textContent = 'LIM collegata — puoi scrivere!';
     s.classList.add('online');
+  } else if (c.limState() === 'unknown') {
+    txt.textContent = 'Trasporto ntfy attivo: invio SENZA conferma (quel relay non permette l\u2019ACK).';
+    s.classList.add('paused');
   } else {
     txt.textContent = 'LIM non raggiungibile in questo momento… riprova fra qualche secondo.';
     s.classList.add('offline');
@@ -78,7 +86,7 @@ function renderStatus() {
 
 function canSendNow() {
   const c = state.client;
-  return !!c && !!c.keyPresent && c.limOnline() && !c.isPaused() && !state.sending && cooldownLeftMs() === 0;
+  return !!c && !!c.keyPresent && c.limState() !== 'offline' && !c.isPaused() && !state.sending && cooldownLeftMs() === 0;
 }
 function updateSendEnabled() {
   const btn = $('#limSend');
@@ -147,6 +155,32 @@ function build() {
   status.append(stTxt);
   panel.append(status);
 
+  /* chiave evento MANUALE (admin-free): se #k= e localStorage sono vuoti
+     (profilo browser azzerato, .url bloccati, chiavetta non lettingibile)
+     il team può incollare la chiave qui: 22 caratteri, spazi e trattini
+     lunghi (– —) vengono normalizzati. Nessun tool, nessun privilegio. */
+  const keyBox = el('div', 'lim-keybox');
+  keyBox.id = 'limKeyBox';
+  keyBox.append(el('div', 'lim-keybox-title', '⚿ CHIAVE EVENTO MANCANTE'));
+  keyBox.append(el('div', 'lim-keybox-help',
+    'Chiedi al team il link con #k=… oppure incolla qui la chiave (22 caratteri). ' +
+    'Spazi e trattini lunghi vengono ignorati. La chiave resta su questo PC (localStorage).'));
+  const inKey = document.createElement('input');
+  inKey.id = 'limKeyInput';
+  inKey.type = 'text';
+  inKey.autocomplete = 'off';
+  inKey.spellcheck = false;
+  inKey.placeholder = 'es. ESEMPIO000000000000000';  /* esempio FINTO 22 char — mai la chiave reale */
+  inKey.addEventListener('keydown', (e) => { if (e.key === 'Enter') useManualKey(); });
+  const goKey = el('button', 'lim-keybox-go', 'USA QUESTA CHIAVE');
+  goKey.id = 'limKeyUse';
+  goKey.type = 'button';
+  goKey.addEventListener('click', useManualKey);
+  const keyErr = el('div', 'lim-keybox-err');
+  keyErr.id = 'limKeyErr';
+  keyBox.append(inKey, goKey, keyErr);
+  panel.append(keyBox);
+
   /* nome */
   const fName = el('div', 'lim-field');
   const labName = el('label');
@@ -191,6 +225,16 @@ function build() {
   btn.addEventListener('click', send);
   panel.append(btn);
 
+  const netBtn = el('button', 'lim-nettest', 'TEST RETE');
+  netBtn.type = 'button';
+  netBtn.id = 'limNetTest';
+  netBtn.title = 'Verifica ogni trasporto fino alla LIM (latenza + semaforo) prima dell evento';
+  netBtn.addEventListener('click', runNetTest);
+  panel.append(netBtn);
+  const netPanel = el('div', 'lim-netpanel');
+  netPanel.id = 'limNetPanel';
+  panel.append(netPanel);
+
   const res = el('div', 'lim-result');
   res.id = 'limResult';
   panel.append(res);
@@ -226,24 +270,66 @@ async function openPanel() {
   state.open = true;
   $('#limOverlay').classList.add('open');
   setResult('', '');
-
-  /* avvio il client: le connessioni si aprono SOLO ora.
-     La chiave: URL (#k=…) → localStorage (initLimHub l'ha già salvata e
-     ripulita) → assente: il pannello spiega come ottenerla. */
-  if (!state.client || !state.client.keyPresent) {
-    if (state.client) { try { state.client.close(); } catch (_) {} state.client = null; }
-    const key = readEventKeyFromUrl() || readEventKey();
-    state.client = await createLimClient({
-      cfg,
-      keyB64: key || undefined,
-      onHb: renderStatus,
-      onStatus: renderStatus,
-    });
+  /* WebCrypto serve per cifrare: manca su http non-localhost e su browser
+     vecchi → errore chiaro invece di un fallimento muto */
+  if (!(window.crypto && window.crypto.subtle)) {
+    setResult('err', 'WebCrypto non disponibile in questo browser/contesto: usa Chrome o Edge recenti, su https:// o su localhost.');
+    return;
   }
+
+  await initClient();
   renderStatus();
   updateSendEnabled();
   if (cooldownLeftMs() > 0) startCountdown(); else updateSendEnabled();
   $('#limName')?.focus();
+}
+
+/* (ri)crea il client con la chiave disponibile: URL (#k=…) → localStorage
+   (anche da inserimento manuale). Le connessioni si aprono solo qui. */
+async function initClient() {
+  if (state.client && state.client.keyPresent) return;
+  if (state.client) { try { state.client.close(); } catch (_) {} state.client = null; }
+  const key = readEventKeyFromUrl() || readEventKey();
+  state.client = await createLimClient({
+    cfg,
+    keyB64: key || undefined,
+    onHb: renderStatus,
+    onStatus: renderStatus,
+  });
+  /* connessione immediata: lo stato "LIM collegata" dipende dal primo
+     heartbeat, che arriva solo se il trasporto è aperto */
+  try { await state.client.connect(); } catch (_) {}
+}
+
+/* normalizza una chiave incollata: spazi fuori, trattini lunghi → '-',
+   esattamente 22 caratteri b64url [A-Za-z0-9_-] */
+function normalizeKey(raw) {
+  return String(raw || '')
+    .replace(/[\u00a0\u2000-\u200b\ufeff]/g, '')          // spazi Unicode/BOM
+    .replace(/[\u2010-\u2015\u2212\uFE58\uFE63]/g, '-')  // trattini lunghi → '-'
+    .replace(/\s+/g, '')
+    .trim();
+}
+const KEY_RE = /^[A-Za-z0-9_-]{22}$/;
+
+async function useManualKey() {
+  const raw = $('#limKeyInput')?.value || '';
+  const key = normalizeKey(raw);
+  const err = $('#limKeyErr');
+  if (!KEY_RE.test(key)) {
+    if (err) err.textContent = 'Chiave non valida: servono esattamente 22 caratteri (lettere, numeri, - e _). Controlla di aver copiato TUTTA la chiave.';
+    return;
+  }
+  try { localStorage.setItem(LS_EVENT_KEY, key); } catch (_) {
+    if (err) err.textContent = 'Questo browser non conserva la chiave (storage bloccato): ricopia il link completo con #k=… ad ogni apertura.';
+    return;
+  }
+  if (err) err.textContent = '';
+  const inp = $('#limKeyInput'); if (inp) inp.value = '';
+  setResult('ok', 'Chiave evento salvata su questo PC. Ora puoi scrivere sulla LIM.');
+  await initClient();
+  renderStatus();
+  updateSendEnabled();
 }
 
 function closePanel() {
@@ -269,9 +355,9 @@ async function send() {
   });
   if (!v.ok) { setResult('err', v.text); return; }
 
-  if (!c || !c.keyPresent) { setResult('err', 'Chiave evento mancante: richiedi il link all\u2019organizzatore.'); return; }
+  if (!c || !c.keyPresent) { setResult('err', 'Chiave evento mancante: incollala nel campo "CHIAVE EVENTO" qui sopra, oppure chiedi il link con #k=… al team.'); return; }
   if (c.isPaused()) { setResult('err', 'La LIM è in pausa: riprova più tardi.'); return; }
-  if (!c.limOnline()) { setResult('err', 'LIM non raggiungibile: la LIM deve essere accesa e collegata alla rete.'); return; }
+  if (c.limState() === 'offline') { setResult('err', 'LIM non raggiungibile: la LIM deve essere accesa e collegata alla rete.'); return; }
   const left = cooldownLeftMs();
   if (left > 0) { setResult('err', `Ogni 30 secondi: attendi ancora ${Math.ceil(left / 1000)} s.`); startCountdown(); return; }
 
@@ -282,11 +368,24 @@ async function send() {
   const res = await c.publishMessage({ name: v.name, msg: v.msg, clientId: getClientId() });
   state.sending = false;
 
-  if (res.ok) {
+  if (res.ok && res.confirmed === false) {
+    stampCooldown();
+    setResult('ok', 'Inviato al relay: conferma non disponibile (modalità ntfy). Se compare sulla LIM, è arrivato.');
+    startCountdown();
+    const ta = $('#limMsg'); if (ta) { ta.value = ''; ta.dispatchEvent(new Event('input')); }
+  } else if (res.ok) {
     stampCooldown();
     setResult('ok', '✨ Apparso sulla LIM! ✨');
     startCountdown();
     const ta = $('#limMsg'); if (ta) { ta.value = ''; ta.dispatchEvent(new Event('input')); }
+  } else if (res.reason === 'relay-saturated' || res.reason === 'relay-budget') {
+    setResult('err', 'Il relay ntfy è saturo (limiti giornalieri per IP della scuola): riprova più tardi o su un altro trasporto.');
+  } else if (res.reason === 'clock') {
+    setResult('err', 'Orologio del PC sfasato oltre la finestra: ho corretto e ritentato una volta. Se il messaggio non compare, aggiorna l\u2019ora del PC.');
+  } else if (res.reason === 'duplicate') {
+    setResult('err', 'Testo già inviato poco fa: la LIM non ripete messaggi identici.');
+  } else if (res.reason === 'no-transport') {
+    setResult('err', 'Nessun trasporto raggiungibile: fai TEST RETE e avvisa chi di voi.');
   } else if (res.reason === 'filtered') {
     setResult('err', 'La LIM non ha potuto mostrare questo messaggio. Riprova in modo più semplice.');
   } else if (res.reason === 'ratelimit') {
@@ -299,6 +398,71 @@ async function send() {
     setResult('err', 'Non è riuscito: ' + res.reason + '. Riprova.');
   }
   updateSendEnabled();
+}
+
+/* ------------------------------------------------------- TEST RETE (probe) -- */
+/* Per OGNI trasporto del config: apertura temporanea in ascolto di 'probe',
+   publish sigillato, attesa della risposta della LIM sullo STESSO trasporto
+   (la LIM ascolta 'in'+'probe' su tutti). Semaforo + latenza per riga.
+   I trasporti sono aperti UNO ALLA VOLTA: nessuna raffica di connessioni. */
+async function runNetTest() {
+  const panel = $('#limNetPanel');
+  if (!panel) return;
+  const key = readEventKeyFromUrl() || readEventKey();
+  if (!key) { panel.textContent = 'Manca la chiave evento: niente test di rete.'; return; }
+  panel.textContent = 'Test in corso…';
+  let derived;
+  try { derived = await deriveEvent(key); }
+  catch (_) { panel.textContent = 'Chiave evento non valida.'; return; }
+  panel.innerHTML = '';
+  for (const spec of (cfg.transports || [])) {
+    const row = el('div', 'lim-netrow');
+    const light = el('span', 'light');
+    const nm = el('span', 'nm', spec.label || spec.id);
+    const ms = el('span', 'ms', '…');
+    row.append(light, nm, ms);
+    panel.append(row);
+    let done = false;
+    let resolveAck = null;
+    const t = createTransport(spec, {
+      topicId: derived.topicId,
+      cfg,
+      subscribe: ['probe'],
+      onRaw: async (k, text) => {
+        if (k !== 'probe' || done) return;
+        try {
+          const { envelope, payload } = await open(derived.aesKey, text);
+          if (payload && payload.probe === 1) { done = true; if (resolveAck) resolveAck(envelope); }
+        } catch (_) {}
+      },
+      onStatus: () => {},
+    });
+    try {
+      if (spec.kind === 'mqtt') {
+        const t0 = Date.now();
+        while (t.status() === 'connecting' && Date.now() - t0 < 3000) await new Promise((r) => setTimeout(r, 100));
+      }
+      const env = await seal(derived.aesKey, { probe: 1, ts: Date.now(), n: 'nettest', m: '', cl: 'nettest' });
+      const t0 = Date.now();
+      const got = new Promise((res2) => { resolveAck = res2; setTimeout(() => res2(null), 4000); });
+      await t.publish('probe', JSON.stringify(env));
+      const ackEnv = await got;
+      const lat = Date.now() - t0;
+      if (ackEnv && ackEnv.id === env.id) {
+        light.className = 'light ok';
+        ms.textContent = lat + ' ms';
+      } else {
+        light.className = 'light bad';
+        ms.textContent = t.status() === 'online' ? 'nessuna risposta LIM' : 'non raggiungibile';
+      }
+    } catch (_) {
+      light.className = 'light bad';
+      ms.textContent = 'errore di rete';
+    }
+    try { t.close(); } catch (_) {}
+  }
+  panel.append(el('div', 'lim-netnote',
+    'verde = messaggio andato e tornato dalla LIM · rosso = trasporto inutilizzabile da questo PC.'));
 }
 
 /* ---------------------------------------------------------------- avvio ---- */
@@ -326,8 +490,8 @@ export async function initLimHub() {
 }
 export { openPanel };
 
-/* API di test (usata dagli harness Playwright) */
-window.__LIM = {
+/* API di test (usata dagli harness Playwright): SOLO con ?debug=1 */
+if (window.limDebugEnabled && window.limDebugEnabled()) window.__LIM = {
   open: openPanel,
   close: closePanel,
   isOpen: () => state.open,
