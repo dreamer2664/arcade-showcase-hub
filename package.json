@@ -14,7 +14,11 @@
     "test:lim:soak": "node scripts/test_lim_soak.mjs",
     "test:lim:e2e": "node scripts/test_lim_e2e.mjs",
     "test:lim:fw": "node scripts/test_lim_firewall.mjs",
-    "test:lim:budget": "node scripts/test_lim_budget.mjs"
+    "test:lim:budget": "node scripts/test_lim_budget.mjs",
+    "audit:admin-free": "node scripts/audit_admin_free.mjs",
+    "test:admin": "node scripts/test_admin_free.mjs",
+    "test:loop": "node scripts/test_loop_budget.mjs",
+    "loop:budget": "node scripts/loop_budget.mjs"
   },
   "devDependencies": {
     "aedes": "^1.2.0",
