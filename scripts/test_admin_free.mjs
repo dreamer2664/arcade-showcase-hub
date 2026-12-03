@@ -29,7 +29,10 @@ import { fileURLToPath } from 'node:url';
 import { startServer } from './static-server.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const HUB = 'http://localhost:8765';
+/* porta DEDICATA (8767): la suite è self-contained e non confligge con un
+   eventuale server dev già in ascolto su 8765 (convenzione delle altre suite) */
+const PORT = 8767;
+const HUB = `http://localhost:${PORT}`;
 const KEY = 'AFRE-ELIM000000000000A';       // 22 char b64url ESATTI (con '-')
 const PASTED = ' AFRE–ELIM 000000000000A '; // spazi + trattino lungo (en dash)
 
@@ -46,7 +49,9 @@ async function main() {
 
   const mqtt = spawn(process.execPath, [join(ROOT, 'scripts/local-mqtt-relay.mjs'), '8084'], { cwd: ROOT, stdio: 'ignore' });
   const ntfy = spawn(process.execPath, [join(ROOT, 'scripts/local-ntfy-relay.mjs'), '8788'], { cwd: ROOT, stdio: 'ignore' });
-  const server = await startServer(8765, ROOT);
+  let server;
+  try { server = await startServer(PORT, ROOT); }
+  catch (e) { console.error('FATAL: porta ' + PORT + ' occupata: ' + e.message); process.exit(1); }
   await new Promise((r) => setTimeout(r, 700));
 
   /* Chromium NUDO: nessun flag speciale (requisito). Se un ambiente più
