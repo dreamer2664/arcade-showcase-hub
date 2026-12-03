@@ -12,6 +12,7 @@ assets/avatars-src/*
 # --- LIM: chiavi evento e artefatti test (NON committare mai) ---
 event.key
 *.event.key
+apri-*.url
 lim-link-LOCAL.txt
 tools/local-relay.log
 tools/aedes-*.mjs
