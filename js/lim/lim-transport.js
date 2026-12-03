@@ -83,10 +83,29 @@ function createMqttTransport(spec, ctx) {
     publish(key, text) {
       return new Promise((resolve, reject) => {
         if (closed || !client) return reject(new Error('transport chiuso'));
+        /* mqtt.js in DISCONNECTED accoda i publish (queueQoS0) e NON chiama
+           mai il callback finché non risale: un heartbeat/ACK "appeso" su un
+           trasporto morto bloccherebbe tutto il failover. Rifiuto immediato
+           se non siamo connessi: il chiamante ripiega sull'altro trasporto. */
+        if (!client.connected) return reject(new Error('mqtt non connesso (trasporto inutilizzabile)'));
         const topic = names[key];
         if (!topic) return reject(new Error('topic sconosciuto: ' + key));
         try {
-          client.publish(topic, text, { qos: 0 }, (err) => (err ? reject(err) : resolve()));
+          /* timeout difensivo: un socket "mezzo morto" (connesso ma muto) non
+             deve pendere all'infinito — dopo 5 s il publish fallisce e il
+             chiamante ripiega sull'altro trasporto */
+          let settled = false;
+          const timer = setTimeout(() => {
+            if (settled) return;
+            settled = true;
+            reject(new Error('mqtt: publish timeout (5 s)'));
+          }, 5000);
+          client.publish(topic, text, { qos: 0 }, (err) => {
+            if (settled) return;
+            settled = true;
+            clearTimeout(timer);
+            if (err) reject(err); else resolve();
+          });
         } catch (e) { reject(e); }
       });
     },

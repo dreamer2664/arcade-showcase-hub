@@ -94,13 +94,14 @@ export function createReceiver(o = {}) {
   async function beat() {
     if (state.closed || !aesKey) return;
     const payload = { ts: Date.now(), paused: state.paused };
-    for (const t of transports.list) {
-      try {
-        const env = await seal(aesKey, payload);
-        await t.publish('hb', JSON.stringify(env));
-        state.stats.hbSent++;
-      } catch (_) { /* trasporto giù: il prossimo beat riprova su tutti */ }
-    }
+    /* publish IN PARALLELO su tutti i trasporti: uno lento/morto non deve
+       ritardare il beat sugli altri (con firewall che bloccano una porta,
+       il beat sequenziale aspettava il timeout prima di raggiungere ntfy) */
+    const results = await Promise.allSettled(transports.list.map(async (t) => {
+      const env = await seal(aesKey, payload);
+      await t.publish('hb', JSON.stringify(env));
+    }));
+    state.stats.hbSent += results.filter((r) => r.status === 'fulfilled').length;
     o.onHb && o.onHb({ paused: state.paused, at: Date.now() });
   }
 
