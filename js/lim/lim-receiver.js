@@ -4,30 +4,34 @@
    Ascolta su TUTTI i trasporti insieme (dedup per UUID), poi per ogni
    envelope in arrivo:
 
-     1. decifra (AES-GCM)          → ciò che non decifra sparisce in silenzio
-     2. freschezza                 → scarta ts > ~2 min (± skew orologi 60 s)
-     3. forma                      → {cl,n,m,ts} corretti e entro le lunghezze
-     4. dedup                      → id già visto: NON mostra, ma RI-ACKka
-                                     (l'ACK può essersi perso: il retry dell'hub
-                                     non deve trasformarsi in failover inutile)
-     5. filtro moderazione         → lo STESSO modulo dell'hub (lim-filter.js):
-                                     ciò che non passa lì non passa qui
-     6. rate-limit                 → max 1 msg / 20 s per clientId,
-                                     tetto globale al minuto, pausa operatore
-     7. accetta                    → store localStorage (ultimi 100), ACK
-                                     {ok:true} sul trasporto da cui è arrivato
+     1. decifra (AES-GCM + AAD)     → ciò che non decifra sparisce in silenzio
+     2. freschezza header           → fuori finestra ±5 min: ACK {why:'clock'}
+                                       con limTs (l'hub corregge l'offset e
+                                       ritenta) invece del silenzio
+     3. forma                       → {cl,n,m,ts} corretti e entro le lunghezze
+     4. dedup                       → id già visto: NON mostra, ma RI-ACKka
+     5. filtro moderazione          → lo STESSO modulo dell'hub (lim-filter.js)
+     6. rate-limit                  → per-clientId, globale al minuto, e
+                                       ABUSE-PAUSE: troppi rifiuti in 30 s →
+                                       pausa automatica 60 s con avviso LIM
+     7. testo identico ripetuto     → soppresso (ACK 'duplicate')
+     8. accetta                     → store localStorage (ultimi 100), ACK
+                                      {ok:true} sul trasporto da cui è arrivato
 
-   I rifiuti (filtered/ratelimit/paused) ricevono un ACK {ok:false, why}
-   TERMINALE: l'hub non ritenta su altri trasporti (stessa LIM, stesse regole)
-   e mostra all'utente un messaggio gentile. "no-ack" resta solo per i guasti
-   di trasporto veri.
+   HEARTBEAT CON BUDGET (ntfy.sh limita PER IP: 250 msg/giorno): il beat va
+   sui trasporti MQTT che stanno online; su ntfy SOLO se tutti gli MQTT sono
+   giù, al massimo 1 ogni ntfyHbMinMs (≥60 s) e solo se il budget del
+   trasporto lo consente (canSpend('heartbeat'), con riserva per i messaggi).
 
-   Heartbeat: ogni heartbeatMs pubblica {ts, paused} cifrato su tutti i
-   trasporti → l'hub mostra "LIM collegata / non raggiungibile" e blocca
-   l'invio se non la vede da heartbeatStaleMs.
+   PROBE (TEST RETE dell'hub): la LIM ascolta anche 'probe' e risponde sullo
+   STESSO trasporto con {ok:true, limTs} → l'hub misura la latenza end-to-end
+   per singolo trasporto prima dell'evento.
 
-   Testo mostrato SOLO via textContent (mai innerHTML) — responsabilità della
-   pagina (js/lim/lim-page.js); qui restituiamo solo dati puri.
+   I rifiuti ricevono un ACK {ok:false, why} TERMINALE: filtered/ratelimit/
+   paused/duplicate/clock. "no-ack" resta solo per i guasti di trasporto veri.
+
+   Testo mostrato SOLO via textContent (responsabilità della pagina); qui
+   restituiamo solo dati puri.
    ========================================================================== */
 
 import { deriveEvent, seal, open } from './lim-crypto.js';
@@ -45,17 +49,20 @@ export function createReceiver(o = {}) {
     keyPresent: false,
     topicId: null,
     paused: false,
-    messages: [],          // [{id, ts, name, msg, hidden, via}] — ordinati dal più vecchio al più nuovo
+    pausedBy: null,               // 'operator' | 'abuse' | null
+    messages: [],                 // [{id, ts, name, msg, hidden, via}] dal più vecchio al più nuovo
     seen: new Set(),
-    stats: { received: 0, badFormat: 0, stale: 0, dup: 0, badShape: 0, filtered: 0, ratelimited: 0, paused: 0, displayed: 0, ackSent: 0, hbSent: 0 },
+    stats: { received: 0, badFormat: 0, stale: 0, clockRejected: 0, dup: 0, badShape: 0, filtered: 0, ratelimited: 0, paused: 0, dupText: 0, abusePauses: 0, probe: 0, displayed: 0, ackSent: 0, hbSent: 0 },
     closed: false,
   };
   const lastPerClient = new Map();   // clientId → ts ultimo accettato
   const globalWindow = [];           // ts accettati negli ultimi 60 s
-  const inFlight = new Set();        // id in elaborazione: due copie dello STESSO
-                                     // messaggio (es. mqtt+ntfy insieme) non devono
-                                     // passare entrambi il controllo seen (race)
+  const rejectStamps = [];           // ts dei rifiuti filtered/ratelimit (abuse pause)
+  const inFlight = new Set();        // id in elaborazione (race mqtt+ntfy)
+  let lastTextKey = null;            // ultimo testo ACCETTATO (soppressione duplicati)
   let hbTimer = null;
+  let abuseTimer = null;
+  let lastNtfyHbAt = 0;
   let aesKey = null;
   let transports = { list: [], byId: {}, statuses: () => ({}), closeAll: () => {} };
 
@@ -91,27 +98,56 @@ export function createReceiver(o = {}) {
   };
 
   /* ------------------------------------------------------------- heartbeat */
+  /* BEAT CON BUDGET: prima i MQTT online; ntfy solo se NON c'è nessun MQTT
+     online, throttled ≥ ntfyHbMinMs e solo con budget disponibile. */
   async function beat() {
     if (state.closed || !aesKey) return;
     const payload = { ts: Date.now(), paused: state.paused };
-    /* publish IN PARALLELO su tutti i trasporti: uno lento/morto non deve
-       ritardare il beat sugli altri (con firewall che bloccano una porta,
-       il beat sequenziale aspettava il timeout prima di raggiungere ntfy) */
-    const results = await Promise.allSettled(transports.list.map(async (t) => {
+    const now = Date.now();
+    const online = transports.list.filter((t) => t.status() === 'online');
+    let targets = online.filter((t) => t.kind === 'mqtt');
+    if (targets.length === 0) {
+      const n = transports.list.find((t) => t.kind === 'ntfy');
+      const hbMin = Math.max(60000, L.ntfyHbMinMs || 60000);
+      if (n && now - lastNtfyHbAt >= hbMin && typeof n.canSpend === 'function' && n.canSpend('heartbeat')) {
+        targets = [n];
+      }
+    }
+    if (targets.length === 0) { o.onHb && o.onHb({ paused: state.paused, at: now }); return; }
+    /* publish IN PARALLELO sui target: uno lento/morto non ritarda gli altri */
+    const results = await Promise.allSettled(targets.map(async (t) => {
       const env = await seal(aesKey, payload);
       await t.publish('hb', JSON.stringify(env));
+      if (t.kind === 'ntfy') lastNtfyHbAt = Date.now();
     }));
     state.stats.hbSent += results.filter((r) => r.status === 'fulfilled').length;
     o.onHb && o.onHb({ paused: state.paused, at: Date.now() });
   }
 
-  /* ------------------------------------------------------------ rate-limit */
+  /* ------------------------------------------------------------- rate-limit */
   function rateCheck(clientId, now) {
     const last = lastPerClient.get(clientId) || 0;
     if (now - last < L.perClientMs) return 'per-client';
     while (globalWindow.length && now - globalWindow[0] > 60000) globalWindow.shift();
-    if (globalWindow.length >= L.globalPerMin) return 'global';
+    if (globalWindow.length >= (L.globalPerMin || 20)) return 'global';
     return null;
+  }
+
+  /* ----------------------------------------------------------- abuse pause */
+  function noteReject(now) {
+    rejectStamps.push(now);
+    while (rejectStamps.length && now - rejectStamps[0] > (L.abuseWindowMs || 30000)) rejectStamps.shift();
+    if (rejectStamps.length >= (L.abuseRejects || 8) && !state.paused) {
+      state.paused = true;
+      state.pausedBy = 'abuse';
+      state.stats.abusePauses++;
+      if (abuseTimer) clearTimeout(abuseTimer);
+      abuseTimer = setTimeout(() => {
+        abuseTimer = null;
+        if (state.pausedBy === 'abuse') { state.paused = false; state.pausedBy = null; saveStorePaused(); beat(); }
+      }, L.abusePauseMs || 60000);
+      beat();                                       // comunica subito la pausa
+    }
   }
 
   /* --------------------------------------------------------------- ricezione */
@@ -124,7 +160,11 @@ export function createReceiver(o = {}) {
 
     const now = Date.now();
     if (envelope.ts > now + L.clockSkewMs || now - envelope.ts > L.maxAgeMs) {
-      state.stats.stale++;                                   // replay/vecchio: scarta
+      /* fuori finestra: ORA rispondiamo esplicitamente così l'hub (che ha
+         l'orologio sballato) corregge l'offset da limTs e ritenta una volta */
+      state.stats.stale++;
+      state.stats.clockRejected++;
+      ack(transportId, { ok: false, id: envelope.id, why: 'clock', limTs: Date.now() });
       return;
     }
     if (state.seen.has(envelope.id) || inFlight.has(envelope.id)) {
@@ -134,60 +174,70 @@ export function createReceiver(o = {}) {
     }
     inFlight.add(envelope.id);
     try {
-    const cl = typeof payload.cl === 'string' ? payload.cl.slice(0, 40) : '';
-    const n = typeof payload.n === 'string' ? payload.n : '';
-    const m = typeof payload.m === 'string' ? payload.m : '';
-    if (!cl || !n || !m || n.length > L.nameMax || m.length > L.msgMax) {
-      state.stats.badShape++;
-      ack(transportId, { ok: false, id: envelope.id, why: 'filtered' });
-      return;
-    }
-
-    /* pausa operatore: rifiuto terminale gentile */
-    if (state.paused) {
-      state.stats.paused++;
-      ack(transportId, { ok: false, id: envelope.id, why: 'paused' });
-      return;
-    }
-
-    /* filtro: la LIM ri-applica SEMPRE lo stesso modulo dell'hub */
-    const verdict = analyze({ name: n, msg: m }, {
-      limits: { nameMax: L.nameMax, msgMax: L.msgMax },
-      extraBad: cfg.filter?.extraBad, extraGood: cfg.filter?.extraGood,
-    });
-    if (!verdict.ok) {
-      state.stats.filtered++;
-      ack(transportId, { ok: false, id: envelope.id, why: 'filtered' });
-      return;
-    }
-
-    /* rate-limit dell'autorità */
-    const why = rateCheck(cl, now);
-    if (why) {
-      state.stats.ratelimited++;
-      ack(transportId, { ok: false, id: envelope.id, why: 'ratelimit' });
-      return;
-    }
-
-    /* — ACCETTATO — */
-    lastPerClient.set(cl, now);
-    globalWindow.push(now);
-    state.seen.add(envelope.id);
-    /* tetto MEMORIA (il cap del salvataggio non basta: l'evento dura 8 h):
-       il Set è in ordine di inserimento → elimina i più vecchi */
-    if (state.seen.size > L.seenMax) {
-      for (const oldId of state.seen) {
-        state.seen.delete(oldId);
-        if (state.seen.size <= L.seenMax) break;
+      const cl = typeof payload.cl === 'string' ? payload.cl.slice(0, 40) : '';
+      const n = typeof payload.n === 'string' ? payload.n : '';
+      const m = typeof payload.m === 'string' ? payload.m : '';
+      if (!cl || !n || !m || n.length > L.nameMax || m.length > L.msgMax) {
+        state.stats.badShape++;
+        ack(transportId, { ok: false, id: envelope.id, why: 'filtered' });
+        return;
       }
-    }
-    const msg = { id: envelope.id, ts: envelope.ts, name: verdict.name, msg: verdict.msg, hidden: false, via: transportId };
-    state.messages.push(msg);
-    if (state.messages.length > L.storeMax) state.messages = state.messages.slice(-L.storeMax);
-    saveStore();
-    state.stats.displayed++;
-    ack(transportId, { ok: true, id: envelope.id });
-    o.onMessage && o.onMessage(msg);
+
+      /* pausa (operatore o abuse): rifiuto terminale gentile */
+      if (state.paused) {
+        state.stats.paused++;
+        ack(transportId, { ok: false, id: envelope.id, why: 'paused' });
+        return;
+      }
+
+      /* filtro: la LIM ri-applica SEMPRE lo stesso modulo dell'hub */
+      const verdict = analyze({ name: n, msg: m }, {
+        limits: { nameMax: L.nameMax, msgMax: L.msgMax },
+        extraBad: cfg.filter?.extraBad, extraGood: cfg.filter?.extraGood,
+      });
+      if (!verdict.ok) {
+        state.stats.filtered++;
+        ack(transportId, { ok: false, id: envelope.id, why: 'filtered' });
+        noteReject(Date.now());
+        return;
+      }
+
+      /* rate-limit dell'autorità */
+      const why = rateCheck(cl, now);
+      if (why) {
+        state.stats.ratelimited++;
+        ack(transportId, { ok: false, id: envelope.id, why: 'ratelimit' });
+        noteReject(Date.now());
+        return;
+      }
+
+      /* soppressione testi/nomi identici ripetuti (anti "muro" da devtools) */
+      const textKey = (verdict.name + '||' + verdict.msg).toLowerCase().trim();
+      if (lastTextKey && textKey === lastTextKey) {
+        state.stats.dupText++;
+        ack(transportId, { ok: false, id: envelope.id, why: 'duplicate' });
+        return;
+      }
+
+      /* — ACCETTATO — */
+      lastPerClient.set(cl, now);
+      globalWindow.push(now);
+      lastTextKey = textKey;
+      state.seen.add(envelope.id);
+      /* tetto MEMORIA: il Set è in ordine di inserimento → elimina i più vecchi */
+      if (state.seen.size > L.seenMax) {
+        for (const oldId of state.seen) {
+          state.seen.delete(oldId);
+          if (state.seen.size <= L.seenMax) break;
+        }
+      }
+      const msg = { id: envelope.id, ts: envelope.ts, name: verdict.name, msg: verdict.msg, hidden: false, via: transportId };
+      state.messages.push(msg);
+      if (state.messages.length > L.storeMax) state.messages = state.messages.slice(-L.storeMax);
+      saveStore();
+      state.stats.displayed++;
+      ack(transportId, { ok: true, id: envelope.id });
+      o.onMessage && o.onMessage(msg);
     } finally {
       inFlight.delete(envelope.id);
     }
@@ -202,19 +252,39 @@ export function createReceiver(o = {}) {
     state.topicId = derived.topicId;
     aesKey = derived.aesKey;
     transports = createTransports(cfg, state.topicId, {
-      onRaw: (key, text, tid) => { if (key === 'in') handleRaw(text, tid); },
+      onRaw: (key, text, tid) => {
+        if (key === 'in') { handleRaw(text, tid); return; }
+        if (key === 'probe') { handleProbe(text, tid); }
+      },
       onStatus: o.onStatus,
-      subscribe: ['in'],        // la LIM ASCOLTA solo i messaggi in arrivo
+      subscribe: ['in', 'probe'],
     });
     hbTimer = setInterval(beat, L.heartbeatMs);
-    beat();                                     // primo heartbeat immediato
+    beat();
     return state;
   }
 
-  function setPaused(p) {
+  /* PROBE (TEST RETE dell'hub): risposta sullo STESSO trasporto, con il suo
+     orologio (limTs): l'hub misura la latenza per singolo trasporto */
+  async function handleProbe(text, transportId) {
+    if (state.closed) return;
+    let envelope, payload;
+    try { ({ envelope, payload } = await open(aesKey, text)); }
+    catch (_) { return; }
+    if (!payload || payload.probe !== 1) return;
+    state.stats.probe++;
+    try {
+      const env = await seal(aesKey, { ok: true, id: envelope.id, limTs: Date.now(), probe: true });
+      await transports.byId[transportId]?.publish('probe', JSON.stringify(env));
+    } catch (_) { /* probe perso: l'hub mostra rosso e va avanti */ }
+  }
+
+  function setPaused(p, by) {
     state.paused = !!p;
+    state.pausedBy = p ? (by || 'operator') : null;
+    if (!p && abuseTimer) { clearTimeout(abuseTimer); abuseTimer = null; }
     saveStorePaused();
-    beat();                                     // comunica subito agli hub
+    beat();
   }
   function saveStorePaused() {
     try { localStorage.setItem(LS_STORE + '.paused', state.paused ? '1' : '0'); } catch (_) {}
@@ -227,16 +297,19 @@ export function createReceiver(o = {}) {
     state.closed = true;
     if (hbTimer) clearInterval(hbTimer);
     hbTimer = null;
+    if (abuseTimer) clearTimeout(abuseTimer);
+    abuseTimer = null;
     transports.closeAll();
   }
 
-  /* hook di test: inietta un envelope grezzo nello STESSO percorso di validazione */
+  /* hook di test (a livello di modulo, non su window): inietta un envelope
+     grezzo nello STESSO percorso di validazione della ricezione reale */
   async function inject(envelopeText, transportId = 'local-inject') {
     await handleRaw(envelopeText, transportId);
   }
 
-  /* ripristino pausa all'avvio (se operatore aveva messo in pausa) */
   state.paused = loadPaused();
+  if (state.paused) state.pausedBy = 'operator';
 
   return {
     state,
@@ -244,6 +317,7 @@ export function createReceiver(o = {}) {
     inject,
     setPaused,
     isPaused: () => state.paused,
+    pausedBy: () => state.pausedBy,
     hideMessage: (id) => { const m = state.messages.find((x) => x.id === id); if (m) { m.hidden = true; saveStore(); } },
     deleteMessage: (id) => { state.messages = state.messages.filter((x) => x.id !== id); saveStore(); },
     clearAll: () => { state.messages = []; saveStore(); },
