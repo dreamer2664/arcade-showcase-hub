@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LIM · Messaggi dell'evento — Liceo Casardi</title>
+  <meta name="description" content="La LIM dell'Open Day: i messaggi dei visitatori scorrono in una colonna accanto al video.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23101426'/%3E%3Crect x='4' y='6' width='24' height='20' fill='none' stroke='%23f1c675' stroke-width='2'/%3E%3Crect x='9' y='12' width='6' height='6' fill='%23f1c675'/%3E%3Crect x='18' y='12' width='5' height='2' fill='%2382e4c4'/%3E%3Crect x='18' y='16' width='5' height='2' fill='%2382e4c4'/%3E%3Crect x='9' y='21' width='14' height='2' fill='%23e9edf9'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/hub.css">
+  <link rel="stylesheet" href="css/lim.css">
+  <style>
+    /* ---- struttura LIM: video ~75% / colonna messaggi ~25% (min 320px) ---- */
+    html, body { overflow: hidden; }
+    #limWrap {
+      position: relative; z-index: 1; height: 100%;
+      display: flex; gap: 14px; padding: 14px;
+    }
+    /* video */
+    #limVideoBox {
+      flex: 1 1 auto; min-width: 0;
+      border: 2px solid var(--gold-deep); border-radius: var(--r-lg);
+      background: #05070f; overflow: hidden; position: relative;
+      display: flex; align-items: center; justify-content: center;
+    }
+    #limVideoBox video { width: 100%; height: 100%; object-fit: contain; display: block; }
+    /* placeholder pixel-art quando il video manca */
+    #limPlaceholder { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background:
+      radial-gradient(700px 420px at 50% 30%, rgba(241,198,117,0.10), transparent 65%),
+      repeating-linear-gradient(0deg, rgba(233,237,249,0.02) 0 1px, transparent 1px 40px),
+      repeating-linear-gradient(90deg, rgba(233,237,249,0.02) 0 1px, transparent 1px 40px),
+      #0c1020; }
+    #limPlaceholder.show { display: flex; }
+    #limPlaceholder .ph-title {
+      font-family: var(--px-font); font-size: clamp(14px, 2.2vw, 26px); color: var(--gold);
+      letter-spacing: 0.1em; text-align: center; line-height: 1.8;
+      text-shadow: 0 3px 0 rgba(0,0,0,0.6);
+    }
+    #limPlaceholder .ph-sub { font-family: var(--mono-font); font-size: 13px; color: var(--muted); text-align: center; max-width: 560px; line-height: 1.6; }
+    #limPlaceholder .chapters { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+    .ch-card {
+      width: 190px; background: var(--panel); border: 1px solid var(--line-soft);
+      border-top: 3px solid var(--gold); border-radius: 10px; padding: 14px 12px;
+      text-align: center; transition: transform 0.3s ease;
+    }
+    .ch-card:nth-child(2) { border-top-color: var(--mint); }
+    .ch-card:nth-child(3) { border-top-color: #9db4ff; }
+    .ch-card .px { font-family: var(--px-font); font-size: 9px; color: var(--gold); margin-bottom: 8px; }
+    .ch-card:nth-child(2) .px { color: var(--mint); }
+    .ch-card:nth-child(3) .px { color: #9db4ff; }
+    .ch-card .nm { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+    .ch-card .tm { font-family: var(--mono-font); font-size: 11px; color: var(--muted); }
+    .ch-card.live { transform: scale(1.07); box-shadow: 0 0 26px rgba(241,198,117,0.25); }
+    #limPlaceholder .ph-usb {
+      margin-top: 6px; display: flex; gap: 10px; align-items: center;
+      font-family: var(--mono-font); font-size: 12px; color: var(--muted);
+    }
+    /* scelta video da USB (solo pannello admin) */
+    #limUsbPick { display: none; }
+    /* colonna messaggi */
+    #limCol {
+      flex: 0 0 clamp(320px, 25vw, 520px);
+      display: flex; flex-direction: column; min-height: 0;
+      background: linear-gradient(180deg, rgba(21,27,48,0.85), rgba(16,20,38,0.85));
+      border: 2px solid var(--gold-deep); border-radius: var(--r-lg);
+      overflow: hidden;
+    }
+    #limColHead {
+      flex: 0 0 auto; padding: 12px 14px 10px; border-bottom: 1px solid var(--line);
+      display: flex; align-items: center; gap: 10px;
+    }
+    #limColHead h2 {
+      font-family: var(--px-font); font-size: 10px; color: var(--gold);
+      letter-spacing: 0.08em; flex: 1;
+    }
+    #limCount { font-family: var(--mono-font); font-size: 11px; color: var(--muted); }
+    #limConnDot {
+      width: 10px; height: 10px; border-radius: 3px; background: #6b7390; flex: 0 0 auto;
+    }
+    #limConnDot.on { background: var(--mint); box-shadow: 0 0 10px rgba(130,228,196,0.8); animation: pulse-dot 2s ease-in-out infinite; }
+    #limConnDot.off { background: #ff9d9d; box-shadow: 0 0 8px rgba(255,157,157,0.6); }
+    @keyframes pulse-dot { 50% { opacity: 0.55; } }
+    /* ticker */
+    #limTicker {
+      flex: 1 1 auto; min-height: 0; overflow: hidden;
+      display: flex; flex-direction: column; gap: 10px; padding: 12px;
+    }
+    .lim-msg {
+      flex: 0 0 auto;
+      background: rgba(12, 16, 32, 0.92); border: 1px solid var(--line-soft);
+      border-left: 3px solid var(--mint); border-radius: 10px;
+      padding: 10px 12px; animation: lim-in 0.45s ease both;
+    }
+    .lim-msg .who { font-family: var(--px-font); font-size: 8.5px; color: var(--gold); letter-spacing: 0.06em; margin-bottom: 6px; }
+    .lim-msg .txt { font-size: 15px; line-height: 1.45; word-break: break-word; }
+    .lim-msg.fresh { border-left-color: var(--gold); box-shadow: 0 0 18px rgba(241,198,117,0.18); }
+    .lim-msg.fading { opacity: 0.25; transition: opacity 0.6s ease; }
+    .lim-msg:nth-last-child(n+4) { opacity: 0.55; transition: opacity 0.6s ease; }
+    @keyframes lim-in {
+      from { opacity: 0; transform: translateY(-14px) scale(0.97); }
+      to   { opacity: 1; transform: none; }
+    }
+    /* empty state */
+    #limEmpty {
+      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 14px; text-align: center; padding: 20px;
+    }
+    #limEmpty .px { font-family: var(--px-font); font-size: 11px; color: var(--gold); letter-spacing: 0.08em; line-height: 2; }
+    #limEmpty .sub { font-family: var(--mono-font); font-size: 12px; color: var(--muted); line-height: 1.6; max-width: 260px; }
+    #limEmpty .arrow { font-size: 26px; color: var(--mint); animation: bob 1.6s ease-in-out infinite; }
+    @keyframes bob { 50% { transform: translateY(-7px); } }
+    /* pausa */
+    #limPaused {
+      display: none; position: absolute; inset: auto 14px 14px 14px; z-index: 5;
+      background: rgba(16,20,38,0.94); border: 1px solid var(--gold-deep); border-radius: 10px;
+      padding: 10px 14px; font-family: var(--px-font); font-size: 9px; color: var(--gold);
+      text-align: center; letter-spacing: 0.06em;
+    }
+    #limPaused.show { display: block; }
+    /* cursore che si nasconde dopo 3 s */
+    body.idle, body.idle * { cursor: none !important; }
+    /* pannello admin (nascosto: tripla click sul contatore) */
+    #limAdmin {
+      display: none; position: fixed; inset: 0; z-index: 300;
+      background: rgba(6,8,16,0.8); backdrop-filter: blur(3px);
+      align-items: center; justify-content: center; padding: 16px;
+    }
+    #limAdmin.open { display: flex; }
+    .admin-panel {
+      width: min(640px, 96vw); max-height: 92vh; overflow-y: auto;
+      background: linear-gradient(180deg, var(--panel), var(--navy) 75%);
+      border: 2px solid var(--gold-deep); border-radius: var(--r-lg);
+      padding: 16px 18px 18px;
+    }
+    .admin-panel h3 { font-family: var(--px-font); font-size: 11px; color: var(--gold); margin-bottom: 12px; letter-spacing: 0.06em; }
+    .admin-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .admin-row button, .admin-row a.adm-link {
+      font-family: var(--px-font); font-size: 9px; letter-spacing: 0.05em;
+      color: var(--text); background: var(--panel-2); border: 1px solid var(--line);
+      border-bottom-width: 3px; border-radius: 8px; padding: 9px 12px; cursor: pointer;
+      text-decoration: none; display: inline-block;
+    }
+    .admin-row button:hover, .admin-row a.adm-link:hover { filter: brightness(1.15); }
+    .admin-row button.danger { color: #ffb3b3; border-color: #7a3535; }
+    .admin-row button.warn { color: var(--gold); }
+    #admList { max-height: 46vh; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+    .adm-item {
+      display: flex; align-items: center; gap: 8px; background: rgba(12,16,32,0.8);
+      border: 1px solid var(--line-soft); border-radius: 8px; padding: 7px 9px;
+    }
+    .adm-item .who { font-family: var(--px-font); font-size: 8px; color: var(--gold); flex: 0 0 auto; }
+    .adm-item .txt { font-size: 12.5px; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .adm-item .acts { display: flex; gap: 6px; flex: 0 0 auto; }
+    .adm-item .acts button {
+      font-size: 11px; background: none; border: 1px solid var(--line-soft); color: var(--muted);
+      border-radius: 5px; padding: 3px 7px; cursor: pointer; font-family: var(--mono-font);
+    }
+    .adm-item .acts button:hover { color: var(--text); border-color: var(--line); }
+    .adm-item.hidden-msg .txt { text-decoration: line-through; opacity: 0.5; }
+    #admStats { font-family: var(--mono-font); font-size: 11px; color: var(--muted); margin-top: 10px; line-height: 1.6; }
+    /* diagnostica (dentro admin) */
+    #diagPanel { display: none; margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 12px; }
+    #diagPanel.show { display: block; }
+    .diag-row { display: flex; align-items: center; gap: 10px; padding: 7px 4px; border-bottom: 1px solid var(--line-soft); font-family: var(--mono-font); font-size: 12px; }
+    .diag-row .light { width: 12px; height: 12px; border-radius: 3px; background: #6b7390; flex: 0 0 auto; }
+    .diag-row.ok .light { background: var(--mint); box-shadow: 0 0 8px rgba(130,228,196,0.7); }
+    .diag-row.bad .light { background: #ff9d9d; box-shadow: 0 0 8px rgba(255,157,157,0.6); }
+    .diag-row .nm { flex: 1; }
+    .diag-row .ms { color: var(--muted); }
+    /* schermata "senza chiave" */
+    #limNoKey { display: none; position: fixed; inset: 0; z-index: 250; background: rgba(6,8,16,0.94); align-items: center; justify-content: center; padding: 24px; }
+    #limNoKey.show { display: flex; }
+    #limNoKey .box { max-width: 520px; text-align: center; }
+    #limNoKey .px { font-family: var(--px-font); font-size: 12px; color: var(--gold); line-height: 2; margin-bottom: 14px; }
+    #limNoKey .sub { font-family: var(--mono-font); font-size: 13px; color: var(--muted); line-height: 1.7; }
+  </style>
+</head>
+<body>
+
+  <div id="limWrap">
+    <!-- ============ VIDEO (75%) ============ -->
+    <div id="limVideoBox">
+      <video id="limVideo" loop muted playsinline preload="auto" aria-label="Video dell'evento"></video>
+
+      <!-- placeholder pixel-art: 3 capitoli dell'evento -->
+      <div id="limPlaceholder" aria-hidden="true">
+        <div class="ph-title">◆ OPEN DAY<br>LICEO CASARDI ◆</div>
+        <div class="chapters">
+          <div class="ch-card" data-ch="0">
+            <div class="px">CAPITOLO 1</div>
+            <div class="nm">I Progetti</div>
+            <div class="tm">~ 2–3 minuti</div>
+          </div>
+          <div class="ch-card" data-ch="1">
+            <div class="px">CAPITOLO 2</div>
+            <div class="nm">Come li abbiamo fatti</div>
+            <div class="tm">~ 1 minuto</div>
+          </div>
+          <div class="ch-card" data-ch="2">
+            <div class="px">CAPITOLO 3</div>
+            <div class="nm">Il Team</div>
+            <div class="tm">~ 30 secondi</div>
+          </div>
+        </div>
+        <div class="ph-sub">Il video comparirà qui appena disponibile.<br>Puoi selezionarlo subito da USB (pannello admin → "Scegli video").</div>
+        <div class="ph-usb">
+          <input type="file" id="limUsbPick" accept="video/mp4,video/webm,video/ogg" aria-label="Scegli video da USB">
+        </div>
+      </div>
+
+      <div id="limPaused">◆ LIM IN PAUSA — gli invii riprenderanno tra poco ◆</div>
+    </div>
+
+    <!-- ============ COLONNA MESSAGGI (25%) ============ -->
+    <aside id="limCol" aria-label="Messaggi sulla LIM">
+      <div id="limColHead">
+        <h2>HALL OF FAME</h2>
+        <span id="limCount" title="tripla click = pannello admin">0</span>
+        <span id="limConnDot" title="Stato connessione"></span>
+      </div>
+      <div id="limTicker">
+        <div id="limEmpty">
+          <div class="px">SCRIVI<br>SULLA LIM!</div>
+          <div class="arrow">◆◆◆</div>
+          <div class="sub">I messaggi compaiono qui in tempo reale mentre girate per le station. Siate gentili: finisce su questo schermo.</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ============ SCHERMATA SENZA CHIAVE ============ -->
+  <div id="limNoKey" role="alertdialog" aria-label="Chiave evento mancante">
+    <div class="box">
+      <div class="px">◆ CHIAVE EVENTO MANCANTE ◆</div>
+      <div class="sub">
+        Questa LIM ha bisogno del link con la chiave dell'evento (finisce dopo <b>#k=</b>).
+        Chiedilo all'organizzatore oppure genera i link con:<br><br>
+        <code>node scripts/make_event_links.mjs</code>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ PANNELLO ADMIN (nascosto) ============ -->
+  <div id="limAdmin" role="dialog" aria-modal="true" aria-label="Pannello amministrazione LIM">
+    <div class="admin-panel">
+      <h3>◆ ADMIN LIM ◆</h3>
+      <div class="admin-row">
+        <button type="button" id="admPause" class="warn">PAUSA INVII</button>
+        <button type="button" id="admClear" class="danger">SVUOTA TUTTO</button>
+        <button type="button" id="admDiag">DIAGNOSTICA RELAY</button>
+        <button type="button" id="admClose">CHIUDI</button>
+      </div>
+      <div class="admin-row">
+        <input type="file" id="admVideo" accept="video/mp4,video/webm,video/ogg" aria-label="Scegli video da USB">
+      </div>
+      <div id="admList" aria-label="Ultimi messaggi"></div>
+      <div id="admStats"></div>
+      <div id="diagPanel"></div>
+    </div>
+  </div>
+
+  <!-- config unica LIM (script classico: window.LIM_CONFIG) -->
+  <script src="lim.config.js"></script>
+  <!-- la pagina LIM: ricezione, validazione, ticker, admin, diagnostica -->
+  <script type="module" src="js/lim/lim-page.js"></script>
+</body>
+</html>

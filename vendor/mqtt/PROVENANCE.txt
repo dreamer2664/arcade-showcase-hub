@@ -1,0 +1,10 @@
+MQTT.JS — vendored browser ESM bundle (NESSUNA CDN)
+====================================================
+File:      mqtt.esm.js  (ESM self-contained, default export = lib mqtt)
+Pacchetto: mqtt@5.17.0 (npm)
+Licenza:   MIT — Copyright (c) 2017-2024 MQTT.js contributors
+Origine:   https://github.com/mqttjs/MQTT.js  (dist/mqtt.esm.js)
+Data vendor: 2026-12-02
+Uso:         sistema "Messaggi sulla LIM" — transport MQTT-over-WebSocket
+             (vendorizzato qui per funzionare offline e senza CDN)
+Aggiornare:  npm i mqtt@latest  →  copiare dist/mqtt.esm.js in questo file
