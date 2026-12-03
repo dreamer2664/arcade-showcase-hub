@@ -170,7 +170,7 @@ function build() {
   inKey.type = 'text';
   inKey.autocomplete = 'off';
   inKey.spellcheck = false;
-  inKey.placeholder = 'es. ESEMPIO000000000000000';
+  inKey.placeholder = 'es. ESEMPIO000000000000000';  /* esempio FINTO 22 char — mai la chiave reale */
   inKey.addEventListener('keydown', (e) => { if (e.key === 'Enter') useManualKey(); });
   const goKey = el('button', 'lim-keybox-go', 'USA QUESTA CHIAVE');
   goKey.id = 'limKeyUse';
