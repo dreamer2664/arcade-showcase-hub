@@ -85,7 +85,7 @@ window.LIM_CONFIG_OVERRIDE = {
   const pageErrors = [];
   page.on('pageerror', (e) => pageErrors.push(String(e)));
   await page.addInitScript(OVERRIDE);
-  await page.goto(`${HUB}/lim.html#k=${KEY}`, { waitUntil: 'domcontentloaded' });
+  await page.goto(`${HUB}/lim.html?debug=1#k=${KEY}`, { waitUntil: 'domcontentloaded' });
   await page.waitForTimeout(1200);
 
   const ready = await page.evaluate(() => !!window.__LIM_RECEIVER?.state?.keyPresent);

@@ -229,8 +229,9 @@ export async function createLimClient(o = {}) {
     if (state.lastHeartbeatAt > 0) {
       return (Date.now() - state.lastHeartbeatAt) < staleMs ? 'online' : 'offline';
     }
-    /* mai visto un heartbeat: se il trasporto attivo è ntfy (publish-only) lo
-       stato della LIM NON è osservabile → 'unknown' (invio senza conferma) */
+    /* mai visto un heartbeat: se il trasporto attivo è ntfy lo stato della LIM
+       NON è osservabile (SSE può non partire: budget o relay irraggiungibile)
+       → 'unknown': l'invio resta possibile ma onestamente non confermato */
     if (active && active.spec.kind === 'ntfy') return 'unknown';
     return 'offline';
   };
@@ -255,6 +256,21 @@ export async function createLimClient(o = {}) {
     get lastHbPayload() { return state.lastHbPayload; },
     statuses: () => (active ? { [active.spec.id]: active.t.status() } : {}),
     activeId: () => (active ? active.spec.id : null),
+    /* apre SUBITO il primo trasporto (il pannello lo chiama all'apertura):
+       senza connessione non c'è heartbeat da vedere. Ritorna null SOLO se
+       davvero non c'è trasporto; se il primo fallisce (firewall!) il client
+       avanza da solo fino al primo raggiungibile, con un limite di tentativi. */
+    connect: async () => {
+      for (let i = 0; i < specs.length; i++) {
+        const a = await getActive();
+        if (a) {
+          if (a.t.status() === 'online') return a.spec.id;
+          if (a.spec.kind === 'ntfy') return a.spec.id;   // publish-only: ok
+        }
+        closeActive();
+      }
+      return null;
+    },
     close,
   };
 }

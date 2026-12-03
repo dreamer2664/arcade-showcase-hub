@@ -182,7 +182,12 @@ function createNtfyTransport(spec, ctx) {
     const id = String(msgObj.id || '');
     if (id && seenIds.has(id)) return;      // dedup SSE/polling
     if (id) { seenIds.add(id); if (seenIds.size > 400) seenIds.delete(seenIds.values().next().value); }
-    if (typeof msgObj.message === 'string') onRaw && onRaw(key, msgObj.message, spec.id);
+    if (typeof msgObj.message === 'string') {
+      /* l.onRaw del client è async (apre la busta con WebCrypto): un reject non
+         gestito qui uccide in silenzio tutto il trasporto → catch esplicito */
+      try { Promise.resolve(onRaw && onRaw(key, msgObj.message, spec.id)).catch(() => {}); }
+      catch (_) {}
+    }
     if (typeof msgObj.time === 'number' && msgObj.time > lastPollTs) lastPollTs = msgObj.time;
   };
 

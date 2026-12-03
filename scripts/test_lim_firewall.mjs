@@ -66,15 +66,15 @@ window.LIM_CONFIG_OVERRIDE = {
   const limAErrors = [];
   limA.on('pageerror', (e) => limAErrors.push(String(e)));
   await limA.addInitScript(FW_OVERRIDE);
-  await limA.goto(`${HUB1}/lim.html#k=${KEY_A}`, { waitUntil: 'domcontentloaded' });
+  await limA.goto(`${HUB1}/lim.html?debug=1#k=${KEY_A}`, { waitUntil: 'domcontentloaded' });
   await limA.waitForTimeout(1200);
 
   const hubA = await browser.newPage({ viewport: { width: 1280, height: 720 } });
   await hubA.addInitScript(FW_OVERRIDE);
-  await hubA.goto(`${HUB1}/index.html#k=${KEY_A}`, { waitUntil: 'domcontentloaded' });
+  await hubA.goto(`${HUB1}/index.html?debug=1#k=${KEY_A}`, { waitUntil: 'domcontentloaded' });
   await hubA.waitForSelector('#limLaunch', { timeout: 15000 });
   await hubA.click('#limLaunch');
-  await hubA.waitForFunction(() => window.__LIM?.client?.limOnline?.() === true, null, { timeout: 25000 });
+  await hubA.waitForFunction(() => window.__LIM?.client?.activeId?.() === 'ntfy-local', null, { timeout: 25000 });
 
   const sendA = await hubA.evaluate(async () => {
     const c = window.__LIM.client;
@@ -88,6 +88,10 @@ window.LIM_CONFIG_OVERRIDE = {
 
   /* diagnostica: mqtt rosso, ntfy verde (triple click su #limCount = admin) */
   for (let i = 0; i < 3; i++) { await limA.click('#limCount'); await limA.waitForTimeout(150); }
+  await limA.waitForSelector('#limPin.show', { timeout: 3000 });
+  await limA.fill('#limPinInput', '2468');
+  await limA.click('#limPin button');
+  await limA.waitForSelector('#limAdmin.open', { timeout: 3000 });
   await limA.click('#admDiag');
   let diagA = [];
   for (let i = 0; i < 60; i++) {
@@ -124,11 +128,11 @@ window.LIM_CONFIG_OVERRIDE = {
   const limBErrors = [];
   limB.on('pageerror', (e) => limBErrors.push(String(e)));
   await limB.addInitScript(PUB_OVERRIDE);
-  await limB.goto(`${HUB1}/lim.html#k=${KEY_B}`, { waitUntil: 'domcontentloaded' });
+  await limB.goto(`${HUB1}/lim.html?debug=1#k=${KEY_B}`, { waitUntil: 'domcontentloaded' });
 
   const hubB = await browser.newPage({ viewport: { width: 1280, height: 720 } });
   await hubB.addInitScript(PUB_OVERRIDE);
-  await hubB.goto(`${HUB2}/index.html#k=${KEY_B}`, { waitUntil: 'domcontentloaded' });
+  await hubB.goto(`${HUB2}/index.html?debug=1#k=${KEY_B}`, { waitUntil: 'domcontentloaded' });
   await hubB.waitForSelector('#limLaunch', { timeout: 20000 });
   await hubB.click('#limLaunch');
 
@@ -137,10 +141,15 @@ window.LIM_CONFIG_OVERRIDE = {
   for (let i = 0; i < 60 && !(onlineLimb && onlineHubB); i++) {
     await hubB.waitForTimeout(500);
     onlineLimb = await limB.evaluate(() => document.getElementById('limConnDot')?.classList.contains('on') === true);
-    onlineHubB = await hubB.evaluate(() => window.__LIM?.client?.limOnline?.() === true);
+    /* l'hub su ntfy.sh NON può vedere la LIM (publish-only): lo stato onesto
+       è 'unknown' = trasporto attivo e non offline, invio possibile */
+    onlineHubB = await hubB.evaluate(() => {
+      const c = window.__LIM?.client;
+      return !!c && c.activeId() === 'ntfy-pub' && c.limState() !== 'offline';
+    });
   }
   ok('B: LIM online su ntfy.sh (443)', onlineLimb === true);
-  ok('B: hub online su ntfy.sh (443)', onlineHubB === true);
+  ok('B: hub su ntfy.sh: trasporto attivo, stato non offline (unknown atteso)', onlineHubB === true);
 
   /* direzione LIM→PC (443): la LIM pubblica il heartbeat su limmsg/<id>/hb.
      Lo osserviamo da Node via SSE di ntfy.sh (poll) → prova il path 443
@@ -221,7 +230,12 @@ window.LIM_CONFIG_OVERRIDE = {
   const RE = /localhost|127\.0\.0\.1|192\.168\.|\b10\.\d{1,3}\.\d{1,3}\.\d{1,3}\b|\b172\.(1[6-9]|2\d|3[01])\./;
   for (const f of files) {
     const src = readFileSync(join(ROOT, f), 'utf8');
-    src.split('\n').forEach((line, i) => {
+    /* i COMMENTI possono citare localhost (es. "su http non-localhost"):
+       conta solo il CODE — togliamo i commenti di riga e di blocco */
+    const code = src
+      .replace(/\/\*[\s\S]*?\*\//g, '')
+      .split('\n').map((l) => l.replace(/\/\/.*$/, '')).join('\n');
+    code.split('\n').forEach((line, i) => {
       if (RE.test(line)) bad.push(`${f}:${i + 1}: ${line.trim().slice(0, 70)}`);
     });
   }

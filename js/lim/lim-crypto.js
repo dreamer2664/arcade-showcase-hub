@@ -87,7 +87,10 @@ function concat(...parts) {
 /** HKDF-Extract (RFC 5869 §2.2): PRK = HMAC-Hash(salt, IKM). Esportato per
     i vettori di test RFC (salt vuoto = 32 zero, come da spec). */
 export async function hkdfExtract(ikm, salt) {
-  const saltBytes = (salt === undefined || salt === null) ? new Uint8Array(32) : salt;
+  let saltBytes = (salt === undefined || salt === null) ? new Uint8Array(32) : salt;
+  /* saltVuoto (lunghezza 0) = 32 zero anche qui: WebCrypto rifiuta chiavi
+     HMAC di lunghezza zero ("Zero-length key is not supported") */
+  if (saltBytes.length === 0) saltBytes = new Uint8Array(32);
   return hmacRaw(saltBytes, ikm);
 }
 

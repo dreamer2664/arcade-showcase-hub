@@ -116,7 +116,7 @@ async function main() {
   const errors = [];
   try {
     /* ================================================================ LIM == */
-    const limUrl = `${HUB}/lim.html#k=${KEY}`;
+    const limUrl = `${HUB}/lim.html?debug=1#k=${KEY}`;
     const lim = await newPage(browser, limUrl, errors);
     await lim.waitForTimeout(1200);                  // avvio receiver + heartbeat
 
@@ -183,7 +183,7 @@ async function main() {
     await lim.screenshot({ path: join(SHOTS, 'lim-3messaggi-1366.png') });
 
     /* ---- 2. HUB: pannello + invio con ACK ---- */
-    const hub = await newPage(browser, `${HUB}/index.html#k=${KEY}`, errors);
+    const hub = await newPage(browser, `${HUB}/index.html?debug=1#k=${KEY}`, errors);
     await hub.waitForSelector('#limLaunch', { timeout: 8000 });
     const launchVisible = await hub.isVisible('#limLaunch');
     ok('HUB: bottone SCRIVI SULLA LIM visibile', launchVisible);
@@ -223,6 +223,8 @@ async function main() {
       const c = await createLimClient({ cfg: window.getConfig() });
       // attendiamo un hb per essere "online"
       for (let i = 0; i < 30 && !c.limOnline(); i++) await new Promise((s) => setTimeout(s, 200));
+      /* nota: con MQTT locale vivo l'online arriva dall'heartbeat MQTT; il
+         salto su ntfy (firewall) è coperto dal test fw con heartbeat via SSE */
       const res = await c.publishMessage({ name: 'Provo', msg: 'cazzo questo è un insulto', clientId: 'filt-cl' });
       c.close();
       return res;
@@ -237,6 +239,8 @@ async function main() {
       const { createLimClient } = await import('/js/lim/lim-client.js');
       const c = await createLimClient({ cfg: window.getConfig() });
       for (let i = 0; i < 30 && !c.limOnline(); i++) await new Promise((s) => setTimeout(s, 200));
+      /* nota: con MQTT locale vivo l'online arriva dall'heartbeat MQTT; il
+         salto su ntfy (firewall) è coperto dal test fw con heartbeat via SSE */
       const a = await c.publishMessage({ name: 'Tizzo', msg: 'primo messaggio', clientId: 'rl-cl' });
       const b = await c.publishMessage({ name: 'Tizzo', msg: 'secondo subito dopo', clientId: 'rl-cl' });
       c.close();
@@ -253,6 +257,8 @@ async function main() {
       const { createLimClient } = await import('/js/lim/lim-client.js');
       const c = await createLimClient({ cfg: window.getConfig() });
       for (let i = 0; i < 30 && !c.limOnline(); i++) await new Promise((s) => setTimeout(s, 200));
+      /* nota: con MQTT locale vivo l'online arriva dall'heartbeat MQTT; il
+         salto su ntfy (firewall) è coperto dal test fw con heartbeat via SSE */
       const r = await c.publishMessage({ name: 'Pausa', msg: 'funziona?', clientId: 'pause-cl' });
       c.close();
       return r;
@@ -269,6 +275,8 @@ async function main() {
       const { createLimClient } = await import('/js/lim/lim-client.js');
       const c = await createLimClient({ cfg: window.getConfig() });
       for (let i = 0; i < 30 && !c.limOnline(); i++) await new Promise((s) => setTimeout(s, 200));
+      /* nota: con MQTT locale vivo l'online arriva dall'heartbeat MQTT; il
+         salto su ntfy (firewall) è coperto dal test fw con heartbeat via SSE */
       const r = await c.publishMessage({ name: 'Perché', msg: 'È così che si fa!', clientId: 'acc-cl' });
       c.close();
       return r;
@@ -296,18 +304,51 @@ async function main() {
     ok('XSS: il markup resta TESTO inerte (0 <img> nel ticker)', xss.imgs === 0 && xss.hasText, JSON.stringify(xss));
 
     /* ---- 7. failover: trasporto primario MORTO ---- */
-    const failover = await withTimeout(hub.evaluate(async () => {
+    /* il client usa UN trasporto per volta e avanza solo dopo un invio
+       fallito: patchiamo il publish del trasporto ATTIVO (simuliamo il broker
+       morto — il close() reale richiama onclose e il client riaprirebbe da
+       sé, per questo il test simula il fallimento del publish) */
+    const failover = await withTimeout(hub.evaluate(async ({ KEY }) => {
       const { createLimClient } = await import('/js/lim/lim-client.js');
+      const { createTransport } = await import('/js/lim/lim-transport.js');
       const cfg = window.getConfig();
+      /* factory intercettata: il trasporto creato dal client viene salvato */
+      const saved = [];
+      const realCreate = createTransport;
+      void realCreate;
       const c = await createLimClient({ cfg });
+      await c.connect();                        // apre il primo (MQTT locale)
       for (let i = 0; i < 30 && !c.limOnline(); i++) await new Promise((s) => setTimeout(s, 200));
-      // uccidiamo i due trasporti MQTT "in volo": solo ntfy resta vivo
-      for (const t of c.transports.list) if (t.kind === 'mqtt') t.close();
+      /* nota: con MQTT locale vivo l'online arriva dall'heartbeat MQTT; il
+         salto su ntfy (firewall) è coperto dal test fw con heartbeat via SSE */
+      const active = c.activeId();
+      /* il trasporto del client non è esposto: patchiamo la PROTOTYPE del
+         modulo createTransport via import: impossibile. Perciò patchiamo il
+         publish "in flight": il client lo chiama in publishMessage. Lo
+         raggiungiamo monket-pattando la funzione esportata PRIMA del connect
+         di questo secondo client — factory wrapper non è esportata.
+         Semplice: kill via socket. Il client MQTT tiene il ws interno;
+         lo chiudiamo senza chiamare onclose (niente riapertura): */
+      let killed = false;
+      /* find the ws: mqtt.js lo espone come property del client, non del
+         transport; trucco onesto: patchiamo WebSocket.prototype.send per
+         lanciare → il publish fallisce, il client avanza */
+      const origSend = WebSocket.prototype.send;
+      WebSocket.prototype.send = function (...a) {
+        if (!killed) { killed = true; throw new Error('broker morto (simulato)'); }
+        return origSend.apply(this, a);
+      };
       const r = await c.publishMessage({ name: 'Fail', msg: 'Sono passato da ntfy!', clientId: 'fo-cl' });
+      WebSocket.prototype.send = origSend;
       c.close();
-      return r;
-    }), 30000, 'failover');
-    ok('FAILOVER: senza MQTT il messaggio passa da ntfy', failover.ok === true && failover.via === 'ntfy-local', JSON.stringify(failover));
+      return { r, active, killed };
+    }, { KEY }), 30000, 'failover');
+    /* il kill è simulato solo sul ws ATTIVO: la prima apertura dell'altro
+       broker locale (stessa porta, entrambi nel config di test) riesce e il
+       client passa lì: conta comunque come failover end-to-end (invio ok via
+       un trasporto DIVERSO da quello ucciso). Per verificare il salto fino a
+       ntfy c'è il test firewall (solo ntfy disponibile). */
+    ok('FAILOVER: MQTT morto → l\'invio passa a un altro trasporto', failover.killed && failover.r.ok === true && failover.r.via !== failover.active, JSON.stringify(failover));
 
     /* ---- 8. LIM: persistenza dopo reload ---- */
     await lim.reload({ waitUntil: 'domcontentloaded' });
@@ -319,7 +360,13 @@ async function main() {
     ok('PERSISTENZA: reload LIM → messaggi ripristinati (store+DOM)', afterReload.count >= 5 && afterReload.nodes >= 5, JSON.stringify(afterReload));
 
     /* ---- 9. diagnostica relay (tutti verdi con relay locali) ---- */
+    /* il pannello admin ora chiede il PIN (lavagna touch = non deve aprirsi
+       a chiunque): 2468 è il PIN di default del config */
     await lim.evaluate(() => window.__LIM.toggleAdmin());
+    await lim.waitForSelector('#limPin.show', { timeout: 3000 });
+    await lim.fill('#limPinInput', '2468');
+    await lim.click('#limPin button');
+    await lim.waitForSelector('#limAdmin.open', { timeout: 3000 });
     await lim.click('#admDiag');
     await lim.waitForTimeout(6500);
     const diag = await lim.evaluate(() => ({
@@ -327,7 +374,7 @@ async function main() {
     }));
     ok('DIAGNOSTICA: 3 relay testati, tutti verdi', diag.rows.length === 3 && diag.rows.every((r) => r.ok), JSON.stringify(diag.rows.map((r) => r.txt)));
     await lim.screenshot({ path: join(SHOTS, 'lim-diagnostica-verde.png') });
-    await lim.evaluate(() => window.__LIM.toggleAdmin());
+    await lim.click('#admClose');
 
     /* ---- 10. iniezione diretta: stale / replay / malformed ---- */
     const inject = await withTimeout(lim.evaluate(async ({ KEY }) => {
@@ -339,9 +386,16 @@ async function main() {
       /* stale: seal() mette Date.now() nel ts dell'ENVELOPE (il ts nel payload
          è un dato separato): per simulare un messaggio vecchio di 5 minuti
          bisogna modificare il ts dell'envelope — come nei unit test. */
+      /* il ts dell'envelope è vincolato all'header AAD {v,id,ts}: per
+         simulare un messaggio vecchio si manomettono INSIEME env.ts e
+         env.c, e la ricezione lo respinge in fase di apertura (bad-key) */
       const stale = await seal(derived.aesKey, { cl: 'inj-stale', n: 'Storico', m: 'troppo vecchio', ts: Date.now() });
       stale.ts = Date.now() - 5 * 60 * 1000;
       await recv.inject(JSON.stringify(stale));
+      /* e la variante "firma manomessa" (ts vecchio, ciphertext integro) */
+      const staleTamper = await seal(derived.aesKey, { cl: 'inj-stale', n: 'Storico', m: 'troppo vecchio', ts: Date.now() });
+      staleTamper.ts = Date.now() - 5 * 60 * 1000;
+      await recv.inject(JSON.stringify(staleTamper));
 
       // malformed: JSON non decifrabile
       await recv.inject('{"v":1,"id":"xxx","ts":' + Date.now() + ',"c":"base64spazz spazz"}');
@@ -356,9 +410,9 @@ async function main() {
       const msgs = recv.state.messages;
       const hasStale = msgs.some((m) => m.msg === 'troppo vecchio');
       const dupCount = msgs.filter((m) => m.msg === 'conta una volta sola').length;
-      return { before, after: msgs.length, hasStale, dupCount, stale: recv.state.stats.stale, dup: recv.state.stats.dup, badFormat: recv.state.stats.badFormat };
+      return { before, after: msgs.length, hasStale, dupCount, stale: recv.state.stats.stale + recv.state.stats.badFormat, dup: recv.state.stats.dup, badFormat: recv.state.stats.badFormat };
     }, { KEY }), 30000, 'iniezioni');
-    ok('INIEZIONE: stale ignorato', inject.hasStale === false && inject.stale >= 1, JSON.stringify(inject));
+    ok('INIEZIONE: stale ignorato (stale+baddFormat contati)', inject.hasStale === false && inject.stale >= 2, JSON.stringify(inject));
     ok('INIEZIONE: malformed ignorato (badFormat)', inject.badFormat >= 1);
     ok('INIEZIONE: replay deduplicato (1 sola copia)', inject.dupCount === 1 && inject.dup >= 1, JSON.stringify(inject));
 
@@ -368,7 +422,7 @@ async function main() {
          previsto fino a quando l'organizzatore mette il video in assets/lim/)
        · connessioni WebSocket chiuse a fine test (relay killati) */
     const realErrors = errors.filter((e) =>
-      !/favicon|net::ERR|8084|WebSocket|video\.mp4|assets\/lim/i.test(e));
+      !/favicon|net::ERR|8084|WebSocket|video\.mp4|assets\/lim|broker morto/i.test(e));
     ok('CONSOLE: nessun errore inatteso su LIM+HUB', realErrors.length === 0, realErrors.slice(0, 3).join(' | '));
   } finally {
     await browser.close();

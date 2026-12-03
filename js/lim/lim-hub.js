@@ -260,6 +260,9 @@ async function openPanel() {
       onHb: renderStatus,
       onStatus: renderStatus,
     });
+    /* connessione immediata: lo stato "LIM collegata" dipende dal primo
+       heartbeat, che arriva solo se il trasporto è aperto */
+    try { await state.client.connect(); } catch (_) {}
   }
   renderStatus();
   updateSendEnabled();
