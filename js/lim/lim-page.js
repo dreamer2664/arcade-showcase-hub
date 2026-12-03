@@ -511,18 +511,48 @@ setInterval(() => {
   chIdx = (chIdx + 1) % 3;
 }, 2600);
 
-/* ------------------------------------------------------------ wake lock ---- */
+/* ------------------------------------------------------------ wake lock ----
+   Schermo acceso SOLO da pagina (i PC scuola sono account studente: niente
+   impostazioni di alimentazione, niente installazioni):
+     1. Wake Lock API (Chrome/Edge/Firefox recenti, secure context);
+     2. fallback «NoSleep»: video muto in loop (assets/lim/nosleep.mp4, ~3 KB,
+        vendorizzato nel repo — la chiavetta USB può essere bloccata): un
+        video in riproduzione tiene lo schermo acceso senza toccare nulla di
+        sistema. Il video LIM invece resta assets/lim/video.mp4 nel repo. */
+let nosleepEl = null;
+let visListenerAdded = false;
+function nosleepFallback() {
+  if (nosleepEl) return;
+  nosleepEl = document.createElement('video');
+  nosleepEl.src = 'assets/lim/nosleep.mp4';
+  nosleepEl.muted = true;
+  nosleepEl.loop = true;
+  nosleepEl.setAttribute('playsinline', '');
+  nosleepEl.setAttribute('aria-hidden', 'true');
+  nosleepEl.style.cssText = 'position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:0.01;pointer-events:none;z-index:-1';
+  document.body.append(nosleepEl);
+  nosleepEl.play().catch(() => { /* autoplay bloccato: riprova alla 1ª interazione */ });
+}
 async function keepAwake() {
-  try {
-    if ('wakeLock' in navigator) {
+  if ('wakeLock' in navigator) {
+    try {
       await navigator.wakeLock.request('screen');
-      document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible') keepAwake();
-      });
-    }
-  } catch (_) { /* non disponibile: non è critico */ }
+      if (!visListenerAdded) {
+        visListenerAdded = true;
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') keepAwake();
+        });
+      }
+      return;                                   // Wake Lock ok: niente video
+    } catch (_) { /* negato/non supportato → fallback video */ }
+  }
+  nosleepFallback();
 }
 keepAwake();
+/* autoplay bloccato: al primo click/tasto il video NoSleep riparte */
+['pointerdown', 'keydown'].forEach((ev) => window.addEventListener(ev, () => {
+  if (nosleepEl && nosleepEl.paused) nosleepEl.play().catch(() => {});
+}, { once: true, passive: true }));
 
 /* ----------------------------------------------------- cursore idle 3 s ---- */
 let idleTimer = null;
