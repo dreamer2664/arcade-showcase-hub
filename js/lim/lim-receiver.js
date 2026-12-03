@@ -52,6 +52,9 @@ export function createReceiver(o = {}) {
   };
   const lastPerClient = new Map();   // clientId → ts ultimo accettato
   const globalWindow = [];           // ts accettati negli ultimi 60 s
+  const inFlight = new Set();        // id in elaborazione: due copie dello STESSO
+                                     // messaggio (es. mqtt+ntfy insieme) non devono
+                                     // passare entrambi il controllo seen (race)
   let hbTimer = null;
   let aesKey = null;
   let transports = { list: [], byId: {}, statuses: () => ({}), closeAll: () => {} };
@@ -123,11 +126,13 @@ export function createReceiver(o = {}) {
       state.stats.stale++;                                   // replay/vecchio: scarta
       return;
     }
-    if (state.seen.has(envelope.id)) {
+    if (state.seen.has(envelope.id) || inFlight.has(envelope.id)) {
       state.stats.dup++;
       ack(transportId, { ok: true, id: envelope.id, dup: true });  // ri-ACK, niente ripetizione
       return;
     }
+    inFlight.add(envelope.id);
+    try {
     const cl = typeof payload.cl === 'string' ? payload.cl.slice(0, 40) : '';
     const n = typeof payload.n === 'string' ? payload.n : '';
     const m = typeof payload.m === 'string' ? payload.m : '';
@@ -167,6 +172,14 @@ export function createReceiver(o = {}) {
     lastPerClient.set(cl, now);
     globalWindow.push(now);
     state.seen.add(envelope.id);
+    /* tetto MEMORIA (il cap del salvataggio non basta: l'evento dura 8 h):
+       il Set è in ordine di inserimento → elimina i più vecchi */
+    if (state.seen.size > L.seenMax) {
+      for (const oldId of state.seen) {
+        state.seen.delete(oldId);
+        if (state.seen.size <= L.seenMax) break;
+      }
+    }
     const msg = { id: envelope.id, ts: envelope.ts, name: verdict.name, msg: verdict.msg, hidden: false, via: transportId };
     state.messages.push(msg);
     if (state.messages.length > L.storeMax) state.messages = state.messages.slice(-L.storeMax);
@@ -174,6 +187,9 @@ export function createReceiver(o = {}) {
     state.stats.displayed++;
     ack(transportId, { ok: true, id: envelope.id });
     o.onMessage && o.onMessage(msg);
+    } finally {
+      inFlight.delete(envelope.id);
+    }
   }
 
   /* ---------------------------------------------------------------- avvio -- */

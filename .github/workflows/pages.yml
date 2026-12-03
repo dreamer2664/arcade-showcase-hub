@@ -1,0 +1,55 @@
+# ============================================================================
+# Pages · pubblicazione dell'hub come sito statico
+# ----------------------------------------------------------------------------
+# One-click per chi pubblica (vedi SETUP_LIM.md §4):
+#   1. Settings → Pages → Build and deployment → Source: "GitHub Actions"
+#   2. push su main (oppure Actions → "Deploy Hub" → Run workflow)
+# Il sito è la root del repo (index.html, lim.html, js/, css/, vendor/, …):
+# nessun build step — è tutto statico e già relative-path.
+# ============================================================================
+name: Deploy Hub a GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Prepara il sito statico (_site)
+        run: |
+          mkdir -p _site
+          # solo ciò che serve al browser: HTML, CSS, JS, font, vendor, progetti
+          cp index.html lim.html _site/
+          cp -r css js fonts vendor projects assets _site/
+          cp projects.config.js lim.config.js _site/
+          touch _site/.nojekyll
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
