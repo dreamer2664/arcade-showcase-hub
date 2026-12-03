@@ -10,7 +10,10 @@
     "thumbs": "node scripts/capture_thumbnails.mjs --all",
     "test": "node scripts/test_hub.mjs",
     "test:lim": "node scripts/test_lim.mjs",
-    "test:lim:unit": "node scripts/test_lim_unit.mjs"
+    "test:lim:unit": "node scripts/test_lim_unit.mjs",
+    "test:lim:soak": "node scripts/test_lim_soak.mjs",
+    "test:lim:e2e": "node scripts/test_lim_e2e.mjs",
+    "test:lim:fw": "node scripts/test_lim_firewall.mjs"
   },
   "devDependencies": {
     "aedes": "^1.2.0",
