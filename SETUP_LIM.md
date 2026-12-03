@@ -1,5 +1,10 @@
 # SETUP_LIM — «Scrivi sulla LIM» · guida completa
 
+> **PC senza account admin?** Esiste la guida dedicata **`SETUP_SENZA_ADMIN.md`**
+> (account studente, zero UAC/firewall/installazioni, chiave senza tool,
+> checklist manuale): il sistema è progettato per funzionare anche così —
+> percorso primario = GitHub Pages nel browser già presente.
+
 Funzione **LIM** (Large Interactive Monitor): i PC del laboratorio permettono ai
 visitatori di scrivere un messaggio che appare, cifrato e filtrato, sulla LIM
 dell'aula (proiettore/fullscreen). Zero accounts, zero installazioni sui PC,

@@ -415,6 +415,95 @@ test_lim 240 s, soak 280 s, e2e 240 s, fw 280 s, test_hub **850 s**.
 13. `npm test` (hub 50/50) invariato; tutte le suite esistenti adattate
     (debug=1, PIN, esiti onesti) e verdi.
 
+## 8-ter · Admin-free + budget in LOOP (branch `feature/admin-free`, dic 2026)
+
+Due workstream successive alla review P1→P3. Contesto vincolante: i PC scuola
+usano un **account studente senza password admin** → niente UAC/firewall/
+registri/installazioni anywhere.
+
+**A) VERSIONE ADMIN-FREE**
+
+1. **Percorso primario zero-install**: GitHub Pages + browser già presente.
+   Launcher (.bat/.url) e server locale = comodità opzionali; se bloccati dalla
+   policy, `avvia_hub.bat`/`server.ps1` mostrano un messaggio che rimanda a Pages.
+2. **Bind SOLO 127.0.0.1** ovunque: `static-server.mjs`, `local-mqtt-relay.mjs`,
+   `local-ntfy-relay.mjs` (prima 0.0.0.0 → su Windows listen() senza host apre
+   tutte le interfacce e fa comparire il prompt firewall che chiede admin).
+   `server.ps1` usa prefissi `http://localhost:PORTA/` (mai `+`/`*`: richiedono
+   admin) e ora accetta `HUB_PORT` da env. **Piano B LAN con relay locali:
+   DICHIARATO NON supportato in admin-free** (aprire il firewall = admin);
+   gli script restano per i test automatici.
+3. **`scripts/audit_admin_free.mjs`** (`npm run audit:admin-free`): fallisce se
+   nel repo compaiono pattern vietati (netsh/urlacl/RunAs/HKLM/reg/schtasks/
+   sc/certutil/msiexec/wmic/dism/choco/winget/scoop/docker/wsl/setx/
+   SetEnvironmentVariable/Program Files/Set-ExecutionPolicy fuori da -Scope
+   Process/file:///0.0.0.0/listen() senza host/prefissi HttpListener +/*, flag
+   browser speciali). Commenti rimossi prima del check; `tools/` (gitignorato)
+   escluso; harness Playwright allow-listata per --no-sandbox/--disable-dev-shm.
+   Controlli runtime: `ss -ltn` su static-server e relay (solo loopback);
+   server.ps1 se pwsh presente (altrimenti «non testabile» + checklist).
+4. **Chiave evento senza tool**: campo «⚿ CHIAVE EVENTO» nel pannello hub
+   (normalizza spazi + trattini lunghi → '-', valida 22 char b64url, salva in
+   localStorage, ricrea il client); chiave in GRANDE nel pannello admin LIM
+   (protetto PIN) con COPIA e download `.url` HUB/LIM (Blob, niente admin);
+   `make_event_links.mjs` genera anche `apri-hub.url`/`apri-lim.url`.
+   Profilo azzerato → mai blocco muto: stato chiaro + campo (testato E2E).
+5. **Schermo acceso solo da pagina**: Wake Lock API + fallback NoSleep
+   (`assets/lim/nosleep.mp4`, 3.3 KB, H.264+AAC silenziosa, vendorizzato col
+   ffmpeg di imageio-ffmpeg). Video LIM: `assets/lim/video.mp4` nel repo
+   (placeholder pixel-art se assente).
+6. **Service Worker** (`sw.js` + `js/sw-reg.js`): registrazione SOLO su https
+   (Pages) → non interferisce con i test su http. Network-first per le HTML
+   (deploy sempre fresco), stale-while-revalidate per gli asset, chiavi di
+   cache SOLO pathname (la chiave #k= non può essere cacheata), relay esterni
+   mai intercettati. Valutazione rischio: basso. Testato offline-reload E2E.
+7. **`SETUP_SENZA_ADMIN.md`**: procedure LIM/PC ≤10 righe, tabella «cosa fare
+   se è bloccato» (Pages/WebSocket/USB/.bat/orologio/Wi-Fi/profilo azzerato),
+   checklist manuale 10 minuti con account studente.
+8. **`scripts/test_admin_free.mjs`** (`npm run test:admin`, 15/15): Chromium
+   `launch()` NUDO (zero flag), profilo pulito per scenario, chiave da #k= /
+   da campo manuale / dopo azzeramento storage a metà evento, PIN+chiave+.url,
+   SW offline+cleanup, server.ps1 loopback se pwsh. Porta dedicata 8767.
+
+**B) BUDGET IN LOOP** (1 LOOP = messaggio che completa il ciclo PC→LIM con ACK;
+rifiutati/duplicati/senza-ACK = overhead)
+
+1. **Modelli**: `scripts/loop_budget.mjs` (`npm run loop:budget [--T ore] [--json] [--md]`)
+   — Q_R/c_R/f_R per risorsa (ntfy: header `ratelimit-policy` MISURATI 2 dic
+   `requests;q=60;w=300` + `messages;q=250;w=86400`, docs: 30 SSE, 200 MB/24h,
+   4096 B; MQTT pubblici: quote anonymous NON DOCUMENTATE → limite interno;
+   interni: globalPerMin 20/min, perClientMs 30 s; Pages: solo controllo).
+   L_max = floor((Q − f·T)/c), burst = B/c, sostenuti = ρ/c; NEGATIVO →
+   «design bug» dichiarato (T=8h con hb 60 s → −230). Scenari + colli di
+   bottiglia + domanda D (30 PC, 8 visitatori/PC/h, 1 o 3 loop/visitante) +
+   safety 0.5. Parametri in `lim.config.js → budget{}`.
+2. **Risultati chiave (T=4h)**: transport sani → 4800 loop (pianificati 2400,
+   collo di bottiglia = interno globalPerMin); solo ntfy hb 60 s → 10 (⚠
+   l'heartbeat mangia la quota); solo ntfy hb adattivo 300 s → 202 (pianificati
+   101 = 0.11× della domanda base: ntfy è rete di sicurezza, non canale da
+   open day); mode B (hub ascolta ack su ntfy) con 30 hub → SSE 32/30 SFORA
+   (design bug: ≤28 PC). **Validazione ±2% sul mock con limiti reali:
+   250/250, 125/125, 60/60 — esatti** (`npm run test:loop`, 12/12).
+3. **Nel codice** (`budget(1)`): receiver → `stats.loops/loopsBy/ackSkipped` +
+   `budgetInfo()`; **ACK saltato su ntfy publish-only**
+   (`ntfy.skipAckWhenPublishOnly: true` → 1 msg/loop invece di 2, capacità
+   raddoppiata); **heartbeat ntfy adattivo** (oltre il 50% della quota il gap
+   va a 5 min); transport ntfy → `usage()`; pannello admin LIM → sezione BUDGET
+   in tempo reale (loop totali/per trasporto, barra ntfy msg oggi vs cap−riserva,
+   rate-limit interno, avviso <25%, riserva emergenza 30 loop strutturale:
+   MQTT non consuma quota ntfy se non è giù). Mock: `NTFY_MOCK_REFILL_MS`.
+4. **`REPORT_LOOP_BUDGET.md`**: modello completo, fonti, tabelle, margini,
+   validazione, «non testabile qui».
+
+**Matrice test aggiornata**: unit 123 + lim 26 + soak 13 + e2e 13 + fw 15 +
+budget-ntfy 7 + **admin-free 15** + **loop-budget 12** + hub 50 = **274 check**
++ audit admin-free (pass) — tutti verdi.
+
+**Non testabile senza Windows reale** (→ checklist SETUP_SENZA_ADMIN.md §5):
+prompt UAC/firewall effettivi, policy .bat/.ps1 della scuola, bind di
+server.ps1 (pwsh assente nel sandbox), Wake Lock su browser reali della LIM,
+comportamento dell'IP condiviso durante l'evento.
+
 ## 9 · TODO / possibili prossimi passi
 
 1. **Video LIM reale**: aggiungere `assets/lim/video.mp4` (il placeholder pixel-art

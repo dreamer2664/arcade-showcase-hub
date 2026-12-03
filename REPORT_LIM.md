@@ -32,6 +32,9 @@ Data: 2 dicembre 2026 · Branch `feature/lim-messages` + review `fix/lim-review-
 | E2E 30 PC | `npm run test:lim:e2e` | **13/13** | ~22 s | fase 1: 30 publisher MQTT concorrenti (60 msg simultanei); fase 2: 30 contesti Chromium reali (3 onde ×10) con ACK; 120 msg totali: zero perdite/dup, ordine per-PC, zero pageerror |
 | Firewall/443 | `npm run test:lim:fw` | **15/15** | ~14 s | fase A: MQTT su porta bloccata → failover automatico a ntfy, diagnostica Rosso/Verde; fase B: **ntfy.sh pubblico (443) da due origini diverse** (`localhost:8765` ↔ `127.0.0.1:8766`), 3/3 messaggi, latenza media **213 ms**, heartbeat LIM→PC osservato via SSE; fase C: grep percorso messaggio senza localhost/IP-LAN |
 | **Budget ntfy** (nuovo) | `npm run test:lim:budget` | **7/7** | ~9 s | mock con i limiti REALI di ntfy.sh (bucket+refill, 250/giorno, 30 SSE, SSE-drop): 429+`Retry-After` → `relay-saturated` senza retry infiniti; cap client → `relay-budget` prima di toccare il relay; SSE rotto → mai `offline`, invio comunque possibile; heartbeat solo-ntfy con budget ≥60 s |
+| **Admin-free** (branch `feature/admin-free`) | `npm run test:admin` | **15/15** | ~35 s | Chromium `launch()` NUDO (zero flag speciali), profilo pulito per scenario: chiave da `#k=`, da campo manuale (spazi+trattino lungo normalizzati), dopo azzeramento storage a metà evento; PIN+chiave grande+`.url` nel pannello LIM; Service Worker offline-reload+cleanup; server.ps1 loopback se pwsh (altrimenti dichiarato non testabile) |
+| **Audit admin-free** | `npm run audit:admin-free` | **pass** | ~3 s | fail su pattern vietati (netsh/RunAs/HKLM/schtasks/certutil/0.0.0.0/listen() senza host/prefissi HttpListener +/*, flag browser, file://…); runtime `ss -ltn`: static-server e relay SOLO 127.0.0.1 |
+| **Loop budget** | `npm run test:loop` | **12/12** | ~3 s | validazione ±2% del modello in LOOP sul mock con limiti reali (mode A 250/250, mode B 125/125, burst 60/60 — esatti) + asserzioni modello (hb 60 vs 300 s, caso negativo dichiarato, mode B SSE 32/30) |
 | Hub (regressione) | `npm test` | **50/50** | ~13 min | fase 1 invariata (slot, viewer 3D, pipeline): nessuna regressione |
 | Pipeline | `node scripts/sync_hub.mjs --validate` | exit 0 | ~1 s | `projects.config.js` valido |
 
@@ -124,7 +127,11 @@ npm run test:lim:e2e && npm run test:lim:fw      # fw usa internet (4 POST a ntf
 npm test                                          # regressione hub (13 min)
 ```
 
-Totale: **123+26+13+13+15+7+50 = 247 check**, tutti verdi.
+Totale: **123+26+13+13+15+7+15+12+50 = 274 check** + audit admin-free, tutti verdi.
+
+> Branch `feature/admin-free` (da `fix/lim-review-p1`): in più la versione
+> **admin-free** (account studente, zero privilegi — vedi `SETUP_SENZA_ADMIN.md`)
+> e il **budget in LOOP** (vedi `REPORT_LOOP_BUDGET.md` + `scripts/loop_budget.mjs`).
 
 I test LIM avviano/fermano da soli i relay locali (`:8084`, `:8788`); prima di una
 nuova esecuzione uccidere eventuali relay residui su quelle porte.
