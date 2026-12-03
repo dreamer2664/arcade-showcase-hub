@@ -15,7 +15,7 @@
    ========================================================================== */
 
 import { analyze } from './lim-filter.js';
-import { createLimClient, readEventKey, readEventKeyFromUrl, getClientId, LS_LAST_SENT } from './lim-client.js';
+import { createLimClient, readEventKey, readEventKeyFromUrl, getClientId, LS_LAST_SENT, LS_EVENT_KEY } from './lim-client.js';
 import { createTransport } from './lim-transport.js';
 import { deriveEvent, seal, open } from './lim-crypto.js';
 /* config unica: lim.config.js è uno script classico → window.getConfig */
@@ -60,11 +60,14 @@ function renderStatus() {
   if (!s || !txt) return;                 // pannello non ancora costruito: niente da fare
   const c = state.client;
   s.classList.remove('online', 'offline', 'paused');
+  const keyBoxEl = $('#limKeyBox');
   if (!c || !c.keyPresent) {
-    txt.textContent = 'Link evento mancante: chiedi al team il link con #k=… (oppure usa avvia_hub.bat dalla chiavetta: legge event.key e apre il link giusto).';
+    txt.textContent = 'Chiave evento mancante: incollala nel campo qui sotto, oppure chiedi al team il link con #k=…';
     s.classList.add('offline');
+    if (keyBoxEl) keyBoxEl.style.display = '';
     return;
   }
+  if (keyBoxEl) keyBoxEl.style.display = 'none';
   if (c.isPaused()) {
     txt.textContent = 'La LIM è in pausa: gli invii riprenderanno tra poco.';
     s.classList.add('paused');
@@ -151,6 +154,32 @@ function build() {
   stTxt.id = 'limStatusTxt';
   status.append(stTxt);
   panel.append(status);
+
+  /* chiave evento MANUALE (admin-free): se #k= e localStorage sono vuoti
+     (profilo browser azzerato, .url bloccati, chiavetta non lettingibile)
+     il team può incollare la chiave qui: 22 caratteri, spazi e trattini
+     lunghi (– —) vengono normalizzati. Nessun tool, nessun privilegio. */
+  const keyBox = el('div', 'lim-keybox');
+  keyBox.id = 'limKeyBox';
+  keyBox.append(el('div', 'lim-keybox-title', '⚿ CHIAVE EVENTO MANCANTE'));
+  keyBox.append(el('div', 'lim-keybox-help',
+    'Chiedi al team il link con #k=… oppure incolla qui la chiave (22 caratteri). ' +
+    'Spazi e trattini lunghi vengono ignorati. La chiave resta su questo PC (localStorage).'));
+  const inKey = document.createElement('input');
+  inKey.id = 'limKeyInput';
+  inKey.type = 'text';
+  inKey.autocomplete = 'off';
+  inKey.spellcheck = false;
+  inKey.placeholder = 'es. ESEMPIO000000000000000';
+  inKey.addEventListener('keydown', (e) => { if (e.key === 'Enter') useManualKey(); });
+  const goKey = el('button', 'lim-keybox-go', 'USA QUESTA CHIAVE');
+  goKey.id = 'limKeyUse';
+  goKey.type = 'button';
+  goKey.addEventListener('click', useManualKey);
+  const keyErr = el('div', 'lim-keybox-err');
+  keyErr.id = 'limKeyErr';
+  keyBox.append(inKey, goKey, keyErr);
+  panel.append(keyBox);
 
   /* nome */
   const fName = el('div', 'lim-field');
@@ -248,26 +277,59 @@ async function openPanel() {
     return;
   }
 
-  /* avvio il client: le connessioni si aprono SOLO ora.
-     La chiave: URL (#k=…) → localStorage (initLimHub l'ha già salvata e
-     ripulita) → assente: il pannello spiega come ottenerla. */
-  if (!state.client || !state.client.keyPresent) {
-    if (state.client) { try { state.client.close(); } catch (_) {} state.client = null; }
-    const key = readEventKeyFromUrl() || readEventKey();
-    state.client = await createLimClient({
-      cfg,
-      keyB64: key || undefined,
-      onHb: renderStatus,
-      onStatus: renderStatus,
-    });
-    /* connessione immediata: lo stato "LIM collegata" dipende dal primo
-       heartbeat, che arriva solo se il trasporto è aperto */
-    try { await state.client.connect(); } catch (_) {}
-  }
+  await initClient();
   renderStatus();
   updateSendEnabled();
   if (cooldownLeftMs() > 0) startCountdown(); else updateSendEnabled();
   $('#limName')?.focus();
+}
+
+/* (ri)crea il client con la chiave disponibile: URL (#k=…) → localStorage
+   (anche da inserimento manuale). Le connessioni si aprono solo qui. */
+async function initClient() {
+  if (state.client && state.client.keyPresent) return;
+  if (state.client) { try { state.client.close(); } catch (_) {} state.client = null; }
+  const key = readEventKeyFromUrl() || readEventKey();
+  state.client = await createLimClient({
+    cfg,
+    keyB64: key || undefined,
+    onHb: renderStatus,
+    onStatus: renderStatus,
+  });
+  /* connessione immediata: lo stato "LIM collegata" dipende dal primo
+     heartbeat, che arriva solo se il trasporto è aperto */
+  try { await state.client.connect(); } catch (_) {}
+}
+
+/* normalizza una chiave incollata: spazi fuori, trattini lunghi → '-',
+   esattamente 22 caratteri b64url [A-Za-z0-9_-] */
+function normalizeKey(raw) {
+  return String(raw || '')
+    .replace(/[\u00a0\u2000-\u200b\ufeff]/g, '')          // spazi Unicode/BOM
+    .replace(/[\u2010-\u2015\u2212\uFE58\uFE63]/g, '-')  // trattini lunghi → '-'
+    .replace(/\s+/g, '')
+    .trim();
+}
+const KEY_RE = /^[A-Za-z0-9_-]{22}$/;
+
+async function useManualKey() {
+  const raw = $('#limKeyInput')?.value || '';
+  const key = normalizeKey(raw);
+  const err = $('#limKeyErr');
+  if (!KEY_RE.test(key)) {
+    if (err) err.textContent = 'Chiave non valida: servono esattamente 22 caratteri (lettere, numeri, - e _). Controlla di aver copiato TUTTA la chiave.';
+    return;
+  }
+  try { localStorage.setItem(LS_EVENT_KEY, key); } catch (_) {
+    if (err) err.textContent = 'Questo browser non conserva la chiave (storage bloccato): ricopia il link completo con #k=… ad ogni apertura.';
+    return;
+  }
+  if (err) err.textContent = '';
+  const inp = $('#limKeyInput'); if (inp) inp.value = '';
+  setResult('ok', 'Chiave evento salvata su questo PC. Ora puoi scrivere sulla LIM.');
+  await initClient();
+  renderStatus();
+  updateSendEnabled();
 }
 
 function closePanel() {
@@ -293,7 +355,7 @@ async function send() {
   });
   if (!v.ok) { setResult('err', v.text); return; }
 
-  if (!c || !c.keyPresent) { setResult('err', 'Chiave evento mancante: richiedi il link all\u2019organizzatore.'); return; }
+  if (!c || !c.keyPresent) { setResult('err', 'Chiave evento mancante: incollala nel campo "CHIAVE EVENTO" qui sopra, oppure chiedi il link con #k=… al team.'); return; }
   if (c.isPaused()) { setResult('err', 'La LIM è in pausa: riprova più tardi.'); return; }
   if (c.limState() === 'offline') { setResult('err', 'LIM non raggiungibile: la LIM deve essere accesa e collegata alla rete.'); return; }
   const left = cooldownLeftMs();

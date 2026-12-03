@@ -17,6 +17,7 @@
    ========================================================================== */
 
 import { createReceiver, LS_STORE } from './lim-receiver.js';
+import { readEventKey, readEventKeyFromUrl } from './lim-client.js';
 /* config unica: lim.config.js è uno script classico → window.getConfig */
 const getConfig = () => window.getConfig();
 
@@ -271,6 +272,7 @@ function openAdminPanel() {
   adm.classList.add('open');
   renderAdminList();
   renderAdminStats();
+  fillAdminKey();
   const idleMs = ADMIN.idleMs || 60000;
   const reset = () => {
     if (adminIdleTimer) clearTimeout(adminIdleTimer);
@@ -367,6 +369,49 @@ $('#admClear').addEventListener('click', () => {
 });
 $('#admClose').addEventListener('click', toggleAdmin);
 $('#admDiag').addEventListener('click', () => runDiagnostics());
+
+/* --------------------- chiave evento nel pannello admin (PIN) --------------
+   Il team può così copiare la chiave / scaricare i .url anche se chiavetta,
+   .url e link sono bloccati: nessun tool, nessun privilegio. */
+function currentKey() { return readEventKeyFromUrl() || readEventKey() || ''; }
+function fillAdminKey() {
+  const v = $('#admKeyValue');
+  if (!v) return;
+  const k = currentKey();
+  v.textContent = k || '(chiave assente: apri la LIM con il link #k=… e riprova)';
+}
+function downloadUrlFile(name, url) {
+  /* [InternetShortcut] = file .url nativo Windows: niente admin, niente
+     installazione — si copia su Desktop/USB e fa doppio click */
+  const blob = new Blob(['[InternetShortcut]\r\nURL=' + url + '\r\n'], { type: 'application/internet-shortcut' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.append(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+}
+function dirUrl() { return location.origin + location.pathname.replace(/[^/]*$/, ''); }
+$('#admKeyCopy')?.addEventListener('click', async () => {
+  const k = currentKey();
+  if (!k) return;
+  try {
+    await navigator.clipboard.writeText(k);
+    const b = $('#admKeyCopy'); b.textContent = 'COPIATA ✓'; setTimeout(() => { b.textContent = 'COPIA'; }, 1500);
+  } catch (_) {
+    /* clipboard bloccata (contesto non sicuro): la chiave è già selezionabile
+       (user-select: all) → Ctrl+C manuale */
+    const b = $('#admKeyCopy'); b.textContent = 'Seleziona e Ctrl+C'; setTimeout(() => { b.textContent = 'COPIA'; }, 2500);
+  }
+});
+$('#admKeyUrlHub')?.addEventListener('click', () => {
+  const k = currentKey();
+  if (k) downloadUrlFile('apri-hub.url', `${dirUrl()}index.html#k=${k}`);
+});
+$('#admKeyUrlLim')?.addEventListener('click', () => {
+  const k = currentKey();
+  if (k) downloadUrlFile('apri-lim.url', `${dirUrl()}lim.html#k=${k}`);
+});
 
 /* ------------------------------------------------------------- video / USB -- */
 function tryVideo() {

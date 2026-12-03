@@ -157,6 +157,19 @@
     .adm-item .acts button:hover { color: var(--text); border-color: var(--line); }
     .adm-item.hidden-msg .txt { text-decoration: line-through; opacity: 0.5; }
     #admStats { font-family: var(--mono-font); font-size: 11px; color: var(--muted); margin-top: 10px; line-height: 1.6; }
+    .admin-key { flex-direction: column; align-items: stretch; gap: 6px; }
+    .adm-key-label { font-family: var(--mono-font); font-size: 10px; color: var(--muted); letter-spacing: 1px; }
+    .adm-key-value {
+      font-family: var(--mono-font); font-size: 22px; letter-spacing: 3px;
+      color: var(--gold, #ffd479); background: #000a; border: 1px solid var(--gold, #ffd479);
+      padding: 8px 12px; word-break: break-all; text-align: center; user-select: all;
+    }
+    .adm-key-btns { display: flex; gap: 6px; }
+    .adm-key-btns button {
+      flex: 1; font-family: var(--mono-font); font-size: 10px; padding: 6px;
+      background: #222; color: #eee; border: 1px solid #555; cursor: pointer;
+    }
+    .adm-key-btns button:hover { border-color: var(--gold, #ffd479); color: var(--gold, #ffd479); }
     /* diagnostica (dentro admin) */
     #diagPanel { display: none; margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 12px; }
     #diagPanel.show { display: block; }
@@ -251,6 +264,15 @@
       </div>
       <div class="admin-row">
         <input type="file" id="admVideo" accept="video/mp4,video/webm,video/ogg" aria-label="Scegli video da USB">
+      </div>
+      <div class="admin-row admin-key" id="admKeyRow">
+        <div class="adm-key-label">CHIAVE EVENTO — solo per il team, non mostrarla ai visitatori</div>
+        <div id="admKeyValue" class="adm-key-value">…</div>
+        <div class="adm-key-btns">
+          <button type="button" id="admKeyCopy">COPIA</button>
+          <button type="button" id="admKeyUrlHub">.url HUB</button>
+          <button type="button" id="admKeyUrlLim">.url LIM</button>
+        </div>
       </div>
       <div id="admList" aria-label="Ultimi messaggi"></div>
       <div id="admStats"></div>

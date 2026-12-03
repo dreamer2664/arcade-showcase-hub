@@ -164,3 +164,37 @@
   font-family: var(--px-font, monospace); font-size: 11px; cursor: pointer;
 }
 .lim-pin-err { color: #e74c3c; font-size: 11px; min-height: 14px; }
+
+/* ---- chiave evento manuale (pannello hub, admin-free) ---- */
+.lim-keybox {
+  margin-top: 10px;
+  padding: 10px;
+  border: 1px dashed var(--gold, #ffd479);
+  background: #1a1408cc;
+  font-family: var(--mono-font, monospace);
+}
+.lim-keybox-title { color: var(--gold, #ffd479); font-size: 11px; letter-spacing: 1px; margin-bottom: 4px; }
+.lim-keybox-help { color: var(--muted, #aaa); font-size: 10px; line-height: 1.5; margin-bottom: 8px; }
+.lim-keybox input {
+  width: 100%;
+  box-sizing: border-box;
+  background: #000;
+  border: 1px solid #555;
+  color: #fff;
+  font-family: var(--mono-font, monospace);
+  font-size: 14px;
+  letter-spacing: 2px;
+  padding: 7px 9px;
+}
+.lim-keybox-go {
+  margin-top: 7px;
+  width: 100%;
+  padding: 8px;
+  background: var(--gold, #ffd479);
+  color: #000;
+  border: 0;
+  font-family: var(--px-font, monospace);
+  font-size: 11px;
+  cursor: pointer;
+}
+.lim-keybox-err { color: #ff8a80; font-size: 10px; margin-top: 5px; line-height: 1.4; }
