@@ -21,7 +21,10 @@ const DAILY_CAP = parseInt(process.env.NTFY_MOCK_DAILY || '250', 10);
 const SUBS_CAP = parseInt(process.env.NTFY_MOCK_SUBS || '30', 10);
 const SSE_DROP = parseInt(process.env.NTFY_MOCK_SSE_DROP || '0', 10);
 const BURST = 60;
-const REFILL_MS = 5000;
+/* refill reale ntfy.sh: 1 richiesta / 5 s (= 60 per finestra da 300 s, come
+   da header ratelimit-policy misurato). Configurabile per i test di
+   validazione del budget (NTFY_MOCK_REFILL_MS) — default: valore reale. */
+const REFILL_MS = parseInt(process.env.NTFY_MOCK_REFILL_MS || '5000', 10);
 
 const store = new Map();                          // topic → [{id,time,message,expires}]
 const subs = new Map();                           // topic → Set<res>

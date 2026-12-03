@@ -353,7 +353,41 @@ function renderAdminStats() {
   $('#admStats').textContent =
     `ricevuti ${s.received} · mostrati ${s.displayed} · scartati (crypto/freschi/forma) ` +
     `${s.badFormat + s.stale + s.badShape} · filtro ${s.filtered} · rate-limit ${s.ratelimited} · ` +
-    `duplicati ${s.dup} · ack ${s.ackSent} · hb ${s.hbSent}`;
+    `duplicati ${s.dup} · ack ${s.ackSent} (saltati ntfy ${s.ackSkipped || 0}) · hb ${s.hbSent}`;
+  renderBudget();
+}
+
+/* BUDGET LOOP in tempo reale (1 loop = messaggio che completa il ciclo
+   PC→LIM). Barre + avviso sotto il 25% + riserva emergenza ntfy.
+   Modello completo: scripts/loop_budget.mjs + REPORT_LOOP_BUDGET.md. */
+function renderBudget() {
+  const box = $('#admBudget');
+  if (!box || typeof receiver.budgetInfo !== 'function') return;
+  const b = receiver.budgetInfo();
+  const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const rows = [];
+  const perTr = Object.entries(b.loopsBy).map(([k, v]) => `${esc(k)}: ${v}`).join(' · ') || '—';
+  rows.push(`<div class="budget-row"><b>Loop completati (LIM): ${b.loops}</b> — per trasporto: ${perTr}</div>`);
+  if (b.ntfy) {
+    const u = b.ntfy;
+    const pct = Math.min(100, Math.round((u.dayCount / Math.max(1, u.cap)) * 100));
+    const leftFrac = (u.cap - u.dayCount) / Math.max(1, u.cap);
+    const leftLoops = Math.max(0, Math.floor(u.cap - u.dayCount - u.reserve));
+    const cls = leftFrac < 0.25 ? 'crit' : (leftFrac < 0.5 ? 'warn' : '');
+    rows.push(`<div class="budget-row">ntfy oggi: <b>${u.dayCount}/${u.cap}</b> msg
+      <div class="budget-bar"><div class="budget-fill ${cls}" style="width:${pct}%"></div></div>
+      loop restanti (cap−riserva): ~${leftLoops} · riserva emergenza: ${b.reserveLoops} loop — usabile solo con MQTT giù</div>`);
+    if (leftFrac < 0.25) {
+      rows.push('<div class="budget-warn">⚠ BUDGET NTFY SOTTO IL 25%: heartbeat allargato a 5 min; i trasporti principali (MQTT) non consumano quota ntfy</div>');
+    }
+  } else {
+    rows.push('<div class="budget-row">ntfy: assente dal config</div>');
+  }
+  const gPct = Math.min(100, Math.round((b.recentAccepts / Math.max(1, b.globalPerMin)) * 100));
+  rows.push(`<div class="budget-row">rate-limit interno: <b>${b.recentAccepts}/${b.globalPerMin}</b> accettati nell'ultimo minuto
+    <div class="budget-bar"><div class="budget-fill ${gPct >= 90 ? 'crit' : gPct >= 70 ? 'warn' : ''}" style="width:${gPct}%"></div></div></div>`);
+  rows.push(`<div class="budget-note">MQTT: quote dei broker pubblici NON documentate → limite vincolante = quelli interni (globalPerMin). 1 loop = publish→accettato→mostrato→ACK; su ntfy publish-only l\'esito è «inviato, conferma non disponibile» (ACK saltati: ${b.ackSkipped}).</div>`);
+  box.innerHTML = rows.join('');
 }
 
 $('#admPause').addEventListener('click', () => {

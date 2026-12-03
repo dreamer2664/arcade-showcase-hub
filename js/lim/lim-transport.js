@@ -255,6 +255,9 @@ function createNtfyTransport(spec, ctx) {
     id: spec.id, kind: spec.kind, label: spec.label,
     status: () => (closed ? 'offline' : status),
     canSpend,
+    /* consumo budget client-side (per pagina): il tetto VERO è del server,
+       per IP condiviso — serve al pannello admin LIM (barre + riserva) */
+    usage: () => ({ dayCount, cap: DAILY_CAP, reserve: HB_RESERVE, exhaustedUntil }),
     async publish(key, text) {
       if (closed) throw new Error('transport chiuso');
       const topic = names[key];

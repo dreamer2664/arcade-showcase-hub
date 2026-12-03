@@ -170,6 +170,15 @@
       background: #222; color: #eee; border: 1px solid #555; cursor: pointer;
     }
     .adm-key-btns button:hover { border-color: var(--gold, #ffd479); color: var(--gold, #ffd479); }
+    .admin-budget { font-family: var(--mono-font); font-size: 10px; color: var(--muted); margin-top: 10px; line-height: 1.55; }
+    .admin-budget .budget-row { margin-bottom: 6px; }
+    .admin-budget .budget-row b { color: #eee; }
+    .budget-bar { height: 7px; background: #222; border: 1px solid #444; margin: 3px 0; position: relative; }
+    .budget-fill { height: 100%; background: #58d68d; transition: width .4s; }
+    .budget-fill.warn { background: #e67e22; }
+    .budget-fill.crit { background: #e74c3c; }
+    .budget-warn { color: #e67e22; margin: 4px 0; }
+    .budget-note { color: #777; font-size: 9px; margin-top: 4px; }
     /* diagnostica (dentro admin) */
     #diagPanel { display: none; margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 12px; }
     #diagPanel.show { display: block; }
@@ -275,6 +284,7 @@
         </div>
       </div>
       <div id="admList" aria-label="Ultimi messaggi"></div>
+      <div id="admBudget" class="admin-budget" aria-label="Budget loop in tempo reale"></div>
       <div id="admStats"></div>
       <div id="diagPanel"></div>
     </div>

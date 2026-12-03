@@ -52,7 +52,7 @@ export function createReceiver(o = {}) {
     pausedBy: null,               // 'operator' | 'abuse' | null
     messages: [],                 // [{id, ts, name, msg, hidden, via}] dal più vecchio al più nuovo
     seen: new Set(),
-    stats: { received: 0, badFormat: 0, stale: 0, clockRejected: 0, dup: 0, badShape: 0, filtered: 0, ratelimited: 0, paused: 0, dupText: 0, abusePauses: 0, probe: 0, displayed: 0, ackSent: 0, hbSent: 0 },
+    stats: { received: 0, badFormat: 0, stale: 0, clockRejected: 0, dup: 0, badShape: 0, filtered: 0, ratelimited: 0, paused: 0, dupText: 0, abusePauses: 0, probe: 0, displayed: 0, ackSent: 0, ackSkipped: 0, hbSent: 0, loops: 0, loopsBy: {} },
     closed: false,
   };
   const lastPerClient = new Map();   // clientId → ts ultimo accettato
@@ -63,6 +63,7 @@ export function createReceiver(o = {}) {
   let hbTimer = null;
   let abuseTimer = null;
   let lastNtfyHbAt = 0;
+  const recentAccepts = [];   // timestamp accettati (finestra mobile 60 s, per il budget)
   let aesKey = null;
   let transports = { list: [], byId: {}, statuses: () => ({}), closeAll: () => {} };
 
@@ -90,6 +91,16 @@ export function createReceiver(o = {}) {
   /* ------------------------------------------------------------------- ACK */
   const ack = async (transportId, payload) => {
     if (!aesKey) return;
+    /* ntfy publish-only: l'hub NON ascolta l'ACK → mandarlo brucerebbe 1
+       msg/giorno di quota per ogni messaggio (a nulla). Default: si salta →
+       1 msg per loop invece di 2 (capacità raddoppiata). Il loop resta
+       «completato lato LIM»; l'hub mostra l'esito onesto «inviato, conferma
+       non disponibile». Config: ntfy.skipAckWhenPublishOnly=false per riattivarlo. */
+    const t = transports.byId[transportId];
+    if (t && t.kind === 'ntfy' && (cfg.ntfy?.skipAckWhenPublishOnly !== false)) {
+      state.stats.ackSkipped++;
+      return;
+    }
     try {
       const env = await seal(aesKey, payload);
       await transports.byId[transportId]?.publish('ack', JSON.stringify(env));
@@ -108,7 +119,14 @@ export function createReceiver(o = {}) {
     let targets = online.filter((t) => t.kind === 'mqtt');
     if (targets.length === 0) {
       const n = transports.list.find((t) => t.kind === 'ntfy');
-      const hbMin = Math.max(60000, L.ntfyHbMinMs || 60000);
+      let hbMin = Math.max(60000, L.ntfyHbMinMs || 60000);
+      /* BUDGET: a 1 heartbeat/min l'ntfy (250 msg/giorno per IP) si svuota in
+         ~3,5 h di evento. Oltre il 50% della quota il gap si allarga a 5 min
+         (vedi REPORT_LOOP_BUDGET.md: f_R del modello). */
+      if (n && typeof n.usage === 'function') {
+        const u = n.usage();
+        if (u && u.cap && u.dayCount > u.cap / 2) hbMin = Math.max(hbMin, 300000);
+      }
       if (n && now - lastNtfyHbAt >= hbMin && typeof n.canSpend === 'function' && n.canSpend('heartbeat')) {
         targets = [n];
       }
@@ -236,6 +254,13 @@ export function createReceiver(o = {}) {
       if (state.messages.length > L.storeMax) state.messages = state.messages.slice(-L.storeMax);
       saveStore();
       state.stats.displayed++;
+      /* 1 LOOP (lato LIM) = messaggio accettato e mostrato: il pannello admin
+         lo mostra in tempo reale (totale + per trasporto). Definizione completa
+         (con ACK ricevuto dall'hub) in REPORT_LOOP_BUDGET.md. */
+      state.stats.loops++;
+      state.stats.loopsBy[transportId] = (state.stats.loopsBy[transportId] || 0) + 1;
+      recentAccepts.push(Date.now());
+      if (recentAccepts.length > 200) recentAccepts.splice(0, recentAccepts.length - 200);
       ack(transportId, { ok: true, id: envelope.id });
       o.onMessage && o.onMessage(msg);
     } finally {
@@ -311,10 +336,30 @@ export function createReceiver(o = {}) {
   state.paused = loadPaused();
   if (state.paused) state.pausedBy = 'operator';
 
+  /* BUDGET in tempo reale per il pannello admin: loop completati (totale e
+     per trasporto), uso ntfy (msg oggi vs cap + riserva), accettati/min. */
+  function budgetInfo() {
+    const n = (transports.list || []).find((t) => t.kind === 'ntfy') || null;
+    const u = n && typeof n.usage === 'function' ? n.usage() : null;
+    const cutoff = Date.now() - 60000;
+    while (recentAccepts.length && recentAccepts[0] < cutoff) recentAccepts.shift();
+    return {
+      loops: state.stats.loops,
+      loopsBy: { ...state.stats.loopsBy },
+      ackSkipped: state.stats.ackSkipped,
+      ackSent: state.stats.ackSent,
+      ntfy: u ? { ...u } : null,
+      reserveLoops: (cfg.budget && cfg.budget.emergencyReserveLoops) || 30,
+      globalPerMin: L.globalPerMin || 20,
+      recentAccepts: recentAccepts.length,
+    };
+  }
+
   return {
     state,
     start,
     inject,
+    budgetInfo,
     setPaused,
     isPaused: () => state.paused,
     pausedBy: () => state.pausedBy,

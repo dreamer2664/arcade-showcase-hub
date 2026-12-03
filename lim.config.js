@@ -81,6 +81,11 @@ const LIM_CONFIG = {
     pollIntervalMs: 0,
     sseGiveUpMs: 8000,         // dopo 8 s di SSE rotto → polling (ultima spiaggia)
     dailyMsgCap: 250,          // client-side best effort: il tetto vero è del server
+    /* L'hub su ntfy è publish-only (non ascolta l'ACK): mandarlo comunque
+       BRUCIA quota (1 msg/giorno per ACK, a nulla). Default: la LIM salta
+       l'ACK su ntfy → 1 msg per loop invece di 2 (doppia capacità).
+       Metti false solo se un domani l'hub ascolterà 'ack' su ntfy. */
+    skipAckWhenPublishOnly: true,
     hbReserve: 40,             // messaggi riservati all'heartbeat quando ntfy è l'unico percorso
   },
 
@@ -100,6 +105,22 @@ const LIM_CONFIG = {
   },
 
   /* ---- filtro moderazione: liste estendibili (vedi js/lim/lim-filter.js) ---- */
+  /* ---- BUDGET LOOP (vedi scripts/loop_budget.mjs + REPORT_LOOP_BUDGET.md) ----
+     1 LOOP = un messaggio che completa il ciclo PC→LIM: l'hub pubblica, la LIM
+     lo accetta (decifra/valida/filtra/rate-limit), lo mostra e rimanda l'ACK;
+     l'hub lo riceve. Rifiutati/duplicati/senza-ACK = overhead, non loop.
+     Tutti i limiti sono espressi in LOOP da loop_budget.mjs. */
+  budget: {
+    eventHours: 4,             // durata evento T (parametro del modello)
+    pcs: 30,                   // PC del laboratorio
+    visitorsPerPcPerHour: 8,   // assumption: 8 visitatori/PC/ora (open day)
+    loopsPerVisitorBase: 1,    // scenario base: 1 loop per visitatore
+    loopsPerVisitorStress: 3,  // scenario stress: 3 loop per visitatore
+    safetyFactor: 0.5,         // IP scuola condiviso + relay publics senza garanzie:
+                               // NON pianificare oltre il 50% della quota
+    emergencyReserveLoops: 30, // riserva ntfy: usabile solo quando l'MQTT è giù
+  },
+
   filter: {
     extraBad: [],              // es. ['parolona'] → bloccata anche se non in lista
     extraGood: [],             // es. ['nomechevasalva'] → mai bloccato
@@ -125,6 +146,7 @@ function getConfig() {
     ...ov,
     limits: { ...base.limits, ...(ov.limits || {}) },
     ntfy: { ...base.ntfy, ...(ov.ntfy || {}) },
+    budget: { ...base.budget, ...(ov.budget || {}) },
     topics: { ...base.topics, ...(ov.topics || {}) },
     transports: ov.transports || base.transports,
     filter: { ...base.filter, ...(ov.filter || {}) },
